@@ -1,20 +1,23 @@
 ---
 title: ecal goes brrr
-description: Attention networks that reconstruct photon showers in the GlueX forward calorimeter, their training, their use in halld_recon and their comparison with the existing reconstruction.
+description: "A reproducible, documented base for the reconstruction of the GlueX forward calorimeter (ECAL), easy for the community to understand and check, that serves every physics goal with the highest precision and efficiency: the best AI and classical reconstruction algorithms, the calibration and the analysis."
 hero:
-  tagline: Attention networks that find photons in the GlueX forward calorimeter, crystals and lead glass read as one. Training, use in halld_recon, comparison with the existing reconstruction and ILRECO.
+  tagline: "A reproducible, documented base for the reconstruction of the GlueX forward calorimeter (ECAL), easy for the community to understand and check, that serves every physics goal with the highest precision and efficiency: the best AI and classical reconstruction algorithms, the calibration and the analysis."
   image:
     file: ../../assets/logo.svg
     alt: Half of the hybrid calorimeter seen face on, then network nodes, then two showers whose photons meet at a pi0.
   actions:
-    - text: Training
-      link: train/
-      icon: right-arrow
-    - text: Networks
+    - text: AI reconstruction
       link: networks/
+      icon: right-arrow
+    - text: ILRECO
+      link: ilreco/
       variant: minimal
     - text: Method comparison
       link: comparison/
+      variant: minimal
+    - text: Detector tuning
+      link: internal/block-calibration/
       variant: minimal
 ---
 import { Card, CardGrid } from '@astrojs/starlight/components';
@@ -22,29 +25,26 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 ## Contents
 
 <CardGrid>
-  <Card title="Training" icon="rocket">
-    From simulated events to training files, one network trained on one GPU, its export for halld_recon, the score table and the figures. A smoke example runs the whole chain on a laptop in a minute. [Open](train/)
+  <Card title="ILRECO: profile-based island clustering" icon="open-book">
+    Clusters of touching blocks, peaks, shower profiles and the fit, and how ILRECO is used here. [Open](ilreco/)
   </Card>
-  <Card title="Networks" icon="seti:pipeline">
-    The four network families: what each one reads, what it answers, and how its answers become showers. [Open](networks/)
+  <Card title="AI reconstruction: the networks" icon="seti:pipeline">
+    The four network families and what tells them apart: [networks](networks/), [network designs](network-designs/), [retraining](retraining/), [fine-tuning on real Compton photons](internal/phase13-wave-a/).
   </Card>
   <Card title="Stitched network in detail" icon="information">
     The stitched network step by step: hits as a set, attention, 51 shares per hit, shower assembly and the two border rules. [Open](how-the-network-works/)
   </Card>
-  <Card title="ILRECO" icon="open-book">
-    The island method: clusters of touching blocks, peaks, shower profiles and the fit, and how it is used here. [Open](ilreco/)
-  </Card>
   <Card title="Method comparison" icon="list-format">
-    The existing reconstruction, ILRECO and the networks on the same simulated photons and photon pairs, alone and with a real background event laid on. [Open](comparison/)
+    The existing reconstruction, ILRECO and the networks on the same photons: [simulation](comparison/), [real data](internal/methods-compared/), [extra π⁰ and η decays](internal/extra-mesons/).
+  </Card>
+  <Card title="Detector tuning" icon="setting">
+    The calorimeter's energy scale and its simulation: [block calibration](internal/block-calibration/), [energy corrections](internal/energy-corrections/), [simulation tuning](internal/simulation-against-data/).
   </Card>
   <Card title="Calorimeter objects" icon="puzzle">
     From readout to `DNeutralShower` in halld_recon, and where the `ilreco_ai` plugin adds ILRECO and network showers. [Open](calorimeter-objects/)
   </Card>
-  <Card title="Fine-tuning on real Compton photons (Hall D internal)" icon="warning">
-    The five networks fine-tuned with a loss term from real Compton photons, first round: the crystal Compton peak, π⁰ and η, lead glass, simulation and the crystal border, against ILRECO and the existing reconstruction. [Open](internal/phase13-wave-a/)
-  </Card>
-  <Card title="Real data (Hall D internal)" icon="warning">
-    Not for sharing outside the collaboration. [Block calibration](internal/block-calibration/), [energy corrections](internal/energy-corrections/), [calibration report of 9 December](internal/calibration-report/), [method comparison on real data](internal/methods-compared/), [extra π⁰ and η decays](internal/extra-mesons/), [simulation tuning](internal/simulation-against-data/), [fine-tuning on real Compton photons](internal/phase13-wave-a/).
+  <Card title="Training networks" icon="rocket">
+    From simulated events to training files, one network trained on one GPU, its export for halld_recon, the score table and the figures. A smoke example runs the whole chain on a laptop in a minute. [Open](train/)
   </Card>
 </CardGrid>
 
@@ -52,4 +52,8 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 The forward calorimeter of GlueX in Hall D at Jefferson Lab is a hybrid: an insert of 40 × 40 lead-tungstate (PbWO4) crystals, 2.09 cm wide, around the beam hole, inside the older wall of lead-glass blocks, 4.0 cm wide. A photon starts a shower that spreads over several blocks, near the border over both kinds. The networks here read all hits of an event at once, crystals and glass together, and give each hit's energy to the photons it came from.
 
-The pages under Methods and Results are from simulation; some of them have the hits of a recorded random-trigger event laid on each simulated event, as real background. The pages under Hall D internal are real data of the GlueX 2025-01 run period: they carry a banner and are not to be shared outside the collaboration.
+The whole site is Hall D internal: do not share it outside the collaboration. Pages with real data of the GlueX 2025-01 run period carry a banner; the others are simulation, some with the hits of a recorded random-trigger event laid on each simulated event as real background.
+
+---
+
+*P.S. Why BRRR? Not going into the history of the covid memes: BRRR mimics the sound of an industrial printer, printing so many new scientific results based on a top-notch tuned and reconstructed ECAL.*

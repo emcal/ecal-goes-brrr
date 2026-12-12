@@ -35,7 +35,7 @@ One panel per training copy, so no curves overlap. The dashed line is the best v
 
 Read by eye: each step-size cut gives a drop, then the loss flattens; after the third cut the passes jitter by 0.5-3% around a flat level. Best pass in brackets. The one-detector network and the picture network choose their stopping point on their own loss with an added term, so their best pass on this plain loss can differ from where they stop.
 
-Which trainer of the kit makes which network: [Training the networks](../train/#the-network-families).
+Which trainer of the kit makes which network: [Training networks](../train/#the-network-families).
 
 ## Stitched network tuned on mixed events
 
@@ -66,4 +66,4 @@ Each network is copied at its stopping point and tuned on mixed and on pure even
 
 ## Settings
 
-Stopping: `ReduceLROnPlateau`, factor 0.3, patience 5, relative threshold 0.001; stop after 3 cuts and 10 passes without a new best. The peeling networks watch it only from pass 4, where their own-leftover term starts. Tuning on mixed events: the trainers' `--mask-other` option on training files made with `--mixed-with` (see [Training the networks](../train/#mixed-events)).
+Stopping: `ReduceLROnPlateau`, factor 0.3, patience 5, relative threshold 0.001; stop after 3 cuts and 10 passes without a new best. The peeling networks watch it only from pass 4, where their own-leftover term starts. Tuning on mixed events: the trainers' `--mask-other` option on training files made with `--mixed-with` (see [Training networks](../train/#mixed-events)).

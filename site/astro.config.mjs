@@ -14,40 +14,46 @@ export default defineConfig({
     starlight({
       title: 'ecal goes brrr',
       description:
-        'Attention networks that reconstruct photon showers in the GlueX forward calorimeter (lead-tungstate crystals and lead glass): training, export to halld_recon, comparison with the existing reconstruction.',
+        'Reconstruction of the GlueX forward calorimeter (ECAL), AI and classical, with its calibration and analysis: documented, reproducible and open to checking by the community.',
       logo: { src: './src/assets/logo-mark.svg', alt: 'ecal goes brrr' },
       favicon: '/favicon.svg',
       customCss: ['./src/styles/sroai.css', './src/styles/brrr.css'],
       sidebar: [
         { label: 'Home', slug: 'index' },
-        { label: 'Training', slug: 'train' },
+        { label: 'ILRECO: profile-based island clustering', slug: 'ilreco' },
         {
-          label: 'Methods',
+          label: 'AI reconstruction',
           items: [
             { label: 'Networks', slug: 'networks' },
             { label: 'Network designs', slug: 'network-designs' },
             { label: 'Stitched network in detail', slug: 'how-the-network-works' },
-            { label: 'ILRECO', slug: 'ilreco' },
-            { label: 'Calorimeter objects', slug: 'calorimeter-objects' },
-          ],
-        },
-        {
-          label: 'Results (simulation)',
-          items: [
-            { label: 'Method comparison', slug: 'comparison' },
             { label: 'Retraining', slug: 'retraining' },
+            { label: 'Fine-tuning on real Compton photons', slug: 'internal/phase13-wave-a' },
           ],
         },
         {
-          label: 'Hall D internal (real data)',
+          label: 'Method comparison',
+          items: [
+            { label: 'Simulation', slug: 'comparison' },
+            { label: 'Real data', slug: 'internal/methods-compared' },
+            { label: 'Extra π⁰ and η decays', slug: 'internal/extra-mesons' },
+          ],
+        },
+        {
+          label: 'Detector tuning',
           items: [
             { label: 'Block calibration', slug: 'internal/block-calibration' },
             { label: 'Energy corrections', slug: 'internal/energy-corrections' },
-            { label: 'Calibration report, 9 December', slug: 'internal/calibration-report' },
-            { label: 'Method comparison, real data', slug: 'internal/methods-compared' },
-            { label: 'Extra π⁰ and η decays', slug: 'internal/extra-mesons' },
             { label: 'Simulation tuning', slug: 'internal/simulation-against-data' },
-            { label: 'Fine-tuning on real Compton photons', slug: 'internal/phase13-wave-a' },
+            { label: 'Prior calibration report', slug: 'internal/calibration-report' },
+          ],
+        },
+        {
+          label: 'Software',
+          items: [
+            { label: 'Calorimeter objects in halld_recon', slug: 'calorimeter-objects' },
+            { label: 'Training networks', slug: 'train' },
+            { label: 'About this site', slug: 'about' },
           ],
         },
       ],

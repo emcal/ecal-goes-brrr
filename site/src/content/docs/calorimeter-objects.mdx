@@ -76,7 +76,7 @@ A tag is a name on a list. Asking for `DECALShower` with no tag gives the standa
 
 A job has one default per class. To run an analysis on ILRECO showers: `-PPLUGINS=ilreco_ai -PDEFTAG:DECALShower=ILRECO -PDEFTAG:DFCALShower=ILRECO`. To compare several methods shower by shower, one job can make all the tagged lists and a recording step reads each by name; a full analysis (π⁰ and η peaks) runs once per method.
 
-A network you trained goes in without any database entry: export it with the kit (`kit/export/`, a `.safetensors` file) and give it to the job with `-PAI:WEIGHTS=<file>.safetensors -PAI:TYPE=<ecalnet|onedet|local|peel_local>` ([Training the networks](../train/#step-4-export)).
+A network you trained goes in without any database entry: export it with the kit (`kit/export/`, a `.safetensors` file) and give it to the job with `-PAI:WEIGHTS=<file>.safetensors -PAI:TYPE=<ecalnet|onedet|local|peel_local>` ([Training networks](../train/#step-4-export)).
 
 ## Checks
 

@@ -15,4 +15,3 @@ site/.astro/
 # local scratch
 .scratch/
 external/
-site/src/content/docs/train.md

@@ -178,7 +178,7 @@ The same 28 027 pairs, each with the hits of one real random-trigger event added
 
 ## Method
 
-With the kit of this repository ([Training the networks](../train/)):
+With the kit of this repository ([Training networks](../train/)):
 
 - the table: `kit/score/400_score.py` (one pass over all methods and samples);
 - the figures CMP-1 to CMP-6: `kit/plots/1017_compare_figures.py`;

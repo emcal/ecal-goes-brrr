@@ -76,7 +76,7 @@ For each of the 49 candidate blocks a small network computes a score from 131 nu
 
 ### 5. Training on simulation
 
-In simulation we know the truth: for every hit, how much of its energy came from which photon (the block-truth side file of the simulation, see [Training the networks](../train/#input-files)). The code turns that into the right answer for each hit in the same 51-share form. A photon's centre is the block where it left the most energy. If that block is inside the hit's 7 × 7 window, the photon's share goes to that block; if not, it goes to "centre outside". Energy from particles that are not photons goes to "no shower".
+In simulation we know the truth: for every hit, how much of its energy came from which photon (the block-truth side file of the simulation, see [Training networks](../train/#input-files)). The code turns that into the right answer for each hit in the same 51-share form. A photon's centre is the block where it left the most energy. If that block is inside the hit's 7 × 7 window, the photon's share goes to that block; if not, it goes to "centre outside". Energy from particles that are not photons goes to "no shower".
 
 Training adjusts all the matrices so that the network's shares A come close to the true shares T. The measure of "close" is the loss: the cross-entropy of the two share lists, averaged over hits with each hit counted by its energy, so that a 2 GeV hit matters 100 times more than a 20 MeV hit.
 
