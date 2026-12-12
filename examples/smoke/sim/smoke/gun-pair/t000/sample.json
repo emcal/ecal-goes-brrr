@@ -1,0 +1,23 @@
+{
+ "name": "gun-pair",
+ "campaign": "p4-train-thr",
+ "kind": "gun",
+ "photons": 2,
+ "events": 2000,
+ "E_GeV": [
+  0.3,
+  8.0
+ ],
+ "separation_cm": [
+  0.0,
+  20.0
+ ],
+ "rndm": 222000,
+ "tasks": 150,
+ "ecal_threshold_MeV": [
+  20.0,
+  5.5
+ ],
+ "run": 132404,
+ "calib_context": "variation=mc calibtime=2025-12-24-00-00-01"
+}

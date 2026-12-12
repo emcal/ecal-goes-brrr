@@ -1,0 +1,77 @@
+/* The gold palette of the user's sites (shared with verifiedbyhuman's site.css), which is also the palette of the ECAL
+   goes BRRR logo: gold on near-black with cream text in dark; warm paper with deep gold text in light, where bright
+   gold #ffc531 is only a fill under dark letters (as text on paper it is unreadable).
+   Loaded after sroai.css, which keeps the layout, tables, diagrams and report styles. Starlight's own styles live in
+   cascade layers, so these unlayered rules win. The diagram colours that carry meaning (purple = learned steps,
+   brown = fixed rules, teal = crystals, orange = lead glass) stay as they are: the captions name them. */
+
+:root,
+:root[data-theme='dark'] {
+  --brrr-gold: #ffc531;          /* bright gold: dark-mode text accents, and fills with dark letters in both themes */
+  --brrr-fill-text: #0a0906;
+
+  --sl-color-white: #f5e6c0;     /* headings: cream */
+  --sl-color-gray-1: #e6d8b4;
+  --sl-color-gray-2: #c9bd9f;    /* body text */
+  --sl-color-gray-3: #8f866f;    /* captions, muted */
+  --sl-color-gray-4: #5e574a;
+  --sl-color-gray-5: #221e17;    /* borders */
+  --sl-color-gray-6: #110f0b;    /* sidebar, header */
+  --sl-color-black: #080705;
+
+  --sl-color-accent-low: #2a2720;
+  --sl-color-accent: #c9930f;
+  --sl-color-accent-high: #ffc531;
+  --sl-color-text-accent: #ffc531;
+  --sl-color-bg-inline-code: #17140f;
+
+  --bg-soft: #0d0b08;            /* striped table rows */
+  --divider: #2a2720;
+}
+
+:root[data-theme='light'] {      /* warm paper; bright gold is never text here, only a fill */
+  --sl-color-white: #1a1712;
+  --sl-color-gray-1: #2c271e;
+  --sl-color-gray-2: #4f4838;
+  --sl-color-gray-3: #706754;    /* captions: #7d7461 darkened to 4.5:1 on paper */
+  --sl-color-gray-4: #a59c86;
+  --sl-color-gray-5: #e4dcc6;
+  --sl-color-gray-6: #f3ecdb;
+  --sl-color-gray-7: #f8f3e6;
+  --sl-color-black: #fbf7ee;
+
+  --sl-color-accent-low: #f5e6bd;
+  --sl-color-accent: #95610c;
+  --sl-color-accent-high: #6b4607;
+  --sl-color-text-accent: #95610c;
+  --sl-color-bg-inline-code: #f3ecdb;
+
+  --bg-soft: #f8f3e6;
+  --divider: #e4dcc6;
+}
+
+/* the header carries the logo's ground in both themes, with a thin gold rule under it */
+header.header { border-bottom: 1px solid color-mix(in srgb, var(--sl-color-accent) 45%, transparent); }
+:root[data-theme='dark'] header.header { background: #050403; }
+
+/* the site name in the wordmark's letters: cream with the gold "brrr" feel */
+.site-title { color: var(--sl-color-white); letter-spacing: 0.02em; }
+
+/* the current page in the sidebar: gold on a dark amber ground */
+:root[data-theme='dark'] .sidebar-content a[aria-current='page'] { background: var(--sl-color-accent-low); color: var(--brrr-gold); }
+
+/* the home page: the logo's soft gold glow behind the hero */
+:root[data-theme='dark'] .hero { background: radial-gradient(ellipse at 70% 45%, rgba(255, 197, 49, 0.12), transparent 60%); }
+
+/* buttons on the home page: a bright gold fill with dark letters, in both themes */
+.sl-link-button.primary { background: var(--brrr-gold); border-color: var(--brrr-gold); color: var(--brrr-fill-text); }
+
+/* neutral parts of the explainer diagrams follow the warm ground */
+:root[data-theme='dark'] .diagram { --fg: #f5e6c0; --muted: #8f866f; --line: #2a2720; --panel: #110f0b; }
+:root[data-theme='light'] .diagram { --line: #e4dcc6; --panel: #ffffff; }
+
+/* home page cards: every card in gold (Starlight cycles purple, orange, green, blue) */
+.card-grid > .card, .card { --sl-card-border: var(--sl-color-accent); --sl-card-bg: var(--sl-color-accent-low); }
+
+/* "note" boxes in gold (Starlight draws them blue); the red "danger" box keeps its colour: it carries the internal banner */
+.starlight-aside--note { --sl-color-asides-text-accent: var(--sl-color-text-accent); --sl-color-asides-border: var(--sl-color-accent); background-color: var(--sl-color-accent-low); }

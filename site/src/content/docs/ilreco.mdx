@@ -1,0 +1,33 @@
+---
+title: ILRECO
+description: The island method of the ilreco library - islands of touching blocks, peaks, shower profiles, the fit - and how it is used on this site as a reference beside the existing reconstruction and the networks.
+---
+import Diagram from '../../components/Diagram.astro';
+import steps from '../../diagrams/ilreco-steps.svg?raw';
+
+ILRECO is the island method of shower reconstruction for calorimeters of square blocks, kept in the open library [ilreco](https://github.com/emcal/ilreco) (MIT licence). Its algorithms come from the reconstruction of the PrimEx HyCal calorimeter at Jefferson Lab, which also had a lead-tungstate insert inside lead glass. The library was modernised in 2020-2026 and keeps those algorithms expression for expression. It is plain C11 with no dependencies, with a C++ wrapper and a Python package (`pip install ilreco`).
+
+**Documentation:** [emcal.github.io/ilreco](https://emcal.github.io/ilreco/). The pages behind each step below: [algorithms](https://emcal.github.io/ilreco/algorithms.html), [clustering and peaks](https://emcal.github.io/ilreco/clustering.html), [shower profiles](https://emcal.github.io/ilreco/profiles.html), [the χ² fit](https://emcal.github.io/ilreco/chi2-method.html), [overlapping showers](https://emcal.github.io/ilreco/two-gamma.html), [installation](https://emcal.github.io/ilreco/install.html).
+
+On this site ILRECO is the second reference beside the existing reconstruction of halld_recon: a well-tested method with a different design, run on the same hits as the networks.
+
+## Steps
+
+<Diagram svg={steps} id="ILR-1">The island method. Every step after the first is a fixed rule; the only tuned parts are the shower profiles and the energy calibration.</Diagram>
+
+1. **Islands.** Blocks with energy that touch at a side or a corner form an island. There is no energy threshold at this step.
+2. **Peaks.** A block is a peak when none of its neighbours in the island has more energy and its energy is above a seed threshold. The threshold grows with the island's energy, so a large shower's fluctuations do not become extra peaks.
+3. **Energy sharing.** An island with one peak is one shower. In an island with several peaks the blocks are split between them by the expected share of each shower, from the shower profile, repeated 6 times.
+4. **Fit.** Each shower's position is the one whose expected pattern of block energies, from the profile, matches the measured one best (smallest χ², including neighbouring blocks that saw nothing). Its energy is the summed energy divided by the fraction the profile says the blocks contain.
+5. **Two merged showers** (off by default). A single-peak cluster can be tested for being two showers; the split is kept only when it fits clearly better.
+
+**Shower profiles.** A profile is a table of the mean fraction of a shower's energy that a block receives at each offset from the shower's centre, and its spread, in units of the block size. ilreco ships one for lead-tungstate crystals (`prof_pwo.dat`) and one for lead glass (`prof_lg.dat`). A profile belongs to one block size and material: a wrong one shows as poorer resolution or positions pulled toward block centres.
+
+## Use on this site
+
+- **Two detectors, two passes.** ILRECO clusters the crystals and the lead glass separately, each with its own profile. The `ilreco_ai` plugin then joins the two lists at the border (see [Calorimeter objects](../calorimeter-objects/)). A photon at the border can still come out in two pieces: 10-95% of single border photons in simulation, depending on side and energy ([Stitched network in detail](../how-the-network-works/#7-border-rules)).
+- **Profiles and calibration.** The profiles were tuned for this calorimeter, and the energy scale and the error bands per detector and energy were fitted on simulated single photons (`kit/infer/211_ilreco_calibrate.py`), as for the stitched network.
+- **In halld_recon.** The plugin makes `DECALShower` and `DFCALShower` lists under the tag `ILRECO`. One job option sends them to the rest of the reconstruction: `-PPLUGINS=ilreco_ai -PDEFTAG:DECALShower=ILRECO -PDEFTAG:DFCALShower=ILRECO`.
+- **In the kit.** The ruler (`kit/score/400_score.py`) reads the two profile tables of ilreco to split the energy of hits when a reference method lists a shower's hits without their energies. `kit/score/get_ilreco_profiles.sh` fetches them from the ilreco version the program scored with (commit `fdcd4a1c`).
+
+How ILRECO compares with the existing reconstruction and the networks on the same events: [Method comparison](../comparison/).

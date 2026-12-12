@@ -1,0 +1,12 @@
+---
+// A mermaid flowchart, drawn in the browser (mermaid is bundled with the site, no outside request).
+interface Props { code: string }
+const { code } = Astro.props;
+---
+<pre class="mermaid">{code}</pre>
+<script>
+  import mermaid from 'mermaid';
+  const dark = document.documentElement.dataset.theme === 'dark';
+  mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict' });
+  mermaid.run({ querySelector: 'pre.mermaid' });
+</script>

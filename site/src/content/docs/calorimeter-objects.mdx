@@ -1,0 +1,94 @@
+---
+title: Calorimeter objects in halld_recon
+description: The chain of halld_recon objects from calorimeter readout to photons, and the place where the ilreco_ai plugin adds ILRECO and network showers.
+---
+import Mermaid from '../../components/Mermaid.astro';
+
+export const chain = `flowchart TB
+  subgraph E["ECAL (PbWO4 crystals, 40 x 40)"]
+    E1["DECALDigiHit<br/>raw pulse values"] --> E2["DECALHit<br/>calibrated block energy, time"] --> E3["DECALCluster<br/>neighbouring hits grouped"] --> E4["DECALShower<br/>photon candidate: E, x, y, z, t"]
+  end
+  subgraph F["FCAL (lead glass, 59 x 59)"]
+    F1["DFCALDigiHit"] --> F2["DFCALHit"] --> F3["DFCALCluster"] --> F4["DFCALShower"]
+  end
+  B["DBCALShower, DCCALShower<br/>(barrel, Compton calorimeter)"]
+  T["DTrackTimeBased<br/>charged tracks"]
+  T --> M
+  E4 --> M["DDetectorMatches<br/>which shower each track points to"]
+  F4 --> M
+  B --> M
+  M -->|"showers matched to a track"| C["DChargedTrackHypothesis<br/>track + its shower (E/p: electron ID)"] --> C2["DChargedTrack"]
+  M -->|"showers matched to no track"| N["DNeutralShower<br/>all calorimeters; ECAL + FCAL border showers joined"]
+  N --> H["DNeutralParticleHypothesis<br/>each shower tried as photon and as neutron"] --> P["DNeutralParticle"]
+  C2 --> A["Analysis: reactions, kinematic fits, trees"]
+  P --> A`;
+
+export const plugin = `flowchart TB
+  H1["DECALHit"] --> I
+  H2["DFCALHit"] --> I
+  R["DEventRFBunch<br/>beam-bunch time"] --> I
+  I["one engine per method, whole forward calorimeter at once<br/>DIlrecoShower (ILRECO) or DIlrecoShower:AI (network)"]
+  I --> S1["DECALShower:ILRECO / :AI<br/>showers centred in the crystals"]
+  I --> S2["DFCALShower:ILRECO / :AI<br/>showers centred in the glass"]
+  S1 -->|"-PDEFTAG:DECALShower=AI"| M["DDetectorMatches, DNeutralShower, analysis<br/>(unchanged)"]
+  S2 -->|"-PDEFTAG:DFCALShower=AI"| M`;
+
+`DECALShower` holds showers of the ECAL only: the PbWO4 crystal insert in the middle of the forward calorimeter. `DFCALShower` holds showers of the FCAL lead glass only. Each is made from its own detector's hits, one after the other.
+
+`DNeutralShower` is the list physics analyses use for photons. It collects showers from all four calorimeters (barrel BCAL, FCAL, ECAL and the small CCAL), keeps only the showers that no charged track points to, and joins an ECAL and an FCAL shower at the crystal-glass border into one.
+
+An electron leaves a track in the drift chambers. The track is extrapolated to the calorimeter and its shower is matched to it (`DDetectorMatches`). A matched shower never becomes a `DNeutralShower`: it stays with the track (`DChargedTrackHypothesis`), where its energy over the track momentum, E/p, identifies the electron. "Neutral" in GlueX means "not matched to any track".
+
+**What we add:** two more ways to make `DECALShower` and `DFCALShower` lists, under the tags `ILRECO` and `AI`. They read the same hits, reconstruct the crystals and the glass together in one pass, and hand over ordinary `DECALShower` and `DFCALShower` objects. One switch per job (`DEFTAG`) tells the rest of the software to use them; matching, neutral showers and analyses then run unchanged on top.
+
+## Readout-to-particle chain
+
+GlueX reconstruction is a chain of factories. A factory makes one kind of object from other objects, and only when some later step asks for them. Each object type is a C++ class whose name starts with D. Read the diagram top to bottom: readout values become calibrated hits, hits become clusters, clusters become showers, showers become particles.
+
+<Mermaid code={chain} />
+
+*The default chain of halld_recon for the forward calorimeters. ECAL and FCAL run separately until `DNeutralShower`; `DDetectorMatches` decides what is charged and what is neutral. BCAL and CCAL feed the same steps and are drawn as one box.*
+
+## Border showers and neutral matching
+
+**The border.** A photon that hits near the crystal-glass border can leave energy in both detectors, so the default chain makes two showers. `DNeutralShower` joins an ECAL and an FCAL shower into one (detector system `ECAL_FCAL`) when both are flagged "near the border" and their centres are closer than about 8.9 cm (a cut of 80 cm² on the squared distance, parameter `NeutralShower:ECAL_FCAL_CUT`).
+
+**"Neutral" is a matching result.** A photon whose shower happens to lie on a track's extrapolation is lost to the neutral list; an electron whose track was not reconstructed appears in it. The neutral list also stores, without cutting, whether a TOF or start-counter hit sits near the shower, so an analysis can reject charged particles that have no track.
+
+## ILRECO and network entry points
+
+Our plugin starts from the same calibrated hits (`DECALHit`, `DFCALHit`, plus the beam-bunch time to pick each block's pulse) and replaces the two middle steps, clustering and shower making. It does so for the crystals and the glass together, so a shower across the border is one shower from the start. The result is split back into the two ordinary types, so every later step reads them as usual.
+
+<Mermaid code={plugin} />
+
+*The engine decides a shower's detector by where its centre lies (for a shower joined across the border, by its larger part) and flags joined showers "near the border". Each shower keeps the energy it takes from every hit, on both sides of the border.*
+
+## Tags
+
+A tag is a name on a list. Asking for `DECALShower` with no tag gives the standard showers; asking for `DECALShower:ILRECO` gives ours. Code that asks without a tag, such as `DDetectorMatches` and `DNeutralShower`, gets the job's default tag, which is empty unless the job sets `-PDEFTAG:<class>=<tag>`. That switch is JANA's own, older than this work; tracking uses it to swap track fitters.
+
+| Tag | Made by | Configured by |
+|---|---|---|
+| (none) | the standard reconstruction | the collaboration's tables, as today |
+| `ILRECO` | the island method (ilreco library) on both grids, joined at the border | calibration table `/ECAL/ilreco/config`; profile and calibration files under `/ECAL/ilreco/` |
+| `AI` | the network named by code name | `/ECAL/ai/config` (default network) and `/ECAL/ai/networks` (one row per code name); weights under `/ECAL/ai/`; `-PAI:NETWORK=<code name>` overrides |
+| `AI_<code name>` | more networks in the same job, for comparisons | `-PILRECO_AI:NETWORKS=od4t,vbpc` |
+
+A job has one default per class. To run an analysis on ILRECO showers: `-PPLUGINS=ilreco_ai -PDEFTAG:DECALShower=ILRECO -PDEFTAG:DFCALShower=ILRECO`. To compare several methods shower by shower, one job can make all the tagged lists and a recording step reads each by name; a full analysis (π⁰ and η peaks) runs once per method.
+
+A network you trained goes in without any database entry: export it with the kit (`kit/export/`, a `.safetensors` file) and give it to the job with `-PAI:WEIGHTS=<file>.safetensors -PAI:TYPE=<ecalnet|onedet|local|peel_local>` ([Training the networks](../train/#step-4-export)).
+
+## Checks
+
+**Checked:** the plugin's ILRECO and stitched-network showers are identical to the code used in the studies (2000 simulated events, every field), with settings given on the command line or read from a copy of the calibration database.
+
+**Not yet checked:** that `DNeutralShower` is built from our showers when `DEFTAG` is set, and that a charged track is matched to our showers the same way as to the standard ones.
+
+## Sources in halld_recon master
+
+- Neutral showers: `libraries/PID/DNeutralShower_factory.cc` reads `DBCALShower`, `DFCALShower`, `DECALShower`, `DCCALShower`; skips showers with `Get_IsMatchedToTrack`; joins ECAL and FCAL showers flagged near the border within `ECAL_FCAL_CUT`; stores TOF and SC proximity.
+- Matching: `libraries/PID/DDetectorMatches_factory.cc` (`MatchToBCAL`, `MatchToFCAL`, `MatchToECAL` for each time-based track); `DChargedTrackHypothesis.h` carries the FCAL and ECAL shower match parameters.
+- Neutral particles: `DNeutralParticleHypothesis_factory.cc` makes a Gamma and a Neutron hypothesis per neutral shower; `DNeutralParticle_factory.cc` groups them.
+- Showers from clusters: `libraries/ECAL/DECALShower_factory.cc` reads `DECALCluster`; `libraries/FCAL/DFCALShower_factory.cc` reads `DFCALCluster`; clusters read `DECALHit` and `DFCALHit`, which read the digitized hits.
+- Default tags: JANA2 `Services/JComponentManager.cc` collects `DEFTAG:` parameters and sets them on every event.
+- Our plugin: `src/plugins/Utilities/ilreco_ai` on the branch `ilreco_ai` of halld_recon (not yet in the collaboration's repository).

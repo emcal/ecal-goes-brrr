@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# outputs of the kit (the smoke example writes here)
+runs/
+examples/smoke/out/
+
+# website build
+site/node_modules/
+site/dist/
+site/.astro/
+
+# local scratch
+.scratch/
+external/
+site/src/content/docs/train.md

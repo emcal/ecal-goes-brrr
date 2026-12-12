@@ -1,0 +1,19 @@
+[project]
+name = "ecal-goes-brrr"
+version = "0.1.0"
+description = "Train attention networks that reconstruct showers in the GlueX forward calorimeter (FCAL + ECAL), export them for halld_recon, score and plot them."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "torch>=2.4",
+    "uproot>=5.3",
+    "awkward>=2.6",
+    "pyyaml>=6",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[tool.uv]
+# The kit is a set of scripts run with `uv run python kit/<step>/<script>.py`, not an installed package.
+package = false

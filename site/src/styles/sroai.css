@@ -1,0 +1,134 @@
+/* The SRO AI website theme (sroai.github.io, VitePress: .vitepress/theme/custom.css and logo.css) carried over to
+   Starlight: the type stacks, a 900 px reading column, tables with borders and striped rows, rounded images, the logo
+   with its own dark ground and rounded corners. The colours are in brrr.css (the logo's palette), loaded after this
+   file. Starlight's own styles live in cascade layers, so these unlayered rules win. */
+
+:root {
+  --sl-font: 'Source Sans Pro', 'Source Sans 3', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sl-font-mono: 'Fira Code', 'JetBrains Mono', ui-monospace, monospace;
+  --sl-content-width: 56.25rem;   /* 900 px, as --vp-content-width */
+  --sl-sidebar-width: 17.5rem;    /* 280 px, as --vp-sidebar-width */
+}
+
+/* logo: the image carries its own dark ground, so round its corners in the header */
+.site-title img { border-radius: 5px; height: 2.4rem; }
+
+/* tables: full width, borders, striped rows */
+.sl-markdown-content table {
+  width: 100%;
+  display: table;
+  border-collapse: collapse;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+.sl-markdown-content tr:nth-child(2n) { background-color: var(--bg-soft); }
+.sl-markdown-content th,
+.sl-markdown-content td { border: 1px solid var(--divider); padding: 6px 10px; }
+.sl-markdown-content td { font-variant-numeric: tabular-nums; }
+
+/* code blocks and images */
+.sl-markdown-content .expressive-code .frame { border-radius: 8px; }
+.sl-markdown-content img { border-radius: 8px; max-width: 100%; height: auto; }
+
+/* figure captions written as an emphasised paragraph right after the image */
+.sl-markdown-content p:has(> img) + p > em:only-child { color: var(--sl-color-gray-3); font-size: 0.92em; }
+
+/* the home page hero */
+.hero img { border-radius: 24px; }
+
+/* ---- diagrams of "How the network works": the classes of the original explainer page --------------------------- */
+.diagram {
+  --fg: #1d1f24; --muted: #5d6068; --line: #d9d4c7; --panel: #fffdf8;
+  --acc: #3b3fb6; --acc-soft: #e6e6fa; --crys: #0e7c74; --crys-soft: #d5efec;
+  --glas: #b5620e; --glas-soft: #f7e3cc; --rule: #7a5d2a; --rule-soft: #f1e8d6;
+  margin: 1.5rem 0;
+}
+:root[data-theme='dark'] .diagram {
+  --fg: #e7e6e1; --muted: #a3a6ae; --line: #343843; --panel: #1c1f26;
+  --acc: #a8abff; --acc-soft: #2a2c4d; --crys: #4fd1c5; --crys-soft: #173b39;
+  --glas: #f0a14a; --glas-soft: #3d2a14; --rule: #d8b878; --rule-soft: #332a1a;
+}
+.diagram svg { width: 100%; height: auto; max-width: 100%; display: block; }
+.diagram.narrow svg { max-width: 520px; margin: 0 auto; }
+.diagram figcaption { color: var(--sl-color-gray-3); font-size: 0.92em; margin-top: 0.5rem; }
+.diagram .lbl { font: 13px 'Source Sans Pro', 'Inter', sans-serif; fill: var(--fg); }
+.diagram .sm { font: 12px 'Source Sans Pro', 'Inter', sans-serif; fill: var(--muted); }
+.diagram .b { font-weight: 600; fill: var(--fg); }
+.diagram .acc { fill: var(--acc); font-weight: 600; }
+.diagram .crys { fill: var(--crys-soft); stroke: var(--crys); stroke-width: .6; }
+.diagram .glas { fill: var(--glas-soft); stroke: var(--glas); stroke-width: .8; }
+.diagram .hitc { fill: var(--crys); } .diagram .hitg { fill: var(--glas); } .diagram .hitn { fill: var(--acc); }
+.diagram .miss { fill: none; stroke: var(--line); stroke-dasharray: 3 3; }
+.diagram .hitbox { fill: none; stroke: var(--fg); stroke-width: 3; }
+.diagram .box { fill: var(--panel); stroke: var(--line); stroke-width: 1.2; }
+.diagram .boxnet { fill: var(--acc-soft); stroke: var(--acc); stroke-width: 1.4; }
+.diagram .boxrule { fill: var(--rule-soft); stroke: var(--rule); stroke-width: 1.4; }
+.diagram .mat { fill: var(--acc-soft); stroke: var(--acc); stroke-width: 1.2; }
+.diagram .matline { fill: none; stroke: var(--acc); stroke-width: 1.2; }
+.diagram .strokefg { stroke: var(--fg); stroke-width: 1.4; fill: none; }
+.diagram .strokeacc { stroke: var(--acc); fill: none; }
+.diagram .fillfg { fill: var(--fg); } .diagram .fillacc { fill: var(--acc); }
+.diagram .fillcrys { fill: var(--crys); } .diagram .fillglas { fill: var(--glas); }
+.diagram .grid { stroke: var(--line); stroke-width: 1; }
+
+/* mermaid diagrams are drawn in the browser; keep the source text hidden until then */
+pre.mermaid:not([data-processed]) { visibility: hidden; }
+pre.mermaid { background: transparent; border: 0; display: flex; justify-content: center; }
+
+/* Report pages carried from the program (src/content/docs/internal/), inside <div class="report">: their tables, number
+   tiles, folded parts, status pills and formulas keep the classes of the original page. */
+.sl-markdown-content .report {
+  --rp-rule: var(--sl-color-hairline-light);
+  --rp-surface: var(--sl-color-bg-nav);
+  --rp-muted: var(--sl-color-gray-3);
+  --rp-before: #7d838a;
+  --rp-ok: #1d6b3a; --rp-ok-soft: #e2f2e7;
+  --rp-pend: #8a5a00; --rp-pend-soft: #fbf0d9;
+  --rp-no: #5a5f66; --rp-no-soft: #eceef1;
+  --rp-accent-soft: #e4eef9;
+}
+:root[data-theme='dark'] .sl-markdown-content .report {
+  --rp-before: #a3a9b0;
+  --rp-ok: #7fd39c; --rp-ok-soft: #173023;
+  --rp-pend: #f0c062; --rp-pend-soft: #33290f;
+  --rp-no: #b5bcc4; --rp-no-soft: #252c34;
+  --rp-accent-soft: #1b2b3e;
+}
+.sl-markdown-content .report .figcap { font-size: 0.9rem; color: var(--rp-muted); }
+.sl-markdown-content .report .figcap b { color: var(--sl-color-white); }
+.sl-markdown-content .report .meta { font-size: 0.9rem; color: var(--rp-muted); }
+.sl-markdown-content .report .answer { border: 1px solid var(--rp-rule); border-radius: 6px; padding: 1rem 1.2rem 0.4rem; }
+.sl-markdown-content .report .answer h2 { border: 0; margin: 0 0 0.5rem; padding: 0; font-size: 1.15rem; }
+.sl-markdown-content .report .answer dt { font-weight: 600; color: var(--sl-color-text-accent); margin-top: 0.5rem; }
+.sl-markdown-content .report .answer dd { margin: 0 0 0.4rem; }
+.sl-markdown-content .report .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); gap: 0.8rem; }
+.sl-markdown-content .report .kpi { border: 1px solid var(--rp-rule); border-radius: 6px; padding: 0.7rem 0.9rem; margin: 0; min-width: 0; }
+.sl-markdown-content .report .kpi .v { font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; margin: 0; }
+.sl-markdown-content .report .kpi .l { font-size: 0.83rem; color: var(--rp-muted); line-height: 1.35; margin: 0.2rem 0 0; }
+.sl-markdown-content .report .b { color: var(--rp-before); }
+.sl-markdown-content .report .a { color: var(--sl-color-text-accent); font-weight: 600; }
+.sl-markdown-content .report .tw { overflow-x: auto; }
+.sl-markdown-content .report .tw table { display: table; font-variant-numeric: tabular-nums; }
+.sl-markdown-content .report caption { text-align: left; font-size: 0.9rem; color: var(--rp-muted); padding-bottom: 0.4rem; caption-side: top; }
+.sl-markdown-content .report td.r, .sl-markdown-content .report th.r { text-align: right; white-space: nowrap; }
+.sl-markdown-content .report tr.sum td { font-weight: 600; }
+.sl-markdown-content .report details { border: 1px solid var(--rp-rule); border-radius: 5px; }
+.sl-markdown-content .report details > summary { cursor: pointer; padding: 0.55rem 0.9rem; font-weight: 600; }
+.sl-markdown-content .report details[open] > summary { border-bottom: 1px solid var(--rp-rule); }
+.sl-markdown-content .report details > .in { padding: 0.8rem 0.9rem 0.3rem; margin: 0; }
+.sl-markdown-content .report .formula { font-family: var(--sl-font-mono); font-size: 0.92rem; background: var(--sl-color-bg-inline-code); padding: 0.6rem 0.8rem; border-radius: 4px; overflow-x: auto; white-space: pre; }
+.sl-markdown-content .report .note { border-left: 3px solid var(--sl-color-accent); padding: 0.2rem 0 0.2rem 0.9rem; }
+.sl-markdown-content .report .pill { display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 0.05rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+.sl-markdown-content .report .pill.ok { background: var(--rp-ok-soft); color: var(--rp-ok); }
+.sl-markdown-content .report .pill.pend { background: var(--rp-pend-soft); color: var(--rp-pend); }
+.sl-markdown-content .report .pill.no { background: var(--rp-no-soft); color: var(--rp-no); }
+.sl-markdown-content .report .pill.adopt { background: var(--rp-accent-soft); color: var(--sl-color-text-accent); }
+.sl-markdown-content .report dl.gloss { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr; gap: 0.35rem 1rem; }
+.sl-markdown-content .report dl.gloss dt { font-weight: 600; margin: 0; }
+.sl-markdown-content .report dl.gloss dd { margin: 0; }
+@media (max-width: 560px) { .sl-markdown-content .report dl.gloss { grid-template-columns: 1fr; } }
+.sl-markdown-content .report figure .diagram { border: 1px solid var(--rp-rule); border-radius: 4px; padding: 10px; overflow-x: auto; color: var(--sl-color-white); }
+.sl-markdown-content .report figure .diagram svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.sl-markdown-content .report svg .svg-accent { fill: var(--sl-color-text-accent); }
+.sl-markdown-content .report svg .svg-accent-stroke { stroke: var(--sl-color-text-accent); fill: none; }
+.sl-markdown-content .report figure figcaption { font-size: 0.9rem; color: var(--rp-muted); margin-top: 0.5rem; }

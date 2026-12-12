@@ -1,0 +1,189 @@
+---
+title: Stitched network, step by step
+description: The stitched network explained step by step for a reader who knows matrix multiplication and the idea of training, and has never seen the code.
+---
+import Diagram from '../../components/Diagram.astro';
+import calorimeter from '../../diagrams/calorimeter.svg?raw';
+import pipeline from '../../diagrams/pipeline.svg?raw';
+import attention from '../../diagrams/attention.svg?raw';
+import windowSvg from '../../diagrams/window.svg?raw';
+import loss from '../../diagrams/loss.svg?raw';
+import border from '../../diagrams/border.svg?raw';
+
+The early network of the calorimeter program, still one of the best, explained step by step for a reader who knows matrix multiplication and the idea of training, and has never seen the code. In the program it is called the stitched network (internal name V8, with its 4 cm border join); its code is `kit/nets/310_ecal_net.py`.
+
+:::tip[In five lines]
+The network is one small learned function, about 110 000 numbers, that looks at all the hits of an event at once, crystals and lead glass together. For every hit it answers one question: which nearby photon does my energy belong to, and in what fraction? Adding those fractions up block by block gives the photons.
+
+On simulated single photons it measures energy as well as the island method in the crystals and in the glass (3.19% against 3.20% at 1-2 GeV in the crystals). At the crystal-glass border it is better: 4.24% against 4.92% ± 0.12% at 4-12 GeV. It separates two photons 4-8 cm apart at the border in 92% of cases, where the methods as they run today separate 5-7%.
+
+Not all of it is learned: each hit can only point at blocks of its own detector, and two fixed rules stitch a border photon back together. All numbers on this page come from simulation.
+:::
+
+## The problem
+
+The forward calorimeter of GlueX measures photons. A photon that enters it starts a shower: a cascade of electrons, positrons and softer photons that spreads its energy over several neighbouring blocks. Each block reports the energy it collected; a block with energy is a hit. The job of a reconstruction is to go back from the hits to the photons: how many there were, and each one's energy, position and time.
+
+Two things make this hard. When two photons land close together, their showers overlap and a hit holds energy from both. And the calorimeter is two detectors: an insert of small lead-tungstate crystals (2.09 cm wide) in the middle, surrounded by larger lead-glass blocks (4.0 cm wide). A photon near the border leaves energy in both.
+
+<Diagram svg={calorimeter} id="V8E-1">A photon 1.5 cm from the border spreads into both detectors. Darker blocks hold more energy (drawn by hand from a smooth profile, for illustration; block sizes are real). The island method clusters each detector on its own and sees two clusters here; the network sees all these hits in one list.</Diagram>
+
+## The idea
+
+Think of each hit as a voter. Every hit casts its energy as votes for the block it believes is the centre of its photon. It can split its vote: 60% to one centre and 40% to another when two photons overlap. The network's only job is to produce these votes. After it, plain bookkeeping counts the votes per block, and a block with enough energy is a photon.
+
+<Diagram svg={pipeline} narrow id="V8E-2">From hits to photons in eight steps. The purple steps are learned: they contain the numbers fitted in training. The brown steps are fixed rules, written by hand and the same for every event.</Diagram>
+
+## Step by step
+
+### 1. Hit features
+
+For each hit the code writes a row of six numbers: the block's position x and y (in metres, so the values stay near 1), the logarithm of its energy (so 0.01 GeV and 10 GeV differ by 7 instead of 1000), a 1 or 0 for "is a crystal", a 1 or 0 for "is lead glass", and the block width divided by 4 cm. An event with N hits is a table of N rows and 6 columns.
+
+The order of the rows means nothing: the network treats the hits as a set. Hits also pass the same cleaning as for the island method: above the readout threshold, from a working block, within 10 ns of the event's largest hit in that detector. So both methods see the same hits.
+
+### 2. Embedding
+
+Each row of 6 numbers is multiplied by a learned 6 × 64 matrix, and a learned list of 64 numbers is added. Now every hit is described by 64 numbers instead of 6. These 64 numbers have no fixed meaning; training decides what they encode. Call the whole table H, with N rows and 64 columns.
+
+```text
+h = x · W + b        x: 1 × 6     W: 6 × 64     b: 1 × 64     h: 1 × 64
+```
+
+### 3. Attention
+
+One hit alone cannot know whether it belongs to one photon or two; it must look at its neighbours. Attention is the step that lets it. From H the network makes three new tables by three more matrix products: Q ("what am I looking for"), K ("what do I offer") and V ("what I pass on"). The dot product of hit i's row of Q with hit j's row of K is a score for how much i should listen to j. A softmax turns each row of scores into weights that are positive and add up to 1 (softmax of scores s is e<sup>s</sup> divided by the sum of all e<sup>s</sup>). Hit i's new row is the weighted average of the rows of V.
+
+<Diagram svg={attention} id="V8E-3">One attention head is four matrix products and one softmax. The N × N grid is illustrative: in each row, darker means hit i listens more to hit j. Nobody tells the network which hits are neighbours; it can learn that from x and y, which are part of every row.</Diagram>
+
+The network runs four such heads side by side, each with its own matrices of 64 × 16, and glues their outputs back into 64 columns (one more 64 × 64 matrix). Then each hit's 64 numbers pass through a small two-layer network of their own: multiply by 64 × 128, set negative values to zero (this is called ReLU), multiply by 128 × 64. Two habits keep training stable: before each part the rows are rescaled to mean 0 and spread 1 (layer normalisation), and after each part the input is added back to the output (a residual connection), so a layer only has to learn a correction.
+
+```text
+one layer:   H ← H + Attention(Norm(H))
+             H ← H + MLP(Norm(H))
+repeated 3 times with different matrices, then H ← Norm(H)
+```
+
+This block of attention plus small network is the standard transformer layer, used unchanged from the library. What follows is specific to this program.
+
+### 4. Output: 51 shares per hit
+
+Now each hit chooses where its energy goes. The candidates are the 49 blocks of a 7 × 7 window around it, in its own detector, plus two extra choices: "no shower" (energy from something that is not a photon, for example a stray particle) and "centre outside" (a photon whose centre lies beyond the window, which includes every photon centred in the other detector).
+
+For each of the 49 candidate blocks a small network computes a score from 131 numbers: the hit's own 64, the 64 of whatever hit sits in that candidate block (zeros if the block is empty), the block's offset in rows and columns, and a 1 or 0 for "there is a hit there". It multiplies by 131 × 64, applies ReLU, multiplies by 64 × 1. The two extra choices get their scores straight from the hit's 64 numbers (64 × 2). A candidate that is no real block (beyond the edge of the detector) gets a score of minus infinity, so its share is exactly 0. A softmax over all 51 scores gives the shares.
+
+<Diagram svg={windowSvg} narrow id="V8E-4">One hit's answer: its energy split over possible centres, adding up to 1. Illustrative numbers for a crystal hit between two photons: 0.62 to the centre block of one photon, 0.28 to the centre of another, 2% "no shower", 8% "centre outside". Dashed squares are positions where the detector has no block.</Diagram>
+
+### 5. Training on simulation
+
+In simulation we know the truth: for every hit, how much of its energy came from which photon (the block-truth side file of the simulation, see [Training the networks](../train/#input-files)). The code turns that into the right answer for each hit in the same 51-share form. A photon's centre is the block where it left the most energy. If that block is inside the hit's 7 × 7 window, the photon's share goes to that block; if not, it goes to "centre outside". Energy from particles that are not photons goes to "no shower".
+
+Training adjusts all the matrices so that the network's shares A come close to the true shares T. The measure of "close" is the loss: the cross-entropy of the two share lists, averaged over hits with each hit counted by its energy, so that a 2 GeV hit matters 100 times more than a 20 MeV hit.
+
+```text
+L = − Σ_i E_i Σ_j T_ij · ln A_ij  /  Σ_i E_i        i: hits     j: the 51 choices
+```
+
+The trainer shows the network 64 events at a time, computes L, works out how L changes with every one of the 110 000 numbers (the gradient), and moves each number a small step downhill. One pass over the 2.38 million training events is an epoch; there are 12, taking about 2 hours on one large graphics card. After every epoch the loss is measured on 84 000 validation events that training never uses, and the best state is kept.
+
+<Diagram svg={loss} narrow id="V8E-5">Validation loss of training run 1 falls from 0.144 to 0.101 over 12 epochs and is still falling at the end. Runs 2 and 3, same recipe with other random starting values, end at 0.102 and 0.103. A loss of 0 would mean every share exactly right.</Diagram>
+
+### 6. Shower assembly
+
+The rest is bookkeeping, the same in every event. For each block, add up energy × share over all hits that voted for it. This is one more matrix product: a row of hit energies times the table of shares.
+
+| worked example | energy (GeV) | share to block A | share to block B | other |
+|---|---|---|---|---|
+| hit 1 | 1.00 | 0.9 | 0.1 | 0 |
+| hit 2 | 0.40 | 0.5 | 0.5 | 0 |
+| hit 3 | 0.60 | 0 | 0.95 | 0.05 |
+| collected | | 1.10 | 0.83 | 0.03 |
+
+Block A collects 1.00 × 0.9 + 0.40 × 0.5 = 1.10 GeV and block B collects 0.83 GeV: two photons. Hit 2 sat between them and was split in half. A block that collects at least 0.05 GeV is a shower. One more rule cleans up: if a block is fed mostly by the same hits as its larger neighbour (more than half of its energy), the network has smeared one photon over two blocks, and the smaller one joins the larger.
+
+The shower's position is a weighted average of its hits' positions, with weights growing with the logarithm of each hit's energy (a standard calorimeter formula, which follows the shower's centre better than a plain energy average). Its energy is the collected energy times a correction factor per detector, read from a table made on simulated single photons: the median of true energy over collected energy, in bins of energy.
+
+### 7. Border rules
+
+Back to the photon in the first picture. Its crystal hits vote for a crystal block. Its glass hits cannot vote for a crystal block, because their window only holds glass blocks, so they vote "centre outside". The first rule hands each hit's "centre outside" energy to the nearest shower within 8 cm, in either detector. A few photons still come out as a large crystal shower and a small glass one; the second rule joins a crystal shower and a glass shower closer than 4 cm.
+
+<Diagram svg={border} id="V8E-6">How a border photon becomes one shower. Dashed arrows: glass energy marked "centre outside" goes to the crystal shower (rule 1, up to 8 cm). Solid arrow: a leftover glass shower is joined (rule 2, closer than 4 cm). Positions illustrative.</Diagram>
+
+Because the network learned to say "centre outside" for glass hits of a crystal photon, the first rule does most of the stitching hit by hit. Without the 4 cm join, only 1.5-13% of single border photons come out in two pieces; the island method, which clusters the two detectors separately, gives two pieces for 10-95% of them, depending on side and energy. That is why a 4 cm join helps the network and hurts the island method.
+
+## Performance
+
+All comparisons use the same simulated events, the validation part that training never saw. "Energy resolution" is the typical spread of measured over true energy, in % (half the width of the middle 68%); smaller is better. The island method runs as the program uses it, with its border merge at 8.94 cm.
+
+| single photons | photons | network | island method |
+|---|---|---|---|
+| crystals, 1-2 GeV | 914 | 3.19% | 3.20% ± 0.07 |
+| crystals, 4-12 GeV | 1180 | 1.48% | 1.54% ± 0.03 |
+| lead glass, 1-2 GeV | 598 | 7.81% | 7.83% ± 0.23 |
+| lead glass, 4-12 GeV | 901 | 5.18% | 5.06% ± 0.12 |
+| border, 1-2 GeV | 565 | 6.01% | 5.96% ± 0.18 |
+| border, 4-12 GeV | 792 | 4.24% | 4.92% ± 0.12 |
+
+Inside one detector the two methods agree within their errors. At the border above 4 GeV the network is better by 0.7 points, about 6 standard errors of the island value.
+
+| other measures | network | island method | collaboration's reconstruction |
+|---|---|---|---|
+| two photons at the border, 4-8 cm apart, 1-2 GeV: share separated (103 pairs) | 0.92 ± 0.03 | 0.07 ± 0.03 | 0.05 ± 0.02 |
+| η → π⁰γγ: share of events with all four photons right (1893 events) | 0.422 ± 0.011 | 0.426 ± 0.011 | 0.356 ± 0.011 |
+| η → π⁰γγ: width of the π⁰ peak (MeV) | 6.19 ± 0.23 | 6.21 ± 0.22 | 6.71 ± 0.20 |
+
+The network's real gain is in separating close photons at the border. On isolated photons it matches the island method, and both beat the collaboration's reconstruction (as run, with this program's fixes) by about 7 points on the four-photon events.
+
+## Limits
+
+- **Not fully learned at the border.** A hit can only name a centre in its own detector, so the border depends on two hand-set distances (8 cm and 4 cm). The 4 cm was chosen on the same validation events it is scored on. A later network of the program (the one-detector network, `kit/nets/344_onedet_net.py`) names centres anywhere in the calorimeter, with no stitching step.
+- **Trained and judged on simulation.** On real data the energy scale also depends on the detector calibration.
+- **Training had not finished converging.** The validation loss was still falling after 12 epochs; the [retraining](../retraining/) trains it until it stops improving.
+- **Glass at high energy** is slightly worse than the island method (5.18% against 5.06% ± 0.12%, about 1 standard error).
+
+## For experts
+
+### Sizes and settings
+
+- Input per hit: x/100, y/100 (cm), ln E (GeV), is crystal, is glass, pitch/4 (cm). No positional encoding beyond x, y.
+- Embedding 6 → 64; 3 pre-norm transformer encoder layers, 4 heads of 16, feed-forward 128, ReLU, dropout 0; final layer norm.
+- Candidate head on [h_i, h_occupant or 0, (Δrow, Δcol)/3, occupied] (131) → 64 → ReLU → 1, per candidate; extra head 64 → 2; cells outside the detector masked to −∞; log-softmax over 51.
+- Learned numbers: 109 635, counted from the layer sizes (embedding 448; three layers 33 472 each; final norm 128; candidate head 8 513; extra head 130).
+- Loss: energy-weighted cross-entropy against true shares; padding excluded. AdamW, learning rate 1e-3 with cosine decay over 12 epochs, weight decay 0.01, gradient-norm clip 1.0, batch 64 events.
+- Data: 1275 files of thresholded simulation (single photons, pairs, π⁰, η decays); split by task number: last digit 0-7 train (2 382 000 events), 8 validation (84 000), 9 test. One A800, 536-591 s per epoch. Three seeds; best validation loss 0.1008 / 0.1019 / 0.1032.
+- True shares: owner energies from the per-block truth file (glass with the light-guide term E + 13.5 Elg); photon centre = block of its largest deposit.
+- Assembly `cohere+out+xjoin`: shower threshold 0.05 GeV; cohere overlap 0.5 over the 8 neighbours; log weight W0 = 4; outside energy to the nearest shower within 8.0 cm; join a crystal and a glass shower closer than 4.0 cm (energy sum, energy-weighted mean position); per-detector energy scale in bins of ln S from simulated single photons.
+
+### Code map
+
+| in the code | what it does |
+|---|---|
+| `nn.Linear(6, 64)` | h = x W + b, W of 6 × 64 |
+| `nn.TransformerEncoderLayer(64, 4, 128, norm_first=True)` | attention with 4 heads and the 64 → 128 → 64 per-hit network, each with normalisation before and the input added back after |
+| `src_key_padding_mask=pad` | events are padded to the same number of hits to be processed 64 at a time; padded rows get zero attention |
+| `torch.gather(h, ..., cand_hit)` | for each of the 49 candidate blocks, pick the 64 numbers of the hit sitting there |
+| `masked_fill(~cand_exists, -inf)` | a candidate that is no real block gets share 0 |
+| `log_softmax(scores)` | logarithm of the 51 shares |
+| `share_loss` | the energy-weighted cross-entropy above |
+| `loss.backward(); opt.step()` | compute the gradient and take one step downhill (AdamW) |
+| `assemble(..., "cohere+out+xjoin")` | steps 6 and 7: votes per block, cleanup, positions, the two border rules, the energy scale |
+
+### Kit files
+
+Network and assembly: `kit/nets/310_ecal_net.py`; training files and true shares: `kit/data/301_make_training.py`; trainer: `kit/train/311_train.py`; inference: `kit/infer/312_infer.py`; energy scale: `kit/infer/211_ilreco_calibrate.py`; export for halld_recon: `kit/export/313_export_weights.py`.
+
+## Glossary
+
+| word | meaning |
+|---|---|
+| shower | the spread of energy a photon leaves over neighbouring blocks; also the reconstructed object for one photon |
+| hit | one block with energy in one event |
+| island method | a classic clusterer from earlier Jefferson Lab calorimeters (ILRECO), run on crystals and glass separately and merged at the border |
+| softmax | turns a list of scores into positive weights adding up to 1: e<sup>s</sup> over the sum of e<sup>s</sup> |
+| ReLU | keep a number if positive, else 0 |
+| attention | each hit's new description is a weighted average of the others', with weights it computes itself |
+| transformer layer | attention plus a small per-hit network, with normalisation and the input added back |
+| loss | one number saying how far the answers are from the truth; training lowers it |
+| epoch | one pass over all training events |
+| validation events | simulated events kept out of training and used to judge it |
+| energy resolution | typical relative error of the measured energy |

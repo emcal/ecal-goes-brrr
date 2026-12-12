@@ -1,0 +1,103 @@
+---
+title: Networks
+description: The four network families of the kit - stitched, one-detector, picture with distance term, peeling - what each reads, what it answers, how its answers become photons, and how they are trained.
+---
+import Diagram from '../../components/Diagram.astro';
+import core from '../../diagrams/networks-core.svg?raw';
+import answers from '../../diagrams/networks-answers.svg?raw';
+import picture from '../../diagrams/networks-picture.svg?raw';
+import head from '../../diagrams/networks-head.svg?raw';
+
+All networks of this kit do one job: they read every hit of an event, crystals and lead glass in one list, and decide for each hit which photon its energy came from, and in what fraction. A hit is a block with energy. Adding up the fractions gives showers, and each shower gives a photon's energy and position.
+
+The four families differ in **how a hit gives its answer**:
+
+- the **stitched network** splits each hit's energy over a window of cells;
+- the **one-detector network** lets each hit point at other hits as shower centres;
+- the **picture network** does the same, and also gives each hit a picture of its neighbourhood and attention a sense of distance;
+- the **peeling network** takes one photon at a time out of the event.
+
+Everything on this page is the design and the training on simulation. Results are on [Method comparison](../comparison/) and [Retraining](../retraining/), and the stitched network is explained step by step on [Stitched network in detail](../how-the-network-works/).
+
+## Shared design
+
+Every family has the same body. Each hit becomes 6 numbers: its block's position x and y, the logarithm of its energy, two flags for crystal or glass, and the block size. A learned matrix turns them into 64 numbers. Three attention layers then let every hit read every other hit of the event and update its 64 numbers. A hit far from all others keeps its own picture; a hit in a crowded region learns who its neighbours are. The answer head differs per family, and a fixed rule turns the answers into showers.
+
+<Diagram svg={core} id="NET-1">The design all families share. Purple steps are learned; brown steps are fixed rules. The hits keep no order: the network reads them as a set, so it does not matter in which order the readout lists them.</Diagram>
+
+Sizes: 64 numbers per hit, 3 encoder layers, 4 attention heads of 16 numbers, a feed-forward part of 128. The stitched network has about 110 000 learned numbers.
+
+## Answer forms
+
+<Diagram svg={answers} id="NET-2">The three answer forms. Left: a hit splits its energy over 49 cells of its own detector. Middle: a hit names other hits within 25 cm as the centres of its showers. Right: in each step the brightest hit left names one photon, every hit gives it part of the energy it still has, and the rest goes to the next step.</Diagram>
+
+### Stitched network
+
+Each hit looks at a window of 7 × 7 blocks of its own detector, centred on itself. It gives a share of its energy to each of these 49 cells as a possible shower centre, one share to "no shower" (noise or a fragment) and one to "centre outside" (the centre lies in the other detector). The shares are positive and add up to 1: 51 numbers per hit.
+
+The assembly adds up energy × share per cell; a cell that collects at least 0.05 GeV is a shower. A hit cannot name a centre in the other detector, so two fixed rules stitch a border photon back together: the "centre outside" energy goes to the nearest shower within 8 cm, and a crystal shower and a glass shower closer than 4 cm are joined. The photon's energy is the shower energy times a calibration factor per detector, fitted on simulation. The step-by-step explanation is on [Stitched network in detail](../how-the-network-works/).
+
+Code: `kit/nets/310_ecal_net.py`, trainer `kit/train/311_train.py`.
+
+### One-detector network
+
+Here the calorimeter is one detector: no part of the network asks whether a hit is a crystal or glass, apart from the two flags and the block size in its input. Each hit points at other hits of the event, crystal or glass alike, as the centres of the showers it belongs to. The reach is one number for the whole face, 25 cm: beyond it lie less than 0.1% of the energy of an unconverted photon. Each pair of hits gets a score from a small network of both hits' numbers and the vector between them; a softmax over the centre hits and "no shower" gives the shares.
+
+A shower is named by its centre hit, so a photon at the crystal-glass border needs no stitching rule. With `--passes 2` the network answers twice: after the first answer every hit is told how much energy it collected as a centre, one more layer runs, and the hits answer again. The second pass lets the hits agree on one centre where the first spread a photon over two.
+
+**Touching labels.** In training, a photon whose hits fall apart into separate clumps can be labelled as one shower per clump (`343_make_onedet_training.py --pieces touching`): the same hit pattern then never carries two different labels. The retrained one-detector network and one of the two peeling networks use touching labels.
+
+Code: `kit/nets/344_onedet_net.py`, trainer `kit/train/345_train_onedet.py`.
+
+### Picture network
+
+The one-detector network with two more inputs, both of which start at zero, so that the untrained network equals the one-detector network:
+
+- **a picture of the neighbourhood.** Every hit gets a grid of 7 × 7 bins of 2 cm around its block centre (±7 cm), with three numbers per bin: the energy of the event's hits under the bin (by overlap area), how much of the bin is covered by blocks (0 in the beam hole, in a gap or beyond the edge), and the size of the blocks there. 147 numbers go through a small network and are added to the hit's 64. The inputs are centred on their mean over the training hits; without that, the picture branch switched itself off in the first steps of training.
+- **distance in attention.** Attention compares two hits through their 64 numbers only. A small learned function of the vector between them (dx, dy, distance, its logarithm) adds a term to every attention score, one profile per layer and head.
+
+<Diagram svg={picture} id="NET-3">Left: the picture of one hit (dot), 7 × 7 bins of 2 cm over crystals (teal) and glass (orange), drawn to scale. Right: attention between hits i and j gets a learned term of their offset.</Diagram>
+
+Code: `kit/nets/361_w1_local_net.py`, trainer `kit/train/362_train_w1_local.py --bias --patch --patch-centre --bias-per-layer`.
+
+### Peeling network
+
+The other networks answer for all photons at once. The peeling network finds one photon per step. A state of the event is the energy still left in each hit. In each step:
+
+1. the hit with the most energy left is the anchor: the photon to take next is the one that holds the largest part of it;
+2. the network reads all hits, each with its energy left and its place relative to the anchor, and gives each hit the fraction of its remaining energy that belongs to the anchor's photon, plus one score: is this a new shower;
+3. the hits lose what was taken, and the next step starts.
+
+The loop stops when less than 0.05 GeV is left or after 16 steps. A step with a score of at least 0.5 and at least 0.05 GeV is a shower. A hit can never give away more energy than it has. In training, the network sees intact events and events with some photons already taken, including its own leftovers after one to three of its own steps, so that a wrong order at run time is nothing new to it. Of the five retrained networks, the peeling ones make the fewest extra showers.
+
+The kit's peeling trainer `kit/train/386_train_peel_local.py` adds the picture and the distance term of the picture network; `kit/train/365_train_peel.py` is the plain form.
+
+## Shower head
+
+The one-detector, picture and peeling networks hand each assembled shower to a second small network, the shower head. It reads the shower's hits, the energy each gave to it and the properties of their blocks, and gives the photon's energy (the summed energy times a learned factor), its position (the energy-weighted centre plus a learned shift) and an error for each. It replaces the stitched network's calibration table and depth formula, which are fixed per detector.
+
+<Diagram svg={head} id="NET-4">The shower head. It reads only the assembled shower, so the true shares can go through the same head: that gives the best a share network could reach.</Diagram>
+
+Code: `ShowerHead` in `kit/nets/344_onedet_net.py`, trainer `kit/train/346_train_shower_head.py`. It is trained once per kind of training file and serves every share network.
+
+## Training
+
+All networks learn on simulated events, where the truth is known: for every hit, how much of its energy each photon left there.
+
+- **Loss.** Cross-entropy between the network's shares and the true shares, each hit weighted by its energy, so that a 2 GeV hit counts more than a 20 MeV one. The one-detector and picture networks add a term that compares the energy each centre collects with its true energy (`--sum-weight 10`). The peeling network adds a term against energy taken from the wrong photon (`--steal-weight`).
+- **Data.** 1275 files of simulated single photons, pairs, π⁰ and η decays: 2.38 million training events and 84 000 validation events. The split goes by task number: last digit 0-7 train, 8 validation, 9 never read in training (the test sample).
+- **Stopping.** With `--plateau` a network trains until the validation loss stops improving (see [Retraining](../retraining/)).
+- **Background.** Copies tuned on events with a recorded random-trigger event laid on leave the energy of that event out of the loss (`--mask-other`): its hits stay in the input, and the network is neither rewarded nor penalised for where their energy goes.
+
+Commands for each family are in [Training](../train/#the-network-families).
+
+## Overview
+
+| Family | Answer per hit | Border | Photon energy and position | Trainer |
+| --- | --- | --- | --- | --- |
+| stitched | 51 shares: 7 × 7 cells of its detector, no shower, centre outside | two fixed rules (8 cm, 4 cm) | calibration per detector | `311_train.py` |
+| one-detector | a share per centre hit within 25 cm, no shower | none needed | shower head | `345_train_onedet.py` |
+| picture | as one-detector, with picture and distance term | none needed | shower head | `362_train_w1_local.py` |
+| peeling | per step: fraction of the energy left, new shower or not | none needed | shower head | `386_train_peel_local.py` |
+
+In halld_recon the exported networks run inside the `ilreco_ai` plugin (see [Calorimeter objects](../calorimeter-objects/)).

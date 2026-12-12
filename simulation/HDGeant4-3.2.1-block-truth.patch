@@ -1,0 +1,194 @@
+diff --color -ruN ../hdgeant4-truth.base/src/GlueXBlockTruthFile.hh src/GlueXBlockTruthFile.hh
+--- ../hdgeant4-truth.base/src/GlueXBlockTruthFile.hh	1969-12-31 19:00:00.000000000 -0500
++++ src/GlueXBlockTruthFile.hh	2026-11-25 23:53:16.824057186 -0500
+@@ -0,0 +1,57 @@
++//
++// GlueXBlockTruthFile - energy per calorimeter block and per originating particle, written to a side file
++//
++// The ECAL and FCAL block hits of the HDDM output carry the energy per block and time slot, not the particles that
++// made it. Training a shower reconstruction on overlapping showers needs the split by particle, so each block hit
++// keeps a map from the owner particle to its energy (GlueXHit*block::hitinfo_t::owner_E_GeV), filled in ProcessHits.
++// The owner is the GlueX track id of the particle the deposit descends from: a primary, or a decay product of a
++// primary (pi0 -> gamma gamma decayed by Geant4 gets its own ids); secondaries of a shower inherit it
++// (GlueXTrackingAction stores it negated, so its absolute value is the owner). It is DMCThrown::myid downstream.
++//
++// The side file is written only when the environment variable HGB_BLOCK_TRUTH names it, so the HDDM output does not
++// change. One line per (block hit, owner), for the hits that pass the threshold and go into the HDDM record:
++//   run event det row column hit owner E_GeV Elg_GeV t_ns
++// det 1 = ECAL, 2 = FCAL; row and column as in the HDDM record; hit = index of the truth hit in the block; E_GeV the
++// owner's energy in the block hit (attenuation and response factors applied, as in the record); Elg_GeV the owner's
++// light-guide deposit (FCAL); t_ns the hit time. Sum over owners of E_GeV = the record's truth hit E.
++//
++#ifndef _GLUEXBLOCKTRUTHFILE_
++#define _GLUEXBLOCKTRUTHFILE_
++
++#include <cstdio>
++#include <cstdlib>
++#include <map>
++#include <mutex>
++#include <string>
++
++class GlueXBlockTruthFile {
++ public:
++   static bool Enabled() { return Name() != 0; }
++
++   static void Write(int run, long event, int det, int row, int column, int hit,
++                     const std::map<int, double> &owner_E, const std::map<int, double> &owner_Elg, double t_ns)
++   {
++      std::lock_guard<std::mutex> guard(Mutex());
++      FILE *&f = File();
++      if (f == 0) {
++         f = fopen(Name(), "w");
++         if (f == 0) { fprintf(stderr, "GlueXBlockTruthFile: cannot open %s\n", Name()); exit(92); }
++      }
++      std::map<int, double> owners = owner_E;
++      for (auto &kv : owner_Elg) owners.emplace(kv.first, 0.0);
++      for (auto &kv : owners) {
++         auto lg = owner_Elg.find(kv.first);
++         fprintf(f, "%d %ld %d %d %d %d %d %.7g %.7g %.4f\n", run, event, det, row, column, hit, kv.first,
++                 kv.second, lg == owner_Elg.end() ? 0.0 : lg->second, t_ns);
++      }
++   }
++
++   static void Flush() { std::lock_guard<std::mutex> guard(Mutex()); if (File()) fflush(File()); }
++
++ private:
++   static const char *Name() { static const char *name = getenv("HGB_BLOCK_TRUTH"); return name; }
++   static std::mutex &Mutex() { static std::mutex m; return m; }
++   static FILE *&File() { static FILE *f = 0; return f; }
++};
++
++#endif
+diff --color -ruN ../hdgeant4-truth.base/src/GlueXHitECALblock.hh src/GlueXHitECALblock.hh
+--- ../hdgeant4-truth.base/src/GlueXHitECALblock.hh	2025-12-11 16:17:18.000000000 -0500
++++ src/GlueXHitECALblock.hh	2026-11-25 23:53:23.267883583 -0500
+@@ -9,6 +9,8 @@
+ #ifndef GlueXHitECALblock_h
+ #define GlueXHitECALblock_h 1
+ 
++#include <map>
++
+ #include "G4VHit.hh"
+ #include "G4THitsMap.hh"
+ #include "G4Allocator.hh"
+@@ -38,6 +40,8 @@
+       G4double t_ns;       // pulse leading-edge time (ns)
+       G4double dE_lightguide_GeV;  // light guide energy deposition (GeV)
+       G4double t_lightguide_ns;    // light guide pulse leading-edge time (ns)
++      std::map<int, double> owner_E_GeV;   // E_GeV split by originating particle (GlueXBlockTruthFile.hh)
++      std::map<int, double> owner_Elg_GeV; // dE_lightguide_GeV split the same way
+    };
+    std::vector<hitinfo_t> hits;
+ 
+diff --color -ruN ../hdgeant4-truth.base/src/GlueXHitFCALblock.hh src/GlueXHitFCALblock.hh
+--- ../hdgeant4-truth.base/src/GlueXHitFCALblock.hh	2025-12-11 16:17:18.000000000 -0500
++++ src/GlueXHitFCALblock.hh	2026-11-25 23:53:23.267984342 -0500
+@@ -12,6 +12,8 @@
+ #ifndef GlueXHitFCALblock_h
+ #define GlueXHitFCALblock_h 1
+ 
++#include <map>
++
+ #include "G4VHit.hh"
+ #include "G4THitsMap.hh"
+ #include "G4Allocator.hh"
+@@ -41,6 +43,8 @@
+       G4double t_ns;       // pulse leading-edge time (ns)
+       G4double dE_lightguide_GeV;  // light guide energy deposition (GeV)
+       G4double t_lightguide_ns;    // light guide pulse leading-edge time (ns)
++      std::map<int, double> owner_E_GeV;   // E_GeV split by originating particle (GlueXBlockTruthFile.hh)
++      std::map<int, double> owner_Elg_GeV; // dE_lightguide_GeV split the same way
+    };
+    std::vector<hitinfo_t> hits;
+ 
+diff --color -ruN ../hdgeant4-truth.base/src/GlueXSensitiveDetectorECAL.cc src/GlueXSensitiveDetectorECAL.cc
+--- ../hdgeant4-truth.base/src/GlueXSensitiveDetectorECAL.cc	2025-12-11 16:17:18.000000000 -0500
++++ src/GlueXSensitiveDetectorECAL.cc	2026-11-25 23:53:47.716275239 -0500
+@@ -8,6 +8,7 @@
+ #include "GlueXUserEventInformation.hh"
+ #include "GlueXUserTrackInformation.hh"
+ #include "HddmOutput.hh"
++#include "GlueXBlockTruthFile.hh"
+ 
+ #include "G4VPhysicalVolume.hh"
+ #include "G4PVPlacement.hh"
+@@ -211,6 +212,7 @@
+             hiter->t_ns = hiter->t_ns * hiter->E_GeV + dEcorr/GeV * tcorr/ns;
+             hiter->E_GeV += dEcorr/GeV;
+             hiter->t_ns /= hiter->E_GeV;
++            hiter->owner_E_GeV[abs(itrack)] += dEcorr/GeV;
+          }
+          else {
+             // create new hit 
+@@ -219,6 +221,7 @@
+             hiter->t_ns = tcorr/ns;
+             hiter->dE_lightguide_GeV = 0;
+             hiter->t_lightguide_ns = 0;
++            hiter->owner_E_GeV[abs(itrack)] += dEcorr/GeV;
+          }
+       }
+    }
+@@ -299,6 +302,10 @@
+          hddm_s::EcalTruthHitList thit = block(0).addEcalTruthHits(1);
+          thit(0).setE(hits[ih].E_GeV);
+          thit(0).setT(hits[ih].t_ns);
++         if (GlueXBlockTruthFile::Enabled())
++            GlueXBlockTruthFile::Write(record->getPhysicsEvent().getRunNo(), record->getPhysicsEvent().getEventNo(),
++                                       1, biter->second->row_, biter->second->column_, ih,
++                                       hits[ih].owner_E_GeV, hits[ih].owner_Elg_GeV, hits[ih].t_ns);
+       }
+    }
+ 
+diff --color -ruN ../hdgeant4-truth.base/src/GlueXSensitiveDetectorFCAL.cc src/GlueXSensitiveDetectorFCAL.cc
+--- ../hdgeant4-truth.base/src/GlueXSensitiveDetectorFCAL.cc	2025-12-11 16:17:18.000000000 -0500
++++ src/GlueXSensitiveDetectorFCAL.cc	2026-11-25 23:53:47.716435770 -0500
+@@ -10,6 +10,7 @@
+ #include "GlueXUserEventInformation.hh"
+ #include "GlueXUserTrackInformation.hh"
+ #include "HddmOutput.hh"
++#include "GlueXBlockTruthFile.hh"
+ 
+ #include "G4VPhysicalVolume.hh"
+ #include "G4PVPlacement.hh"
+@@ -240,6 +241,7 @@
+             hiter->t_ns = hiter->t_ns * hiter->E_GeV + dEcorr/GeV * tcorr/ns;
+             hiter->E_GeV += dEcorr/GeV;
+             hiter->t_ns /= hiter->E_GeV;
++            hiter->owner_E_GeV[abs(itrack)] += dEcorr/GeV;
+          }
+          else {
+             // create new hit 
+@@ -248,6 +250,7 @@
+             hiter->t_ns = tcorr/ns;
+             hiter->dE_lightguide_GeV = 0;
+             hiter->t_lightguide_ns = 0;
++            hiter->owner_E_GeV[abs(itrack)] += dEcorr/GeV;
+          }
+       }
+ 
+@@ -273,12 +276,14 @@
+                    (hiter->t_lightguide_ns * hiter->dE_lightguide_GeV +
+                     t/ns * dEsum/GeV) / (hiter->dE_lightguide_GeV + dEsum/GeV);
+             hiter->dE_lightguide_GeV += dEsum/GeV;
++            hiter->owner_Elg_GeV[abs(itrack)] += dEsum/GeV;
+          }
+          else {
+             // create new hit 
+             hiter = block->hits.insert(hiter, GlueXHitFCALblock::hitinfo_t());
+             hiter->dE_lightguide_GeV = dEsum/GeV;
+             hiter->t_lightguide_ns = t/ns;
++            hiter->owner_Elg_GeV[abs(itrack)] += dEsum/GeV;
+             hiter->E_GeV = 0;
+             hiter->t_ns = t/ns;
+          }
+@@ -372,6 +377,10 @@
+                lghit(0).setDE(hits[ih].dE_lightguide_GeV);
+                lghit(0).setT(hits[ih].t_lightguide_ns);
+             }
++            if (GlueXBlockTruthFile::Enabled())
++               GlueXBlockTruthFile::Write(record->getPhysicsEvent().getRunNo(), record->getPhysicsEvent().getEventNo(),
++                                          2, biter->second->row_, biter->second->column_, ih,
++                                          hits[ih].owner_E_GeV, hits[ih].owner_Elg_GeV, hits[ih].t_ns);
+          }
+       }
+    }

@@ -1,0 +1,16 @@
+{
+  "name": "ecal-goes-brrr-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/train-page.mjs && astro dev",
+    "build": "node scripts/train-page.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.1",
+    "astro": "^7.4.12",
+    "mermaid": "^11.4.0",
+    "sharp": "^0.35.5"
+  }
+}

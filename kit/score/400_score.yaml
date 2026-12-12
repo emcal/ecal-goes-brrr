@@ -1,0 +1,119 @@
+# Definitions of the ecal loop's ruler (kit/score/400_score.py). A change here re-scores every row of
+# table.yaml in the same step (ecal-loop.md, Ruler).
+
+# Frame of the simulated calorimeter (change 5). The simulation and the reconstruction place the calorimeter by
+# CCDB /GEOMETRY/main_HDDS.xml assignment 673721 (run 132404, calibtime 2025-12-24): a rigid shift of (+0.189, +0.022,
+# -0.628) cm from kit/geometry/blocks.csv (the GitHub geometry; checked against the record's hit positions:
+# crystals to 1e-4 cm, glass +0.004 cm). blocks.csv itself is not edited: the centre below carries the shift into the
+# regions and the face switch, the face planes are the simulated ones, and the acceptance map is built in this frame.
+calorimeter_centre_cm: [0.189, 0.022]
+
+# Regions by the true photon's position on the calorimeter face, as the larger of |x - cx| and |y - cy| about the
+# calorimeter centre (square geometry): crystal array ±41.8 cm (pitch 2.087 cm), beam hole of 2 x 2 crystals behind the
+# tungsten absorber square (half width 5.225 cm, F31), glass pitch 4.016 cm. Their order is the region code of 650-653
+# (codes 0-3 keep the names they had before absorber is appended).
+regions:
+  inner_edge: [5.6, 6.3]      # crystals just outside the absorber edge (5.28 +- 0.02 cm fitted, edge + 2 widths)
+  crystals:   [6.3, 37.6]     # crystals at least two crystal pitches from the outer edge of the array
+  boundary:   [37.6, 45.8]    # two outer crystal rings and the first glass ring: showers shared by both
+  glass:      [45.8, 112.0]   # glass, more than 1.5 glass pitches inside the outer edge
+  absorber:   [0.0, 5.6]      # behind the tungsten absorber: most of the energy is lost
+# Shadow: a point with max(|x - cx|, |y - cy|) >= crystal_half_width_cm closer than this to the outside of the
+# acceptance map is region "shadow"; it overrides glass (and, beyond 112 cm, the empty region). The value holds for
+# photons from the target (simulation from the target and data): the material in front (solenoid bore, FDC frames)
+# absorbs or sweeps them (edge + 2 widths of the efficiency fits, 17-19 cm over all energies). A sample whose photons
+# start in front of the calorimeter needs the calorimeter's own edge instead (3.06 +- 0.04 cm by the same rule, or the
+# zone map's 2.75 glass pitches) and sets the value in its score-inputs entry; none is scored by the ruler today. The
+# absorber cut holds for both kinds of sample.
+shadow_from_outside_cm: 18.0
+# A true photon counts only if its face point lies inside the closed calorimeter map: each block's pitch square at its
+# own position in the simulated frame, gaps under 1 cm closed (code != 0 of the map of 502_zone_borders.py
+# --map-only; the frozen zone borders). Nearest grid point.
+acceptance_map: {file: kit/geometry/zone-map-sim.npy, x0_cm: -125.0, grid_cm: 0.25}
+# "all" holds the accepted photons of these regions; absorber and shadow are scored as rows of their own.
+all_regions: [inner_edge, crystals, boundary, glass]
+# Block table of the 2025-01 geometry, unshifted: the block grid of Acceptance (cell indices of 301, 717, 727, 300, 725);
+# the ruler itself no longer reads it.
+acceptance_blocks: kit/geometry/blocks.csv
+
+energy_bins_GeV: [0.1, 0.5, 1.0, 2.0, 4.0, 12.0]
+
+# Matching of reconstructed showers to true photons on the face plane. The shower position is carried to the face
+# along the line from the true vertex (simulation; the target centre for data), so the depth of the shower does not
+# count as a position error.
+target_z_cm: 64.95
+face_z_cm: {crystals: 636.909, glass: 624.620}   # front faces of the simulated calorimeter (change 5)
+crystal_half_width_cm: 41.8                      # a photon pointing inside this square about the centre hits the crystal face
+# two pitches of the region's blocks; a thrown photon outside the acceptance owns showers with the radius of the face it
+# points at (crystals 4.2, glass 8.0 cm)
+match_radius_cm: {crystals: 4.2, inner_edge: 4.2, boundary: 8.0, glass: 8.0, absorber: 4.2, shadow: 8.0}
+true_photon_min_GeV: 0.1
+# Headline rows of the autoresearch loop (ecal-loop.md, 4b). found_once_right: exactly one shower within the match
+# radius, that shower is the nearest of no other photon, its energy is within energy_rel of the true energy and its
+# position within one block pitch of the region on the face. found_right_1to1: showers go to every thrown
+# photon one to one, nearest pairs first within the match radius; a scored photon is right when it holds a shower, no
+# shower that went to no photon lies within its radius, and energy and position pass these tolerances.
+found_right:
+  energy_rel: 0.10
+  position_cm: {crystals: 2.09, inner_edge: 2.09, boundary: 4.0, glass: 4.0, absorber: 2.09, shadow: 4.0}
+# found_right_1to1_loose: the same row with a per-region energy tolerance, about three isolated-photon widths at
+# 1-2 GeV (0.026 x 3.8 crystals, 0.055 x 3.6 boundary, 0.074 x 2.7 glass); at other energies the multiple differs, and in
+# glass the row still rises between 10% and 25%. A guard that selects nothing: a gain in glass reads as resolution or as
+# finding.
+found_right_loose:
+  energy_rel: {crystals: 0.10, inner_edge: 0.10, boundary: 0.20, glass: 0.20, absorber: 0.10, shadow: 0.20}
+
+# "Does not land" (change 2), the flag of found_right_1to1_landed (a population cut beside the headline, quoted
+# per energy bin). A photon does not land when its response-scaled deposit in read-out blocks is below
+# containment_min x E, or the energy-weighted centre of its deposits in its main detector lies one pitch or more from the
+# face point after the radial depth correction a(E) + D(E) tan(theta). The response is the median deposit / E per
+# detector and energy bin on the sample's own unflagged photons of the core region (crystals, glass), at least 30 per bin
+# (else the median above 0.5 GeV). Depth nodes: figures/q1-depth.csv (intercept model, preferred by chi2),
+# measured behind the face planes of that time (measured_at_face_z_cm); the code adds the difference to the faces above.
+# Route "threshold" for samples simulated with the read-out threshold (a file path holding one of threshold_campaigns),
+# "twins" for the others. Below 0.5 GeV the flag also removes 2.5% (no threshold) to 6% (threshold) of photons that
+# reached the calorimeter.
+landed:
+  containment_min: 0.8
+  pitch_cm: {crystals: 2.09, glass: 4.01}
+  response_ebins_GeV: [0.1, 0.5, 1.0, 2.0, 4.0, 8.0, 25.0]
+  threshold_campaigns: [p4-train-thr, zone-val, zone-border]
+  measured_at_face_z_cm: {crystals: 637.54, glass: 625.25}
+  depth_nodes:   # E_median (GeV), a1 (cm), D1 (cm) per route and detector
+    twins:
+      crystals: {E: [0.332117, 0.709707, 1.41212, 2.829945, 5.720645, 9.00815],
+                 a1: [-0.0596309, -0.0714130, -0.0542434, -0.0651494, -0.0278092, -0.1025179],
+                 D1: [4.697363, 5.990854, 5.817549, 7.014012, 7.117741, 8.033509]}
+      glass:    {E: [0.333899, 0.698848, 1.412625, 2.79535, 5.695255, 8.83234],
+                 a1: [0.6183559, 0.3445106, 0.3933715, 0.5328686, 0.3483350, 0.2263810],
+                 D1: [6.745644, 11.233674, 12.216636, 12.812234, 16.343403, 18.849613]}
+    threshold:
+      crystals: {E: [0.5, 1.0, 2.0, 3.0, 5.0, 8.0, 12.0, 16.0, 20.0],
+                 a1: [-0.0052269, -0.0364088, 0.0046152, -0.0101159, -0.0150681, 0.0092009, -0.0031100, 0.0228926, -0.0042203],
+                 D1: [4.757121, 5.871685, 5.965000, 6.678102, 7.137677, 7.403481, 7.754027, 7.530928, 8.161343]}
+      glass:    {E: [0.5, 1.0, 2.0, 3.0, 5.0, 8.0, 12.0, 16.0, 20.0],
+                 a1: [0.1738494, 0.1593909, 0.1067204, 0.1874054, 0.2321641, 0.1390795, 0.2025144, 0.2255234, 0.2390490],
+                 D1: [10.764719, 12.819785, 14.991231, 15.578458, 16.659060, 18.317631, 18.829200, 19.291897, 19.862859]}
+
+# Shares against the per-particle truth (share_error, share_energy rows): the owner energy of a glass block is
+# E + share_light_guide_scale x Elg, as mcsmear builds the hit energy (CCDB FCAL/fcal_lightguide_scale_factor, run
+# 132404, variation mc, calibtime 2025-12-24-00-00-01: 13.5); crystals E. Sums of deposits keep E.
+share_light_guide_scale: 13.5
+
+# Two-photon separation (inputs entry `pairs: true`): a pair is resolved when both photons match distinct showers whose
+# energies are within this relative tolerance; distance between the photons on the face
+pair_energy_tolerance: 0.3
+pair_distance_bins_cm: [0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20]
+shower_min_GeV: 0.1
+
+# Real data: two-photon masses from shower pairs of one event (vertex at the target centre). Each pair is put in the
+# region of its lower-energy photon (region_of without the acceptance: absorber and shadow are rows of their own, "all"
+# holds the pairs of all_regions). No track veto in Phase 0 (the reference's track match exists only for the default
+# chain); Phase 5 runs the downstream code per method.
+data:
+  pair_min_GeV: 0.5
+  pi0_window_GeV: [0.07, 0.20]
+  eta_min_pair_GeV: 1.0
+  eta_window_GeV: [0.40, 0.70]
+  max_showers: 12            # events with more showers are skipped (combinatorics)
+  pair_energy_bins_GeV: [0.5, 1.0, 2.0, 4.0, 12.0]   # pi0 peaks per bin of the lower photon energy

@@ -1,0 +1,9 @@
+---
+// An inline SVG diagram (so the page's colours and dark mode reach it) with its caption.
+interface Props { svg: string; narrow?: boolean; id?: string }
+const { svg, narrow = false, id } = Astro.props;
+---
+<figure class:list={['diagram', { narrow }]}>
+  <Fragment set:html={svg} />
+  <figcaption><slot />{id && <span> ({id})</span>}</figcaption>
+</figure>
