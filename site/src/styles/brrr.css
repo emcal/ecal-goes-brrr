@@ -38,7 +38,10 @@
   --sl-color-gray-5: #e4dcc6;
   --sl-color-gray-6: #f3ecdb;
   --sl-color-gray-7: #f8f3e6;
-  --sl-color-black: #fbf7ee;
+  --sl-color-black: #ffffff;     /* the reading area: white */
+  --sl-color-bg-nav: #f6f0e1;    /* header and both side panels: warm paper, set off from the white page */
+  --sl-color-bg-sidebar: #f6f0e1;
+  --sl-color-hairline-shade: #e4dcc6;
 
   --sl-color-accent-low: #f5e6bd;
   --sl-color-accent: #95610c;
@@ -57,8 +60,13 @@ header.header { border-bottom: 1px solid color-mix(in srgb, var(--sl-color-accen
 /* the site name in the wordmark's letters: cream with the gold "brrr" feel */
 .site-title { color: var(--sl-color-white); letter-spacing: 0.02em; }
 
-/* the current page in the sidebar: gold on a dark amber ground */
+/* the current page in the sidebar: gold on a dark amber ground (dark), gold on black (light: the logo's colours) */
 :root[data-theme='dark'] .sidebar-content a[aria-current='page'] { background: var(--sl-color-accent-low); color: var(--brrr-gold); }
+:root[data-theme='light'] .sidebar-content a[aria-current='page'] { background: #0a0906; color: var(--brrr-gold); }
+
+/* light: the right-hand contents panel on the same paper as the left one, with a rule toward the page */
+:root[data-theme='light'] .right-sidebar { background: var(--sl-color-bg-sidebar); }
+:root[data-theme='light'] .sidebar-pane { border-inline-end: 1px solid #e4dcc6; }
 
 /* the home page: the logo's soft gold glow behind the hero */
 :root[data-theme='dark'] .hero { background: radial-gradient(ellipse at 70% 45%, rgba(255, 197, 49, 0.12), transparent 60%); }

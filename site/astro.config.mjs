@@ -15,7 +15,7 @@ export default defineConfig({
       title: 'ecal goes brrr',
       description:
         'Attention networks that reconstruct photon showers in the GlueX forward calorimeter (lead-tungstate crystals and lead glass): training, export to halld_recon, comparison with the existing reconstruction.',
-      logo: { src: './src/assets/logo.svg', alt: 'ecal goes brrr' },
+      logo: { src: './src/assets/logo-mark.svg', alt: 'ecal goes brrr' },
       favicon: '/favicon.svg',
       customCss: ['./src/styles/sroai.css', './src/styles/brrr.css'],
       sidebar: [
@@ -25,6 +25,7 @@ export default defineConfig({
           label: 'Methods',
           items: [
             { label: 'Networks', slug: 'networks' },
+            { label: 'Network designs', slug: 'network-designs' },
             { label: 'Stitched network in detail', slug: 'how-the-network-works' },
             { label: 'ILRECO', slug: 'ilreco' },
             { label: 'Calorimeter objects', slug: 'calorimeter-objects' },
@@ -46,6 +47,7 @@ export default defineConfig({
             { label: 'Method comparison, real data', slug: 'internal/methods-compared' },
             { label: 'Extra π⁰ and η decays', slug: 'internal/extra-mesons' },
             { label: 'Simulation tuning', slug: 'internal/simulation-against-data' },
+            { label: 'Fine-tuning on real Compton photons', slug: 'internal/phase13-wave-a' },
           ],
         },
       ],

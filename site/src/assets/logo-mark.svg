@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<title>ecal goes brrr</title>
+<rect width="64" height="64" rx="11" fill="#0A0906"/>
+<rect x="7.6" y="19.6" width="5.3" height="5.3" rx="0.8" fill="#DFB53F"/>
+<rect x="7.6" y="26.1" width="5.3" height="5.3" rx="0.8" fill="#C49B32"/>
+<rect x="7.6" y="32.6" width="5.3" height="5.3" rx="0.8" fill="#A77F25"/>
+<rect x="7.6" y="39.1" width="5.3" height="5.3" rx="0.8" fill="#97711E"/>
+<rect x="14.1" y="13.1" width="5.3" height="5.3" rx="0.8" fill="#DAB03C"/>
+<rect x="14.1" y="19.6" width="5.3" height="5.3" rx="0.8" fill="#FFD34D"/>
+<rect x="14.1" y="26.1" width="5.3" height="5.3" rx="0.8" fill="#D5AB3A"/>
+<rect x="14.1" y="32.6" width="5.3" height="5.3" rx="0.8" fill="#AB8427"/>
+<rect x="14.1" y="39.1" width="5.3" height="5.3" rx="0.8" fill="#99721F"/>
+<rect x="14.1" y="45.6" width="5.3" height="5.3" rx="0.8" fill="#916A1B"/>
+<rect x="20.6" y="6.6" width="5.3" height="5.3" rx="0.8" fill="#A67F25"/>
+<rect x="20.6" y="13.1" width="5.3" height="5.3" rx="0.8" fill="#BF9630"/>
+<rect x="20.6" y="19.6" width="5.3" height="5.3" rx="0.8" fill="#D1A738"/>
+<rect x="20.6" y="26.1" width="5.3" height="5.3" rx="0.8" fill="#BD942F"/>
+<rect x="20.6" y="32.6" width="5.3" height="5.3" rx="0.8" fill="#A57D24"/>
+<rect x="20.6" y="39.1" width="5.3" height="5.3" rx="0.8" fill="#97701E"/>
+<rect x="20.6" y="45.6" width="5.3" height="5.3" rx="0.8" fill="#906A1B"/>
+<rect x="20.6" y="52.1" width="5.3" height="5.3" rx="0.8" fill="#8D6719"/>
+<rect x="27.1" y="6.6" width="5.3" height="5.3" rx="0.8" fill="#9B7420"/>
+<rect x="27.1" y="13.1" width="5.3" height="5.3" rx="0.8" fill="#A57D24"/>
+<rect x="27.1" y="19.6" width="5.3" height="5.3" rx="0.8" fill="#A98226"/>
+<rect x="27.1" y="26.1" width="5.3" height="5.3" rx="0.8" fill="#A47D24"/>
+<rect x="27.1" y="32.6" width="5.3" height="5.3" rx="0.8" fill="#9A731F"/>
+<rect x="27.1" y="39.1" width="5.3" height="5.3" rx="0.8" fill="#936C1C"/>
+<rect x="27.1" y="45.6" width="5.3" height="5.3" rx="0.8" fill="#8E681A"/>
+<rect x="27.1" y="52.1" width="5.3" height="5.3" rx="0.8" fill="#8C6619"/>
+<path d="M27.0,19.0 L37.5,32.0" stroke="#0A0906" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M27.0,45.0 L37.5,32.0" stroke="#0A0906" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M27.0,19.0 L27.0,45.0" stroke="#0A0906" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M37.5,32.0 L44.0,32.0" stroke="#0A0906" stroke-width="5.2" stroke-linecap="round"/>
+<path d="M27.0,19.0 L37.5,32.0" stroke="#8C7B55" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M27.0,45.0 L37.5,32.0" stroke="#8C7B55" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M27.0,19.0 L27.0,45.0" stroke="#8C7B55" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M37.5,32.0 L44.0,32.0" stroke="#8C7B55" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="27.0" cy="19.0" r="4.6" fill="#0A0906"/>
+<circle cx="27.0" cy="45.0" r="4.6" fill="#0A0906"/>
+<circle cx="37.5" cy="32.0" r="4.6" fill="#0A0906"/>
+<circle cx="27.0" cy="19.0" r="3.1" fill="#FCF0D2"/>
+<circle cx="27.0" cy="45.0" r="3.1" fill="#FCF0D2"/>
+<circle cx="37.5" cy="32.0" r="3.1" fill="#FCF0D2"/>
+<path d="M46.3,31.7 L44.3,32.0 L47.5,28.6 Z" fill="#ffc531" stroke="#ffc531" stroke-width="0.4"/>
+<path d="M46.3,31.7 L47.5,28.6 L47.0,34.8 Z" fill="#c9930f" stroke="#c9930f" stroke-width="0.4"/>
+<path d="M46.3,31.7 L47.0,34.8 L44.3,32.0 Z" fill="#c9930f" stroke="#c9930f" stroke-width="0.4"/>
+<path d="M49.4,28.4 L47.9,28.1 L50.0,25.9 Z" fill="#e6ac1e" stroke="#e6ac1e" stroke-width="0.4"/>
+<path d="M49.4,28.4 L50.0,25.9 L49.9,30.5 Z" fill="#dd9e1c" stroke="#dd9e1c" stroke-width="0.4"/>
+<path d="M49.4,28.4 L49.9,30.5 L47.9,28.1 Z" fill="#c9930f" stroke="#c9930f" stroke-width="0.4"/>
+<path d="M49.1,35.0 L47.4,35.2 L49.9,31.4 Z" fill="#ffc531" stroke="#ffc531" stroke-width="0.4"/>
+<path d="M49.1,35.0 L49.9,31.4 L49.8,37.8 Z" fill="#dd9e1c" stroke="#dd9e1c" stroke-width="0.4"/>
+<path d="M49.1,35.0 L49.8,37.8 L47.4,35.2 Z" fill="#c9930f" stroke="#c9930f" stroke-width="0.4"/>
+<path d="M48.3,31.4 L47.8,28.6 L49.8,31.0 Z" fill="#e6ac1e" stroke="#e6ac1e" stroke-width="0.4"/>
+<path d="M48.3,31.4 L49.8,31.0 L47.3,34.8 Z" fill="#c9930f" stroke="#c9930f" stroke-width="0.4"/>
+<path d="M48.3,31.4 L47.3,34.8 L47.8,28.6 Z" fill="#e6ac1e" stroke="#e6ac1e" stroke-width="0.4"/>
+<path d="M57.2,26.1 L51.1,25.5 L60.5,15.6 Z" fill="#e6ac1e" stroke="#e6ac1e" stroke-width="0.4"/>
+<path d="M57.2,26.1 L60.5,15.6 L60.5,34.8 Z" fill="#c9930f" stroke="#c9930f" stroke-width="0.4"/>
+<path d="M57.2,26.1 L60.5,34.8 L51.1,25.5 Z" fill="#c9930f" stroke="#c9930f" stroke-width="0.4"/>
+<path d="M56.7,41.5 L50.9,38.7 L60.5,37.1 Z" fill="#e6ac1e" stroke="#e6ac1e" stroke-width="0.4"/>
+<path d="M56.7,41.5 L60.5,37.1 L60.5,48.8 Z" fill="#95610c" stroke="#95610c" stroke-width="0.4"/>
+<path d="M56.7,41.5 L60.5,48.8 L50.9,38.7 Z" fill="#95610c" stroke="#95610c" stroke-width="0.4"/>
+<path d="M52.1,29.2 L50.4,26.1 L55.9,31.6 Z" fill="#dd9e1c" stroke="#dd9e1c" stroke-width="0.4"/>
+<path d="M52.1,29.2 L55.9,31.6 L50.3,30.7 Z" fill="#c9930f" stroke="#c9930f" stroke-width="0.4"/>
+<path d="M52.1,29.2 L50.3,30.7 L50.4,26.1 Z" fill="#ffc531" stroke="#ffc531" stroke-width="0.4"/>
+<path d="M57.2,35.2 L56.6,32.4 L60.5,36.2 Z" fill="#c9930f" stroke="#c9930f" stroke-width="0.4"/>
+<path d="M57.2,35.2 L60.5,36.2 L54.6,37.2 Z" fill="#95610c" stroke="#95610c" stroke-width="0.4"/>
+<path d="M57.2,35.2 L54.6,37.2 L56.6,32.4 Z" fill="#e6ac1e" stroke="#e6ac1e" stroke-width="0.4"/>
+<path d="M51.3,35.5 L50.2,31.5 L53.8,37.2 Z" fill="#dd9e1c" stroke="#dd9e1c" stroke-width="0.4"/>
+<path d="M51.3,35.5 L53.8,37.2 L50.1,37.9 Z" fill="#95610c" stroke="#95610c" stroke-width="0.4"/>
+<path d="M51.3,35.5 L50.1,37.9 L50.2,31.5 Z" fill="#e6ac1e" stroke="#e6ac1e" stroke-width="0.4"/>
+<path d="M53.8,33.6 L56.1,32.1 L54.1,36.9 Z" fill="#c9930f" stroke="#c9930f" stroke-width="0.4"/>
+<path d="M53.8,33.6 L54.1,36.9 L50.5,31.2 Z" fill="#e6ac1e" stroke="#e6ac1e" stroke-width="0.4"/>
+<path d="M53.8,33.6 L50.5,31.2 L56.1,32.1 Z" fill="#ffc531" stroke="#ffc531" stroke-width="0.4"/>
+</svg>
