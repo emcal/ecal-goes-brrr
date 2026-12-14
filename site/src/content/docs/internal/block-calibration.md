@@ -185,6 +185,12 @@ All data are GlueX production runs of the 2025-01 run period, from the program's
 
 100 runs were listed for fitting; 133540, 133553 and 133599 were dropped by the fit's own check (their records and hit dumps come from different passes, so the hits cannot be joined to the showers). The run list was saved before the fit; it overlaps neither the 13 comparison runs nor the 95-run blind list.
 
+**Where these runs sit among all runs with the crystal insert.** Three run periods have the crystal insert (ECAL) in the readout so far: 2025-01 (11.7 GeV beam, hydrogen target), 2026-03 (3.8 GeV beam, mostly deuterium) and 2026-06 (11.7 GeV, hydrogen). Every production run of all three is on tape; only a small part of the raw data is still on disk, and the collaboration's skim (a proton candidate plus more than 6 GeV in the calorimeters, about a tenth of the raw π⁰ events) exists for 209 runs of 2025-01 only. The fit, comparison and blind runs of this program are 205 of those 209. The figure shows each set against run number; reading more runs means staging raw data or the skim from tape.
+
+![Run coverage of the three ECAL-era run periods: triggers per run on top; below, one row per data set (production runs, raw data on tape, raw data on disk, skim on tape and disk, fit, comparison and blind runs), with counts at the right](../../../assets/block-calibration/RUNS-1-run-coverage.png)
+
+<p class="figcap"><b>All three run periods are on tape; only part of 2025-01 is skimmed, and this program has used 205 runs of it.</b> Top: triggers per run (millions) for every production run with the crystal insert in readout (run conditions database: run type hd_all, more than 10 million events, full target, the FCAL-BCAL-PS trigger). Bottom: which runs exist on tape, on the farm's disk cache, in the collaboration's skim (on tape and on disk), and which are this program's 97 fit, 13 comparison and 95 blind runs; the count of runs is at the right of each row. 2025-01: 1333 production runs, 388 billion triggers; 2026-03: 432 runs, 75 billion; 2026-06: 330 runs, 92 billion. Farm listing of 14 December 2026; bookkeeping only, no event data.</p>
+
 **Nothing here is calibrated per run.** One table holds for all runs it is applied to. The "before" energies use the collaboration's gains as applied in the skim's reconstruction pass. Measured on Compton-scattering photons, the per-crystal medians move from run to run by 0.43%, against 2.06% from crystal to crystal. Variation inside a run is not measured.
 
 ### Selections

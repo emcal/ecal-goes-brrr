@@ -43,7 +43,9 @@ export default defineConfig({
           label: 'Detector tuning',
           items: [
             { label: 'Block calibration', slug: 'internal/block-calibration' },
-            { label: 'Energy corrections', slug: 'internal/energy-corrections' },
+            { label: 'Crystal energy corrections (ECAL)', slug: 'internal/energy-ecal' },
+            { label: 'Lead-glass energy corrections (FCAL)', slug: 'internal/energy-fcal' },
+            { label: 'Default and Somov, 11 December', slug: 'internal/energy-corrections' },
             { label: 'Simulation tuning', slug: 'internal/simulation-against-data' },
             { label: 'Prior calibration report', slug: 'internal/calibration-report' },
           ],
