@@ -10,10 +10,10 @@
   --brrr-gold: #ffc531;          /* bright gold: dark-mode text accents, and fills with dark letters in both themes */
   --brrr-fill-text: #0a0906;
 
-  --sl-color-white: #f5e6c0;     /* headings: cream */
-  --sl-color-gray-1: #e6d8b4;
-  --sl-color-gray-2: #c9bd9f;    /* body text */
-  --sl-color-gray-3: #8f866f;    /* captions, muted */
+  --sl-color-white: #fbf6ea;     /* headings: near white, a touch warm */
+  --sl-color-gray-1: #f1ece1;
+  --sl-color-gray-2: #e4dfd4;    /* body text: light, not pure white (it was a dim beige) */
+  --sl-color-gray-3: #aca595;    /* captions, muted */
   --sl-color-gray-4: #5e574a;
   --sl-color-gray-5: #221e17;    /* borders */
   --sl-color-gray-6: #110f0b;    /* sidebar, header */
@@ -83,3 +83,9 @@ header.header { border-bottom: 1px solid color-mix(in srgb, var(--sl-color-accen
 
 /* "note" boxes in gold (Starlight draws them blue); the red "danger" box keeps its colour: it carries the internal banner */
 .starlight-aside--note { --sl-color-asides-text-accent: var(--sl-color-text-accent); --sl-color-asides-border: var(--sl-color-accent); background-color: var(--sl-color-accent-low); }
+
+/* reading text a little larger than Starlight's 16 px, in both themes */
+.sl-markdown-content { font-size: 1.0625rem; }
+.sl-markdown-content .starlight-aside, .sl-markdown-content .starlight-aside * { font-size: inherit; }
+.sl-markdown-content .starlight-aside { font-size: 1.0625rem; }
+.sl-markdown-content .starlight-aside__title { font-size: 1.0625rem; }
