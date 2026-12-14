@@ -29,33 +29,40 @@
   --divider: #2a2720;
 }
 
-:root[data-theme='light'] {      /* warm paper; bright gold is never text here, only a fill */
-  --sl-color-white: #1a1712;
-  --sl-color-gray-1: #2c271e;
-  --sl-color-gray-2: #4f4838;
-  --sl-color-gray-3: #706754;    /* captions: #7d7461 darkened to 4.5:1 on paper */
-  --sl-color-gray-4: #a59c86;
-  --sl-color-gray-5: #e4dcc6;
-  --sl-color-gray-6: #f3ecdb;
-  --sl-color-gray-7: #f8f3e6;
+:root[data-theme='light'] {      /* white page, neutral grey panels, black header; bright gold is never text here, only a fill */
+  --sl-color-white: #17150f;
+  --sl-color-gray-1: #2a2720;
+  --sl-color-gray-2: #45413a;
+  --sl-color-gray-3: #6b665c;    /* captions: 5:1 on white */
+  --sl-color-gray-4: #a09b91;
+  --sl-color-gray-5: #e3e1dc;    /* borders */
+  --sl-color-gray-6: #f1f0ed;
+  --sl-color-gray-7: #f7f6f4;
   --sl-color-black: #ffffff;     /* the reading area: white */
-  --sl-color-bg-nav: #f6f0e1;    /* header and both side panels: warm paper, set off from the white page */
-  --sl-color-bg-sidebar: #f6f0e1;
-  --sl-color-hairline-shade: #e4dcc6;
+  --sl-color-bg-nav: #0a0906;    /* the header: the logo's black ground, as in the dark theme */
+  --sl-color-bg-sidebar: #f7f6f4;  /* both side panels: a neutral light grey (was a skin-coloured paper) */
+  --sl-color-hairline-shade: #e3e1dc;
 
-  --sl-color-accent-low: #f5e6bd;
+  --sl-color-accent-low: #f6f1e4;
   --sl-color-accent: #95610c;
   --sl-color-accent-high: #6b4607;
   --sl-color-text-accent: #95610c;
-  --sl-color-bg-inline-code: #f3ecdb;
+  --sl-color-bg-inline-code: #f1f0ed;
 
-  --bg-soft: #f8f3e6;
-  --divider: #e4dcc6;
+  --bg-soft: #f7f6f4;
+  --divider: #e3e1dc;
 }
 
-/* the header carries the logo's ground in both themes, with a thin gold rule under it */
-header.header { border-bottom: 1px solid color-mix(in srgb, var(--sl-color-accent) 45%, transparent); }
+/* the header carries the logo's black ground in both themes, with a thin gold rule under it; in the light theme its
+   text takes the dark theme's colours */
+header.header { border-bottom: 1px solid color-mix(in srgb, #c9930f 55%, transparent); }
 :root[data-theme='dark'] header.header { background: #050403; }
+:root[data-theme='light'] header.header {
+  background: #0a0906;
+  --sl-color-white: #f5e6c0; --sl-color-gray-1: #e6d8b4; --sl-color-gray-2: #c9bd9f; --sl-color-gray-3: #8f866f;
+  --sl-color-gray-4: #5e574a; --sl-color-gray-5: #2a2720; --sl-color-gray-6: #110f0b; --sl-color-black: #080705;
+  --sl-color-text-accent: #ffc531; --sl-color-accent-low: #2a2720;
+}
 
 /* the site name in the wordmark's letters: cream with the gold "brrr" feel */
 .site-title { color: var(--sl-color-white); letter-spacing: 0.02em; }
@@ -64,25 +71,44 @@ header.header { border-bottom: 1px solid color-mix(in srgb, var(--sl-color-accen
 :root[data-theme='dark'] .sidebar-content a[aria-current='page'] { background: var(--sl-color-accent-low); color: var(--brrr-gold); }
 :root[data-theme='light'] .sidebar-content a[aria-current='page'] { background: #0a0906; color: var(--brrr-gold); }
 
-/* light: the right-hand contents panel on the same paper as the left one, with a rule toward the page */
+/* light: the right-hand contents panel on the same grey as the left one, with rules toward the page */
 :root[data-theme='light'] .right-sidebar { background: var(--sl-color-bg-sidebar); }
-:root[data-theme='light'] .sidebar-pane { border-inline-end: 1px solid #e4dcc6; }
+:root[data-theme='light'] .sidebar-pane { border-inline-end: 1px solid var(--sl-color-gray-5); }
 
-/* the home page: the logo's soft gold glow behind the hero */
-:root[data-theme='dark'] .hero { background: radial-gradient(ellipse at 70% 45%, rgba(255, 197, 49, 0.12), transparent 60%); }
+/* the home page: the logo's gold glow behind the hero, inside the reading column only; it fades to nothing before the
+   column's edges, so it never meets the contents column (which keeps its own ground) with a cut */
+:root[data-has-hero] .main-pane {
+  background: radial-gradient(ellipse 50% 460px at 50% 340px, var(--brrr-glow), transparent 100%);
+}
+:root[data-theme='dark'] { --brrr-glow: rgba(255, 197, 49, 0.13); }
+:root[data-theme='light'] { --brrr-glow: transparent; }
+
+/* light: the hero is a black band with the gold glow, the logo's own ground, so the first page looks as the dark one;
+   inside it the text takes the dark theme's colours */
+:root[data-theme='light'] .hero {
+  background: radial-gradient(ellipse 70% 90% at 75% 40%, rgba(255, 197, 49, 0.16), transparent 70%), #0a0906;
+  border-radius: 1rem; padding: 2.5rem 2.25rem; margin-top: 0.5rem;
+  --sl-color-white: #fbf6ea; --sl-color-gray-1: #ece2ca; --sl-color-gray-2: #d7ceba; --sl-color-gray-3: #9e9682;
+  --sl-color-text-accent: #ffc531; --sl-color-accent-low: #2a2720;
+  color: var(--sl-color-gray-2);
+}
+:root[data-theme='light'] .hero :is(h1, .tagline) { color: inherit; }
+:root[data-theme='light'] .hero h1 { color: var(--sl-color-white); }
+:root[data-theme='light'] .hero .sl-link-button:not(.primary) { color: var(--sl-color-white); }
 
 /* buttons on the home page: a bright gold fill with dark letters, in both themes */
 .sl-link-button.primary { background: var(--brrr-gold); border-color: var(--brrr-gold); color: var(--brrr-fill-text); }
 
 /* neutral parts of the explainer diagrams follow the warm ground */
 :root[data-theme='dark'] .diagram { --fg: #f5e6c0; --muted: #8f866f; --line: #2a2720; --panel: #110f0b; }
-:root[data-theme='light'] .diagram { --line: #e4dcc6; --panel: #ffffff; }
+:root[data-theme='light'] .diagram { --line: #e3e1dc; --panel: #ffffff; }
 
 /* home page cards: every card in gold (Starlight cycles purple, orange, green, blue) */
 .card-grid > .card, .card { --sl-card-border: var(--sl-color-accent); --sl-card-bg: var(--sl-color-accent-low); }
+:root[data-theme='light'] :is(.card-grid > .card, .card) { --sl-card-bg: #ffffff; }
 
 /* "note" boxes in gold (Starlight draws them blue); the red "danger" box keeps its colour: it carries the internal banner */
-.starlight-aside--note { --sl-color-asides-text-accent: var(--sl-color-text-accent); --sl-color-asides-border: var(--sl-color-accent); background-color: var(--sl-color-accent-low); }
+:is(.starlight-aside--note, .starlight-aside--tip) { --sl-color-asides-text-accent: var(--sl-color-text-accent); --sl-color-asides-border: var(--sl-color-accent); background-color: var(--sl-color-accent-low); }
 
 /* reading text a little larger than Starlight's 16 px, in both themes */
 .sl-markdown-content { font-size: 1.0625rem; }
@@ -93,9 +119,29 @@ header.header { border-bottom: 1px solid color-mix(in srgb, var(--sl-color-accen
 /* dark theme: the header, menus and contents list keep the warm cream and beige above; the reading area (main: page
    title, text, captions) gets lighter text, which reads more easily on the near-black ground */
 :root[data-theme='dark'] main {
-  --sl-color-white: #fbf6ea;
-  --sl-color-gray-1: #f1ece1;
-  --sl-color-gray-2: #e4dfd4;
-  --sl-color-gray-3: #aca595;
+  --sl-color-white: #f8eed5;     /* halfway between the cream #f5e6c0 and #fbf6ea */
+  --sl-color-gray-1: #ece2ca;
+  --sl-color-gray-2: #d7ceba;     /* halfway between the beige #c9bd9f and #e4dfd4 */
+  --sl-color-gray-3: #9e9682;
   color: var(--sl-color-gray-2);
 }
+
+/* figure captions: as large as the text around them less one pixel, in the body colour (they were 14-15.6 px in the
+   muted grey). The report pages bring their own smaller caption styles in a page <style>, hence !important. */
+.sl-markdown-content :is(figcaption, .figcap, .diacap, .cap, .diagram figcaption),
+.sl-markdown-content p:has(> img) + p > em:only-child {
+  font-size: 1rem !important; line-height: 1.55; color: var(--sl-color-gray-2) !important;
+}
+.sl-markdown-content :is(figcaption, .figcap, .diacap, .cap) :is(span, b, strong, em, i):not(.fid):not(.rd) {
+  font-size: inherit !important;
+}
+.sl-markdown-content :is(figcaption, .figcap, .diacap, .cap) :is(.what, .lim, .onimg) { color: inherit !important; }
+
+/* light: no pastel fills. The internal banner (Starlight's "danger" box, pink) becomes white with a red rule and dark red
+   title; the report pages' status pills and the design page's note box go neutral grey */
+:root[data-theme='light'] .starlight-aside--danger {
+  background: #ffffff; border-inline-start: 4px solid #b4231b;
+  --sl-color-asides-text-accent: #9b1c15;
+}
+:root[data-theme='light'] .sl-markdown-content .pill { background: #f1f0ed !important; border-color: #e3e1dc !important; }
+:root[data-theme='light'] .sl-markdown-content div.note { background: #f7f6f4 !important; border-color: #e3e1dc !important; }
