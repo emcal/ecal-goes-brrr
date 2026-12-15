@@ -44,9 +44,10 @@ Hall D internal. Do not share outside the collaboration. Real data of the GlueX 
 
 <div class="report r-energy-ecal">
 
-<p class="small">Updated 14 December 2026 (UTC) by the forward calorimeter (ECAL) program, Phase 14 (calibration). One of three reports: the calibration overview (a separate report page) holds the package for your validation, the run-by-run terms and the 9 December measurements; the <a href="../energy-fcal/">lead-glass page</a> holds the glass corrections. Nothing here has gone back to the collaboration's database.</p>
+<p class="small">Updated 15 December 2026 (UTC) by the forward calorimeter (ECAL) program, Phase 14 (calibration). One of three reports: the calibration overview (a separate report page) holds the package for your validation, the run-by-run terms and the 9 December measurements; the <a href="../energy-fcal/">lead-glass page</a> holds the glass corrections. Nothing here has gone back to the collaboration's database.</p>
 
 <div class="answer">
+<p><b>SomovNew (15 December): the updated crystal correction of the collaboration's reconstruction, now the default.</b> Above 0.75 GeV it equals the September Somov form within 0.06% on the crystal π⁰ and Compton photons (97 fit runs). The update changes the lowest-energy showers (below about 0.2 GeV), which the stored selection cannot show; that before/after runs in the reconstruction overnight. A code error in the first merged version (clusters of 50 MeV or less made into 1 GeV photons) was found here and fixed the same day. <a href="#somovnew">Section SomovNew</a>.</p>
 <p><b>A new crystal energy curve is in use (provisional), and the crystal π⁰ now sits at its mass at every photon energy.</b> On 13 held-out runs that entered no fit, the π⁰ → γγ peak of crystal pairs is flat at 134.9-135.0 MeV for photons of 0.5 to 4 GeV (old calibration: 135.7-137.0 MeV, rising with energy). The η → γγ of crystal pairs lands 0.20 ± 0.10% below its mass (old: 1.69% above). Compton photons read 0.98-0.99 of their predicted energy, so π⁰ and Compton disagree on the overall level by about 1%; the level is set by the π⁰ until the experts choose. A toy simulation with a perfect calibration, fitted to the crystal data, shows that binning the π⁰ by measured photon energy biases the pooled level by only −0.02%, so binning is not the main cause of the 1%; its shifts per photon energy (−0.16% to +0.07% from 0.5 to 4 GeV), carried through the curve fit to Compton energies, are not yet computed (estimated at most about 0.2%). The cause is open.</p>
 <p><b>A share term is in use for now, by your decision.</b> It corrects each crystal shower by the share of its energy in its largest crystal and narrows the crystal Compton width from 2.035% to 1.907% (−0.128 ± 0.008 point) for every reconstruction method. Simulation shows the opposite trend, so its cause is open.</p>
 <p><b>A run-scale term is a candidate, not recommended.</b> It takes back the part of each run's database crystal scale that the detector did not follow; on the held-out runs the crystal Compton follows the scale with slope 0.65 ± 0.09 (0.47 on the fit runs). A cold review found that its held-out π⁰ test gave both photons of a pair the lower photon's correction, so that test did not test it, and that most of its gain comes from one run range. Its measurements are on the overview, Section "Run by run".</p>
@@ -73,6 +74,55 @@ Hall D internal. Do not share outside the collaboration. Real data of the GlueX 
 <tr><td data-l="Method">Run-scale term</td><td data-l="Formula">E → E / (1 + k(E) c), k(E) = −0.163 + 0.285 ln(E/GeV)</td><td data-l="What it does, in plain words">Takes back the part of each run's database scale deviation c that the detector did not follow.</td><td data-l="Where it lives and status"><span class="st no">candidate, not recommended</span> (overview)</td></tr>
 </tbody></table></div>
 <p class="small">Shower depth (position only, not energy): the reconstruction places the shower at z = X<sub>0</sub>(0.5 + ln(E/E<sub>crit</sub>)) behind the crystal face, with X<sub>0</sub> = 0.89 cm and E<sub>crit</sub> = 9.64 MeV for lead tungstate; this enters the photon direction and so the pair mass.</p>
+<h2 id="somovnew">SomovNew: the updated crystal correction (15 December)</h2>
+<p><b>What changed.</b> On 15 December A. Somov updated the crystal energy correction in the collaboration's reconstruction (halld_recon pull request 1290, commit <span class="ref">ad5fc53b72</span>), with new constants in the calibration database (<span class="ref">/ECAL/E_correction_parms1</span>, entry of 15 December, "First iteration"). We call it <b>SomovNew</b>. The default option of the reconstruction (type 1) now uses it, so no option needs to be set. The table of the old default form (<span class="ref">/ECAL/E_correction_parms</span>) is no longer read.</p>
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Summed hit energy E<sub>c</sub></th><th>SomovNew: photon energy E</th><th>In plain words</th></tr></thead>
+<tbody>
+<tr><td data-l="Summed hit energy Ec">above 0.15 GeV</td><td data-l="SomovNew: photon energy E">E = p<sub>1</sub>E<sub>c</sub> + p<sub>2</sub>√E<sub>c</sub> + p<sub>3</sub>/E<sub>c</sub> + p<sub>4</sub>/E<sub>c</sub>², with 0.987547, 0.118819, −0.00468018, 0.000359699</td><td data-l="In plain words">the September Somov form (simulation shape for a 6-count readout threshold) with a fourth term that matters only at low energy</td></tr>
+<tr><td data-l="Summed hit energy Ec">0.05-0.15 GeV</td><td data-l="SomovNew: photon energy E">E = 1.09411 (1.09297 − exp(−(E<sub>c</sub>/0.0364548)<sup>2.72648</sup>)) E<sub>c</sub></td><td data-l="In plain words">a fixed shape for the lowest showers, about 20% added; to be extracted from data later (code comment)</td></tr>
+<tr><td data-l="Summed hit energy Ec">0.05 GeV and below</td><td data-l="SomovNew: photon energy E">E = E<sub>c</sub> (after the fix of pull request 1292)</td><td data-l="In plain words">no correction; such clusters stay under the 50 MeV shower threshold and are dropped</td></tr>
+</tbody></table></div>
+<p><b>Before and after, the rows compared.</b> Each row is a correction applied to the same crystal showers. "Before" is what the reconstruction gave until today: the default form, with the constants of the program's database copy (17 August entry) or of the live database (11 October entry). "After" is SomovNew. The September Somov form and this program's provisional curve are shown beside.</p>
+
+<h3>The corrections as functions</h3>
+<p>The upper panel shows how much each correction adds to the summed hit energy, against that energy. The lower panel shows SomovNew over the September Somov form for the same cluster. Above 0.3 GeV the two agree within 0.1%; the update is a low-energy change.</p>
+
+![crystal energy corrections as functions of the summed hit energy; SomovNew over Somov](../../../assets/energy-ecal/SN-1-forms.png)
+
+<p class="figcap">Formulas only, no data. Log energy axis from 0.05 to 12 GeV. The 11 October entry of the live database gives E = 1.0157 E<sub>c</sub> + 0.0401/√E<sub>c</sub> + 0.0304/E<sub>c</sub>: its last term grows at low energy, so a 0.12 GeV cluster becomes 0.49 GeV and a 0.05 GeV cluster 0.84 GeV. SomovNew no longer reads that table.</p>
+
+<h3>π⁰ and Compton photons above 0.75 GeV: SomovNew equals the September Somov form</h3>
+<p>The same 97 fit runs and the same selection as the 11 December comparison (one proton, exactly two photons in the crystals, each photon at least 0.25 GeV), with each correction applied to the stored showers. Left: one photon in the energy bin, the other at 1.0-1.5 GeV; right: both photons in the same bin. A right correction puts the peak at 134.98 MeV in every bin.</p>
+
+![pi0 peak of crystal pairs against photon energy for four corrections](../../../assets/energy-ecal/SN-2-pi0-by-energy.png)
+
+<p class="figcap">π⁰ peak position of crystal pairs (fit of the 100-170 MeV spectrum) against the photon energy, without block tables. About 2 100 pairs in the 1.0-1.5 GeV bin to 300 000 at 6 GeV; statistical errors are mostly smaller than the markers. No bin below 0.75 GeV has 1 000 pairs in this selection.</p>
+
+![Compton response in the crystals for four corrections](../../../assets/energy-ecal/SN-3-compton.png)
+
+<p class="figcap">Compton scattering (γp → γp) in the crystals: measured over predicted photon energy (median) against the predicted energy, beam photons of at least 8 GeV, accidental beam photons subtracted; about 341 000 weighted crystal photons.</p>
+
+<div class="tablewrap"><table class="stack">
+<thead><tr><th>Correction</th><th>π⁰ peak, photon 1.0-1.5 GeV (MeV)</th><th>2-3 GeV</th><th>4-6 GeV</th><th>Compton at 8 GeV</th><th>at 11.2 GeV</th></tr></thead>
+<tbody>
+<tr><td data-l="Correction">Before: default, 17 August (program's copy)</td><td data-l="π⁰ peak, photon 1.0-1.5 GeV (MeV)">133.15 ± 0.11</td><td data-l="2-3 GeV">135.11 ± 0.03</td><td data-l="4-6 GeV">135.76 ± 0.01</td><td data-l="Compton at 8 GeV">1.018</td><td data-l="at 11.2 GeV">1.022</td></tr>
+<tr><td data-l="Correction">Before: default, 11 October (live database)</td><td data-l="π⁰ peak, photon 1.0-1.5 GeV (MeV)">134.23 ± 0.11</td><td data-l="2-3 GeV">134.90 ± 0.03</td><td data-l="4-6 GeV">135.23 ± 0.01</td><td data-l="Compton at 8 GeV">0.999</td><td data-l="at 11.2 GeV">1.003</td></tr>
+<tr><td data-l="Correction">Somov, September</td><td data-l="π⁰ peak, photon 1.0-1.5 GeV (MeV)">137.07 ± 0.13</td><td data-l="2-3 GeV">138.35 ± 0.03</td><td data-l="4-6 GeV">138.06 ± 0.01</td><td data-l="Compton at 8 GeV">1.011</td><td data-l="at 11.2 GeV">1.010</td></tr>
+<tr><td data-l="Correction"><b>After: SomovNew</b></td><td data-l="π⁰ peak, photon 1.0-1.5 GeV (MeV)"><b>137.15 ± 0.13</b></td><td data-l="2-3 GeV"><b>138.41 ± 0.03</b></td><td data-l="4-6 GeV"><b>138.09 ± 0.01</b></td><td data-l="Compton at 8 GeV"><b>1.011</b></td><td data-l="at 11.2 GeV"><b>1.009</b></td></tr>
+<tr><td data-l="Correction">This program's curve (fitted on these runs)</td><td data-l="π⁰ peak, photon 1.0-1.5 GeV (MeV)">134.16 ± 0.12</td><td data-l="2-3 GeV">135.29 ± 0.03</td><td data-l="4-6 GeV">134.95 ± 0.01</td><td data-l="Compton at 8 GeV">0.989</td><td data-l="at 11.2 GeV">0.987</td></tr>
+</tbody></table></div>
+<p class="reading">Above 0.75 GeV SomovNew moves the crystal π⁰ by at most +0.08 MeV (0.06%) and the Compton response by −0.04% to −0.06% against the September form. Both Somov versions put the π⁰ 2-3.5 MeV above its mass and the Compton photons about 1% high. That level depends on the crystal gains in force: these are the program's database copy with the August gains, so the level is stated for that copy only, and one common factor would move it. The shape above 0.75 GeV is the result that does not depend on the gains: SomovNew is flatter than the 17 August default (which rises 3 MeV from 1 to 6 GeV) and as flat as the September form.</p>
+
+<h3>The low-energy change: not visible in the stored selection, measured in the reconstruction overnight</h3>
+<p>SomovNew differs from the September form only below about 0.2 GeV (+0.9% at 0.2 GeV, +3.8% at 0.15, +14% at 0.10). The stored selection keeps crystal photons above 0.25 GeV only, so it cannot show that region. The low-energy before/after therefore runs the collaboration's reconstruction itself: on fit runs, each event is reconstructed with the build in use and with SomovNew (pull requests 1290 and 1292, new database entry). For each crystal cluster, every correction is applied to the same cluster, and the reconstruction's own energies check that the right constants were read. Then the π⁰ peak is read with one photon down to 0.05 GeV, and the number of crystal showers per event by energy. Results here tomorrow morning.</p>
+
+<h3>Code review of the update</h3>
+<ul>
+<li><b>Fixed (pull request 1292):</b> in the version first merged (pull request 1290), a cluster of 0.05 GeV or less got the energy 1, read as 1 GeV, and passed the 50 MeV shower threshold. Every crystal cluster of 35-50 MeV (the clustering's seed threshold is 35 MeV) would have become a 1 GeV photon. Found reading the code; A. Somov agreed and changed the line to return the cluster energy.</li>
+<li><b>Small:</b> the two pieces do not quite meet at 0.15 GeV: just below, a cluster gets 0.17937 GeV; just above, 0.17894 GeV (0.24% lower). A shower energy in that 0.24% band can come from two cluster energies. Harmless for physics, worth smoothing in the next iteration.</li>
+<li><b>Note:</b> options 1 and 2 of <span class="ref">ECAL:ENERGY_CORRECTION_TYPE</span> now both call the new function, so the old default form can no longer be selected; the database table <span class="ref">/ECAL/E_correction_parms1</span> has only the default variation, so simulation also reads these constants.</li>
+</ul>
 <h2>1. The crystal energy curve</h2>
 <h3>Which energy correction makes the crystal π⁰ flat?</h3>
 <p>The collaboration's code holds two crystal energy corrections: the Default one (in use), fitted to data, and an alternative form switched off by default, called the Somov correction here, whose shape comes from the GEANT simulation with a 6-count readout threshold. Both turn the summed shower energy E<sub>c</sub> into the photon energy: Default p₁E<sub>c</sub> + p₂/√E<sub>c</sub> + p₃/E<sub>c</sub>, Somov p₁E<sub>c</sub> + p₂√E<sub>c</sub> + p₃/E<sub>c</sub>. The first two figures compare them on the 97 fit runs; each point is a fitted peak or a median.</p>
