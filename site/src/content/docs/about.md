@@ -3,7 +3,7 @@ title: About this site
 description: What the repository holds, how the site is built and published, where the kit's files come from, and the licence.
 ---
 
-The repository [halld/ecal-goes-brrr](https://code.jlab.org/halld/ecal-goes-brrr) holds the reconstruction kit of the GlueX forward calorimeter and this website. The whole site is Hall D internal: do not share it outside the collaboration. Pages with real data of the GlueX 2025-01 run period also carry a banner saying so.
+The repository [emcal/ecal-goes-brrr](https://github.com/emcal/ecal-goes-brrr) holds the reconstruction kit of the GlueX forward calorimeter and this website. The whole site is Hall D internal: do not share it outside the collaboration. Every page opens with a bar saying so (it can be closed, and comes back after 30 days); pages with real data of the GlueX 2025-01 run period also carry a banner in the text. Publishing it on GitHub Pages, with this bar, was agreed with the spokesperson.
 
 ## The repository
 
@@ -24,7 +24,7 @@ steps, with the program's paths and bookkeeping taken out.
 | `examples/smoke/` | three small simulated tasks and a script that runs the whole chain on a CPU |
 | `simulation/` | the HDGeant4 patch and the halld_recon plugin that write the files the kit reads |
 | `logo/` | the logo and the script that draws it |
-| `site/` | the website (Astro, pages in Markdown), built by GitLab CI |
+| `site/` | the website (Astro, pages in Markdown), built by GitHub Actions |
 
 ## The website
 
@@ -37,7 +37,7 @@ npm run dev       # http://localhost:4321
 npm run build     # static site in site/dist/
 ```
 
-`.gitlab-ci.yml` builds the site and publishes it with GitLab Pages on every push to the default branch: the job `pages` sets the site address and base path from `CI_PAGES_URL` and publishes `site/dist` as `public/`. Merge requests build the site without publishing. Keep the GitLab project and its Pages visible to project members only (Settings, General, Visibility: Pages "Only project members").
+`.github/workflows/site.yml` builds the site and publishes it with GitHub Pages on every push to `main`: the site address and base path come from the Pages settings of the repository (`https://emcal.github.io/ecal-goes-brrr/`), and `site/dist` is uploaded as the Pages artifact. Pull requests build the site without publishing. Until December 2026 the repository lived on code.jlab.org and the site on pages.jlab.org, published by GitLab CI.
 
 The real-data pages are the program's report pages, carried as they stood, with their figures, tables and expert notes. The source lists of the program (paths, scripts, farm job numbers), its decision ids and links to its private pages are left out, except in a report's part for experts where the report keeps them.
 

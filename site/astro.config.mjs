@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// GitLab CI (.gitlab-ci.yml) sets SITE_URL and BASE_PATH from the Pages address of the project;
+// GitHub Actions (.github/workflows/site.yml) sets SITE_URL and BASE_PATH from the Pages address of the repository;
 // a local build serves from the root.
 const base = process.env.BASE_PATH || '/';
 
@@ -18,6 +18,7 @@ export default defineConfig({
       logo: { src: './src/assets/logo-mark.svg', alt: 'ecal goes brrr' },
       favicon: '/favicon.svg',
       customCss: ['./src/styles/sroai.css', './src/styles/brrr.css'],
+      components: { Banner: './src/components/InternalBanner.astro' },
       sidebar: [
         { label: 'Home', slug: 'index' },
         { label: 'ILRECO: profile-based island clustering', slug: 'ilreco' },

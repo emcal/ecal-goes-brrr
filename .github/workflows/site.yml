@@ -1,0 +1,58 @@
+# Build the website (site/, Astro + Starlight) and publish it with GitHub Pages.
+# Pushes to main build and publish; pull requests build only. The site's address and base path come from the
+# Pages settings of the repository (actions/configure-pages): https://emcal.github.io/ecal-goes-brrr/ gives
+# SITE_URL https://emcal.github.io and BASE_PATH /ecal-goes-brrr/.
+# Every page carries a "Hall D internal" bar at the top (src/components/InternalBanner.astro), and pages of real
+# data carry the internal banner of the collaboration as well.
+name: site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci --no-audit --no-fund
+      - name: Build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
