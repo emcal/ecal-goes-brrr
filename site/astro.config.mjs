@@ -21,6 +21,13 @@ export default defineConfig({
       components: { Banner: './src/components/InternalBanner.astro' },
       sidebar: [
         { label: 'Home', slug: 'index' },
+        {
+          label: 'Blog',
+          items: [
+            { label: 'About the blog', slug: 'blog' },
+            { label: '15 December 2026', slug: 'blog/2026-12-15' },
+          ],
+        },
         { label: 'ILRECO: profile-based island clustering', slug: 'ilreco' },
         {
           label: 'AI reconstruction',
@@ -46,6 +53,7 @@ export default defineConfig({
             { label: 'Block calibration', slug: 'internal/block-calibration' },
             { label: 'Crystal energy corrections (ECAL)', slug: 'internal/energy-ecal' },
             { label: 'Lead-glass energy corrections (FCAL)', slug: 'internal/energy-fcal' },
+            { label: 'Low-energy Compton scattering', slug: 'internal/low-energy-compton' },
             { label: 'Default and Somov, 11 December', slug: 'internal/energy-corrections' },
             { label: 'Simulation tuning', slug: 'internal/simulation-against-data' },
             { label: 'Prior calibration report', slug: 'internal/calibration-report' },
