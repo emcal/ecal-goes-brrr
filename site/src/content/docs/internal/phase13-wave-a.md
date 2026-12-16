@@ -5,9 +5,6 @@ tableOfContents:
   maxHeadingLevel: 3
 ---
 
-:::danger[Hall D internal]
-Hall D internal. Do not share outside the collaboration. Real data of the GlueX 2025-01 run period.
-:::
 
 *The program's report of 12 December 2026, carried here as it stood. Its full title: Forward calorimeter shower networks fine-tuned on real Compton photons: Phase 13, first round (wave A). Decision records and file paths are kept in the part for experts only.*
 

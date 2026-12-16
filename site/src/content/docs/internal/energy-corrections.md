@@ -5,9 +5,6 @@ tableOfContents:
   maxHeadingLevel: 3
 ---
 
-:::danger[Hall D internal]
-Hall D internal. Do not share outside the collaboration. Real data of the GlueX 2025-01 run period.
-:::
 
 *The program's report of 11 December 2026 for the ECAL experts, carried here as it stood. The block tables are those of the page on block calibration.*
 

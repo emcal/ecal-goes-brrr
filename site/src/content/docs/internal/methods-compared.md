@@ -5,9 +5,6 @@ tableOfContents:
   maxHeadingLevel: 3
 ---
 
-:::danger[Hall D internal]
-Hall D internal. Do not share outside the collaboration. Real data of the GlueX 2025-01 run period.
-:::
 
 *The program's comparison report of 10 December 2026, carried here whole, real-data part included. The simulation part alone is the page Method comparison: simulation.*
 
