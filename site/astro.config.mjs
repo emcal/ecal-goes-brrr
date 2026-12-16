@@ -50,6 +50,7 @@ export default defineConfig({
         {
           label: 'Detector tuning',
           items: [
+            { label: 'Give-back: files, CCDB, code', slug: 'internal/give-back' },
             { label: 'Block calibration', slug: 'internal/block-calibration' },
             { label: 'Crystal energy corrections (ECAL)', slug: 'internal/energy-ecal' },
             { label: 'Lead-glass energy corrections (FCAL)', slug: 'internal/energy-fcal' },

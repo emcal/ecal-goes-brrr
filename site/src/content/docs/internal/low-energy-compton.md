@@ -41,13 +41,14 @@ tableOfContents:
 
 <div class="report r-lowe">
 
-<p class="small">Opened 16 December 2026 by the forward calorimeter (ECAL) program, Phase 14 (calibration), item 2. No low-energy event file has been read yet: everything below is run metadata, kinematics, and the 2025-01 fit runs' own Compton photons.</p>
+<p class="small">Opened and closed 16 December 2026 by the forward calorimeter (ECAL) program, Phase 14 (calibration), item 2. Three trials on raw files were read; the result is in the answer below and in "What the raw files gave".</p>
 
 <div class="answer">
-<p><b>Lower beam energies can add Compton points that the calibration does not have today, mostly in the lead glass and in the corners of the crystal insert.</b> Today the program's Compton photons (7.5-11.6 GeV) give a point to 859 of 1600 crystal blocks and 43 glass blocks, all within about 55 cm of the beam.</p>
-<p><b>At a 3.8 GeV beam the photons land outside 43 cm.</b> That is 296 crystal corner blocks (one has a Compton point today) and the lead glass. Only beam photons above 2.84 GeV reach the crystals. The limit is the proton: it must get enough momentum (|t| ≥ 0.08 GeV², measured on the 2025-01 runs) to leave the target and be detected.</p>
-<p><b>The best runs are in January 2025, on tape.</b> Thirteen runs (130962, 133189-133201) used the usual 11.6 GeV electron beam with the photon peak set at 3.2-4.2 GeV, on hydrogen. They share the gains of the runs the tables were fitted on, so a point there can set a block's level. Of the March 2026 runs (3.8 GeV electrons), 156 of the 199 with cached files used deuterium, which blurs the energy label. 42 hydrogen runs remain.</p>
-<p><b>Not known yet:</b> how many Compton photons a raw file gives per block, and the cost. These are raw files (every trigger), so a full pass may cost thousands of core-hours. A trial on a fixed number of triggers comes first.</p>
+<p><b>Low-energy runs give too few Compton events to calibrate blocks: under 10 per newly reached block, where a block needs about 50.</b> Compton photons from lower beam energies would land on blocks that have no Compton point today: 296 crystal corner blocks and about 2 330 lead-glass blocks (2 630 in all). Three trials on raw files, 160 000 triggers each, measured the yield. No full pass is run, and this item is closed for both run periods.</p>
+<p><b>2025-01, the 13 runs with a low photon peak</b> (130962, 133189-133201; 2.1 × 10⁸ triggers). Compton scattering per tagged beam photon is the same as in a production run (1.8 ± 2.0 against 1.4 ± 0.4 per 10⁴ tags). But these runs record only 0.062 in-time tagged photons per trigger at 2.5-6 GeV, against 1.40 at 8-11.7 GeV in production. All 13 runs together would hold about 1 800 events, under one per newly reached block (90% upper bound 10 500, about 4 per block), for about 5 800 core-hours.</p>
+<p><b>2026-03, hydrogen runs at a 3.8 GeV electron beam</b> (140788-140860). These record 0.60 in-time tags per trigger, 55% of them in the photon peak at 1.0-1.2 GeV, where Compton photons go to the outer glass. Above 2.5 GeV the single-photon count is 4.9 ± 2.6 per 10⁴ tags. A 5 000 core-hour pass would give about 4 events per newly reached block (90% bound 9). With a detected proton there were no candidates in the crystals.</p>
+<p><b>Both counts are upper estimates.</b> On a production raw file the full Compton selection keeps only about 18% of this simple count (5.6 of 31.7 events); the cause is not found. It would reopen the question only if that loss were recovered.</p>
+<p><b>Side result:</b> the 2025 reconstruction crashes on 2026 data. The GEM-TRD is marked installed for runs 140000-149999, and its position is missing from the 2026 geometry. The trial ran with a local database copy that marks it not installed.</p>
 </div>
 
 <h2>The idea</h2>
@@ -98,6 +99,40 @@ tableOfContents:
 </tbody></table></div>
 <p>The user allowed tape reads for this work (16 December). The January 2025 runs come first, because a point there can set a block's level as well as its shape.</p>
 
+<h2>What the raw files gave</h2>
+<p>Each trial reconstructed one raw file of 160 000 triggers with the collaboration's reconstruction, then counted two things:</p>
+<ul>
+<li><b>The simple count:</b> events with exactly one forward photon above 0.25 GeV, no other shower above 0.05 GeV and no track, where the photon carries 0.85-1.10 of an in-time tagged beam photon's energy. Accidental tags (6-18 ns away) are subtracted with weight −1/6.</li>
+<li><b>The full selection:</b> one detected proton and the energy-balance and angle windows of the calibration, scaled to the beam energy.</li>
+</ul>
+<p>Results, one trial at a time:</p>
+<ul>
+<li><b>Run 133199</b> (2025-01, photon peak 3.2 GeV):
+<ul>
+<li>tags: 0.062 in time per trigger at 2.5-6 GeV; the tagger records beam photons from 2.5 GeV up (the skim's 7.5 GeV floor was the skim's own cut)</li>
+<li>simple count at 2.5-6 GeV: 4 in time, 1.8 after accidentals; 90% upper bound 8 events, 5.0 per 10⁵ triggers</li>
+<li>full selection: 0 candidates in every beam bin</li>
+<li>trigger: single forward photons are recorded from 0.25 GeV up with no step, so the trigger does not explain the low count</li>
+<li>speed: 0.10 s per trigger</li>
+</ul></li>
+<li><b>Run 132281</b> (2025-01 production, photon peak 8.9 GeV; the check that the chain sees Compton events at all):
+<ul>
+<li>tags: 1.40 in time per trigger at 8-11.7 GeV</li>
+<li>simple count at 8-11.7 GeV: 68 in time, 31.7 after accidentals (1.4 ± 0.4 per 10⁴ tags)</li>
+<li>full selection: 5.6 events, so it keeps about 18% of the simple count</li>
+<li>speed: 0.155 s per trigger</li>
+</ul></li>
+<li><b>Run 140797</b> (2026-03, hydrogen, 3.8 GeV electrons):
+<ul>
+<li>tags: 0.60 in time per trigger, 95 772 in the file; 52 460 at 1.0-1.2 GeV, 11 858 above 2.5 GeV</li>
+<li>simple count at 2.5-3.5 GeV: 4.9 ± 2.6 per 10⁴ tags</li>
+<li>full selection: 0 crystal candidates (90% bound 2.3 per file), no Compton peak in the missing mass below 2.5 GeV</li>
+<li>calorimeter activity: about 0.07 forward showers per trigger, too few photon pairs to judge the 2026 calibration from this sample</li>
+<li>speed: 0.045 s per trigger</li>
+</ul></li>
+</ul>
+<p class="reading">Projected to a full pass of the 13 low-peak 2025-01 runs or of 5 000 core-hours of 2026-03 hydrogen files, every newly reached block gets fewer than 10 events even at the 90% upper bound and before the selection loss. A block-level Compton point needs about 50 events (a 1% level with a 7% single-photon width). The rule written before the 2026-03 trial asked for at least 50 events on each of at least 100 newly reached crystal or inner-glass blocks within 5 000 core-hours, so at least 5 000 events. The 2026-03 projection is 10 500 events (90% bound 23 200) spread over 2 630 blocks; after the selection's 18% keep even the bound is about 4 100. The three trials used about 17 core-hours.</p>
+
 <h2>How it was done</h2>
 <ol>
 <li>Run metadata: RCDB conditions (beam energy, photon peak, radiator, target, solenoid, trigger count) for all runs; EPICS beam energy per run; the list of raw files on the disk cache.</li>
@@ -107,14 +142,15 @@ tableOfContents:
 
 <h2>Limits and open questions</h2>
 <ul>
-<li>No low-energy event has been reconstructed. The photon yield per block, the event selection at 3-4 GeV (energy-balance windows scaled to the beam) and the background are unknown.</li>
+<li>Each period was measured on one raw file. The 2025-01 estimate rests on 4 in-time events (hence the 90% bound); the 2026-03 one on a few tens.</li>
+<li>Why the full selection keeps only about 18% of the simple count on raw files is not known (track reconstruction on raw files, or the vertex and identification cuts). The simple count is an upper estimate of Compton events.</li>
+<li>Why run 133199 records so few tagged photons per trigger was not checked (it ran at 8.2 nA; beam current, tagger readout or trigger mix).</li>
 <li>The floor was measured at 7.5-11.6 GeV. At 3-4 GeV the proton is slower for the same |t|, and its detection may need a higher floor; the reach would then shrink.</li>
-<li>The outer end is set by counts: the cross section falls with |t|.</li>
 <li>An earlier statement on this work, "no crystal can get a low-energy Compton point", read the floor from one block (0.122 GeV²). It is withdrawn.</li>
 </ul>
 
 <details><summary>For experts: sources</summary>
-<p class="small">Record: <code>space-ecal/phase14-calib/low-energy-compton/README.md</code>; log <code>phase14-calib/item2-low-energy-runs.md</code>. Scripts 1100 and 1108 (run metadata), 1212 (floor, on <code>phase13/block-recal/extract</code>, 97 fit runs), 1213 (figures). Floor table <code>internal/phase14-calib/item2/floor.yaml</code>: |t| p1 0.08, p5 0.10 GeV² for E′ 8-12 GeV; radius p1 23.5, 20.5, 18.5, 16.5, 15.5 cm for E′ 7-8 … 11-12 GeV. Face planes 636.909 cm (crystals), 624.620 cm (glass), target centre 65 cm; crystal pitch 2.09 cm, glass 4.0157 cm. Block tables: range r0 of the program's tables refitted on SomovNew energies. Decisions EC-U-400, EC-D-402, EC-U-401, EC-U-434, EC-U-435.</p>
+<p class="small">Record: <code>space-ecal/phase14-calib/low-energy-compton/README.md</code>; log <code>phase14-calib/item2-low-energy-runs.md</code>. Scripts 1100 and 1108 (run metadata), 1212 (floor, on <code>phase13/block-recal/extract</code>, 97 fit runs), 1213 (figures). Floor table <code>internal/phase14-calib/item2/floor.yaml</code>: |t| p1 0.08, p5 0.10 GeV² for E′ 8-12 GeV; radius p1 23.5, 20.5, 18.5, 16.5, 15.5 cm for E′ 7-8 … 11-12 GeV. Face planes 636.909 cm (crystals), 624.620 cm (glass), target centre 65 cm; crystal pitch 2.09 cm, glass 4.0157 cm. Block tables: range r0 of the program's tables refitted on SomovNew energies. Decisions EC-U-400, EC-D-402, EC-U-401, EC-U-434, EC-U-435. Trials: expectation and reading 45 (run 133199, job 16935407), 46 (run 132281, job 16937596), 47 (run 140797, jobs 16958814 and 16960048; decisions EC-D-447 local copy with the GEM-TRD marked not installed, EC-D-448 item closed for 2026-03). Scripts 850 (reconstruction, tree r590-fix14), 860 (records), 1214 (counts), 1215 (one-allocation trial chain), 1217 (trigger).</p>
 </details>
 
 </div>
