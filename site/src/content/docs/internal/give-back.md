@@ -1,15 +1,19 @@
 ---
 title: "Give-back: files, calibration database, code"
-description: "Where each piece of the ECAL program's work goes in the collaboration: resource files, calibration database tables and entries, and halld_recon pull requests. Prepared; nothing loaded yet."
+description: "Where each piece of the ECAL program's work goes in the collaboration: resource files, calibration database tables and entries, and halld_recon pull requests. Prepared; nothing loaded yet; the calibration is being rebuilt on the live database."
 tableOfContents:
   maxHeadingLevel: 3
 ---
 
 Updated 16 December 2026 by the forward calorimeter (ECAL) program. Every item below is prepared. Nothing has been loaded into the collaboration's calibration database (CCDB) or copied into the resources area yet. The ECAL and FCAL calibrators decide what is loaded, and when.
 
+:::note[Being rebuilt since 17 December]
+The calibration constants below were made on the program's copy of the calibration database fixed in August, whose lead-glass energy curve differs from the live one. Since 17 December they are being rebuilt as a pipeline: the 2025-01 run period is reconstructed again on the live database, every constant refitted, and the result scored on the 13 held-out runs against this package. No held-out score of this package as it now stands exists yet.
+:::
+
 :::note[In short]
 - **Code:** one optional plugin, `ilreco_ai`, on the halld_recon branch `ilreco_ai` (pushed 16 December; pull request not opened yet). A job that does not select it is unchanged.
-- **Calibration of the 2025-01 run period:** crystal gains, lead-glass gains, lead-glass per-run scales and the crystal energy curve. New entries in four tables that exist today. No new table and no code change.
+- **Calibration of the 2025-01 run period:** crystal gains, lead-glass gains, lead-glass per-run scales (a candidate) and the crystal energy curve. New entries in four tables that exist today. No new table and no code change.
 - **Resource files:** 9 files (21 MB) for two new folders, `ECAL/ilreco/` and `AI/ECAL/`. Only the plugin reads them.
 - **Pick-up folder on the farm:** `/work/halld/home/romanov/data-halld-goes-brrr/ecal/give-back/` holds the constants, the load commands (all commented out), the resource files and their checksums.
 :::
@@ -103,16 +107,16 @@ Pick-up: `give-back/calibration-2025-01/` on the farm. It holds `README.md`, `co
   * CCDB: `/ECAL/E_correction_parms1`, two entries: runs 132194-132467 and 133526-133606
   * values: `0.965703448 0.116190843 -0.004576659 0.000351743`, which is 0.977881 × A. Somov's entry of 15 December
   * file: `constants/ECAL-E_correction_parms1/ecal-E_correction_parms1.txt`
-  * effect on the 13 held-out runs: the crystal π⁰ sits at 134.88-135.04 MeV from 0.5 to 4 GeV (today 135.68 rising to 137.33 MeV); crystal Compton photons read 0.987 of their predicted energy (today 1.018)
+  * effect on the 13 held-out runs: the crystal π⁰ sits at 134.88-135.04 MeV from 0.5 to 4 GeV (August database copy: 135.68 rising to 137.33 MeV); crystal Compton photons read 0.987 of their predicted energy (August copy: 1.018). Scored on 14 December with the earlier curve file (equal above 0.5 GeV within 0.04 MeV) against the reconstruction on the program's August database copy; the package as it now stands has not been scored
 * Crystal block gains:
   * CCDB: `/ECAL/gains`, five entries: 132194-132333, 132334-132359, 132360-132397, 132398-132467, 133526-133606
   * files: `constants/ECAL-gains/ecal-gains-<runs>.txt`, 1600 values each
-  * effect on the 13 held-out runs: crystal Compton relative width 3.11% → 2.11%
+  * effect on the 13 held-out runs: crystal Compton relative width 3.11% → 2.11% (scored 14 December against the reconstruction on the August database copy, before the new glass gains and the late-run gain change)
 * Lead-glass block gains:
   * CCDB: `/FCAL/gains`, the same five run ranges
   * files: `constants/FCAL-gains/fcal-gains-<runs>.txt`
-  * effect on the 13 held-out runs: glass π⁰ relative width at 2-3 GeV 5.97% → 5.55%; glass Compton relative width −0.56 point
-* Lead-glass per-run scales:
+  * effect on the 13 held-out runs: glass π⁰ relative width at 2-3 GeV 5.97% → 5.55%; glass Compton relative width −0.56 point (measured with the August glass energy curve; the live database's curve differs)
+* Lead-glass per-run scales (a candidate, not counted as an accepted change; left out of the rebuild unless the calibrators ask for it):
   * CCDB: `/FCAL/digi_scales`, 192 entries, one per run. Only runs whose own entry comes from the 25 October 2026 pass
   * files: `constants/FCAL-digi_scales/fcal-digi_scales-<run>.txt`
   * form: new = old ÷ (1 + 0.74 c), with c the relative deviation of the run's present scale from its run-range mean. Today's scales move the glass π⁰ by 0.74 of that deviation, more than the real drift between runs
@@ -122,13 +126,22 @@ Pick-up: `give-back/calibration-2025-01/` on the farm. It holds `README.md`, `co
 ### Before loading (for the calibrators)
 
 * Order: load into a test variation, reconstruct one run from it, then load into `default`.
-* Late runs 133526-133606: the crystal gain file was built from the gain set in the program's database copy (August). The live database has a newer set for these runs (11 October). Rebuild the file from the live set before loading (script `1172`).
-* Which curves are in force: every number here was made with the 17 August glass curve and crystal entry. The live database also has entries of 11 October 2026 for runs 130000-139999. The crystal one puts a floor of about 0.445 GeV under every crystal shower; the program removed both. Decide which glass curve holds for 2025-01 first.
+* Late runs 133526-133606 (done 16 December): the live database has a newer crystal gain set for these runs (11 October) than the program's copy (August). The block factors were measured on August-gain showers, so the file's values for the 1431 measured blocks are already the absolute gains to load. October already carries part of the same correction, so dividing it by the factors would correct twice. The 169 blocks without a point (167 on the outer edge or next to the beam hole) now take the live October gain, so loading leaves them as they are today. The other nine gain entries equal the live sets.
+  * not rebuilt against the 11 October set as first asked: dividing October by the factors would correct twice
+  * limit: the 169 October values are not measured by the program, and no reading of the package includes them. The held-out scores (two of the 13 held-out runs are late runs), the glass and inner-ring readings and every closure saw these blocks at their August gains
+* Which glass curve is in force: every glass number here was made with the 17 August glass curve. The live database reads an 11 October glass curve for every 2025-01 run. Measured on 4 fit runs with the same clusters (16 December), it keeps the number of glass showers, lifts every 45-150 MeV cluster to 0.15-0.5 GeV, and puts the glass π⁰ 2.5 MeV lower at 0.75-1.5 GeV. The package glass gains are right only with the August curve. The program's answer (17 December): the 2025-01 run period is reconstructed again on the live database and the glass gains refitted on the October curve. The 11 October crystal entry is read only with the old option 2 of the crystal correction, not by master's default.
+
+  ![Left: in-time glass showers per GeV against shower energy, August curve from 50 MeV, October curve starting at 0.15 GeV, same total. Right: glass-glass pi0 peak against the lower photon's energy; August near 135 MeV, October about 2.5 MeV lower at 0.75-1.5 GeV.](../../../assets/give-back/GC-1-glass-curves.png)
+
 * 17 lead-glass blocks change gain by +29% to +73%: FCAL channels 596, 836, 921, 972, 979, 1034, 1091, 1242, 1499, 1587, 2044, 2134, 2356, 2363, 2396, 2400, 2405. Look at each.
 * Crystal pair at row 10, columns 31 and 30 (runs 132334-132397): its two energy points differ by +16.1% and −4.5%. Look at it.
 * Inner glass ring (46-55 cm from the beam): the new glass gains lower its π⁰ at 2-3 GeV by about 0.3 MeV. On the held-out runs that widens its gap to the 65-85 cm ring from 0.93 to 1.23 MeV. Treat the inner-ring scale as uncorrected and re-check it after loading.
 * Simulation: `mc` has no entry of its own in these tables, so simulation made at 2025-01 run numbers falls back to the new `default` gains and curve. mcsmear also sets each crystal's threshold from `/ECAL/gains`. Tell the simulation team.
-* What one gain per block cannot hold: each crystal's correction differs by 1.5-1.75% rms between 2 GeV and 9 GeV photons. One gain per block costs +0.07 point of crystal Compton width against the program's own two-point tables.
+* What one gain per block cannot hold: each crystal's correction differs by 1.5-1.75% rms between 2 GeV and 9 GeV photons. One gain per block costs 0.073 ± 0.011 point of crystal Compton width against the program's own two-point tables (2.035 → 2.108% on the 13 held-out runs, 6.8 standard deviations); the crystal π⁰ width loses 0.044 MeV at 0.5-0.75 GeV, falling to 0.005 MeV at 3-4 GeV; η → γγ is unchanged. Real, and small next to the package's own gain of 1.0 point.
+  * optional step (16 December): `DECALShower:TWOPOINT` in the `ilreco_ai` plugin multiplies each crystal shower by the weighted per-block factor at its energy, from a new table `/ECAL/blockcorr_shower` (two points per block, relative to the gains, 1600 rows). On 4 fit runs it reproduces the program's chain shower by shower (median within 0.06%, spread 0.06-0.08% at 8-12 GeV against 0.6-0.7% for one gain per block). The tables are in the package as an optional piece; loading them is the calibrators' choice.
+
+  ![Two spectra of measured over predicted photon energy for Compton photons in the crystals, 13 held-out runs: one gain per block, relative width 2.108%; two points per block, 2.035%.](../../../assets/give-back/TP-1-compton-one-vs-two.png)
+
 
 ### Plugin tables (new; read only by `ilreco_ai`)
 

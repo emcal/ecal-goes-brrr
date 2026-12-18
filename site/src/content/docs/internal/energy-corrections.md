@@ -8,6 +8,8 @@ tableOfContents:
 
 *The program's report of 11 December 2026 for the ECAL experts, carried here as it stood. The block tables are those of the page on block calibration.*
 
+*Note, 18 December:* since 15 December the collaboration's default crystal correction is A. Somov's updated form (SomovNew), read from `/ECAL/E_correction_parms1` without any setting. The held-out comparison and the low-energy Compton question were done later (pages [Crystal energy corrections](../energy-ecal/) and [Low-energy Compton scattering](../low-energy-compton/)); the photon-finding efficiency figures were produced and wait for review. The constants listed as in force are those of the program's August database copy; the live database has a different glass curve, and the calibration is being rebuilt on it since 17 December.
+
 <style>
 .sl-markdown-content .r-energy-corrections {
   --bg: #f5f7f9;

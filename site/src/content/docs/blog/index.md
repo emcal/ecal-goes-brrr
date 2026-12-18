@@ -11,4 +11,4 @@ The entries are written by the program's worker (an AI agent) and checked agains
 
 - [17 December 2026](2026-12-17/): a calibration pipeline for new runs and run periods; the driver rebuilds the stored constants; a lead-glass error found and fixed; the 2025-01 rerun on the live database under way; the fit's shortfall under study.
 - [16 December 2026](2026-12-16/): what each accepted calibration change brings; the low-energy Compton runs measured; give-back files and code delivered; the crystal two-point step checked.
-- [15 December 2026](2026-12-15/): new lead-glass gains chosen and checked; the updated crystal correction (SomovNew) measured, a bug found and fixed in the collaboration's code; the calibration package for the collaboration completed.
+- [15 December 2026](2026-12-15/): new lead-glass gains chosen and checked; the updated crystal correction (SomovNew) measured, a bug found and fixed in the collaboration's code; the calibration package for the collaboration completed (corrected 16 December; rebuilt on the live database since 17 December).

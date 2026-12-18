@@ -91,4 +91,4 @@ A network you trained goes in without any database entry: export it with the kit
 - Neutral particles: `DNeutralParticleHypothesis_factory.cc` makes a Gamma and a Neutron hypothesis per neutral shower; `DNeutralParticle_factory.cc` groups them.
 - Showers from clusters: `libraries/ECAL/DECALShower_factory.cc` reads `DECALCluster`; `libraries/FCAL/DFCALShower_factory.cc` reads `DFCALCluster`; clusters read `DECALHit` and `DFCALHit`, which read the digitized hits.
 - Default tags: JANA2 `Services/JComponentManager.cc` collects `DEFTAG:` parameters and sets them on every event.
-- Our plugin: `src/plugins/Utilities/ilreco_ai` on the branch `ilreco_ai` of halld_recon (not yet in the collaboration's repository).
+- Our plugin: `src/plugins/Utilities/ilreco_ai` on the branch `ilreco_ai` of the collaboration's halld_recon repository (commit ed1e50e3e, pushed 16 December 2026; pull request not opened yet).

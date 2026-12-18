@@ -8,6 +8,8 @@ tableOfContents:
 
 *The program's block calibration report, carried here as it stood on 2026-12-10, 10:48 pm ET.*
 
+*Note, 18 December:* since this report the joint fit was kept as a candidate only (11 December, after a cold review), and median tables per run range (three early ranges and the late range) passed their check on the 13 runs and became the tables in use (11 December). Phase 14 built on them a crystal energy curve, one gain per block for the database and new lead-glass gains (pages [Give-back](../give-back/), [Crystal energy corrections](../energy-ecal/), [Lead-glass energy corrections](../energy-fcal/)). Since 17 December the whole calibration is being rebuilt on the live calibration database. Statements below that the joint fit is adopted or still running describe the evening of 10 December.
+
 <div class="report">
 
 <a id="preface"></a>
@@ -46,7 +48,7 @@ The standard calorimeter calibration sets each block's **gain** so that π⁰ �
 <dt>Reference</dt>
 <dd>The expected photon energy comes from the tagged beam photon and the recoil proton. It is known to 0.1—0.2%; the tagger was checked counter by counter and the proton against a calculation that uses no calorimeter energy.</dd>
 <dt>Not yet known</dt>
-<dd>(1) One least-squares fit of both samples over every block of every photon narrows held-out photons a further 0.03 point (early) and 0.21—0.26 point (late). It is adopted; its tables for use are being fitted and have not yet been measured on the 13 runs. (2) Each method's energy curve must be refitted by region and energy before any width or peak position is final. (3) After calibration, ILRECO and the networks stay 1.6% (in quadrature) wider than their own simulation; about 1.3% of that remains after every calibration term found here. (4) The table has been applied to finished showers only; applying it to hits before clustering has not run on data.</dd>
+<dd>(1) One least-squares fit of both samples over every block of every photon narrows held-out photons a further 0.03 point (early) and 0.21—0.26 point (late). It was adopted on 10 December and kept as a candidate on 11 December after a cold review; median tables per run range are in use. (2) Each method's energy curve must be refitted by region and energy before any width or peak position is final. (3) After calibration, ILRECO and the networks stay 1.6% (in quadrature) wider than their own simulation; about 1.3% of that remains after every calibration term found here. (4) The table has been applied to finished showers only; applying it to hits before clustering has not run on data.</dd>
 </dl>
 </section>
 
@@ -275,7 +277,7 @@ Each detector's points are normalised to a median of 1, so the table carries onl
 </table></div>
 <h4>The table <code>blockcorr-table.txt</code> and its companions</h4>
 <ul>
-<li><code>blockcorr-table.txt</code>: header lines start with <code>#</code> (run-list hash, settings, guard list); then 5081 rows, one per block, positional columns <code>detector row col s_lo E_lo s_hi E_hi</code> (scales dimensionless, energies GeV). One fitted point: E_hi = E_lo, s_hi = s_lo; none: 1. This is the format the hit-level reconstruction plugin reads (factories <code>DECALHit:BLOCKCORR</code> and <code>DFCALHit:BLOCKCORR</code> in the <code>ilreco_ai</code> plugin of the program's halld_recon branch; local and uncommitted). The early and late tables have the same format (<code>blockcorr-table-early.txt</code>, <code>-late.txt</code>, <code>-both.txt</code>; joint fit: <code>blockcorr-table-joint-late.txt</code>).</li>
+<li><code>blockcorr-table.txt</code>: header lines start with <code>#</code> (run-list hash, settings, guard list); then 5081 rows, one per block, positional columns <code>detector row col s_lo E_lo s_hi E_hi</code> (scales dimensionless, energies GeV). One fitted point: E_hi = E_lo, s_hi = s_lo; none: 1. This is the format the hit-level reconstruction plugin reads (factories <code>DECALHit:BLOCKCORR</code> and <code>DFCALHit:BLOCKCORR</code> in the <code>ilreco_ai</code> plugin of the program's halld_recon branch; on the program's halld_recon branch ilreco_ai, pushed 16 December 2026). The early and late tables have the same format (<code>blockcorr-table-early.txt</code>, <code>-late.txt</code>, <code>-both.txt</code>; joint fit: <code>blockcorr-table-joint-late.txt</code>).</li>
 <li><code>blockcorr-table-errors.txt</code>: <code>detector row col s_lo_err n_lo s_hi_err n_hi</code> (statistical errors; π⁰ entries; effective Compton entries).</li>
 <li><code>blockcorr-maps.npz</code>: arrays over the 5081 blocks: s_lo, s_hi, E_lo, E_hi, has_lo, has_hi, their errors and counts, the pass-0 and final per-block medians, the run list.</li>
 <li><code>blockcorr-summary.yaml</code>: settings, sample counts, the per-pass log (crystal Compton width, block scatter, largest move, normalisations), the guarded blocks, per-detector statistics.</li>
@@ -439,7 +441,7 @@ Standard deviations: the change over the before and after errors added in quadra
 <div class="in">
 <ul>
 <li><b>Second route.</b> A second estimate first quoted (correlation 0.98) compared two π⁰-only fits on the same runs. This table against the joint fit correlates 0.84 block by block (rms 2.3% against 0.35% statistical). The two routes agree on the effect, while block by block they differ beyond statistics: the per-block values are validated as a shower-level correction only.</li>
-<li><b>The Compton point</b> is judged on Compton-scattering photons, the quantity it is fitted to (on other runs). On the same held-out runs it is worth 0.20 point (2.337% with it, 2.533% with the π⁰ point alone). A one-point against two-point comparison on η and on π⁰ by energy is still owed.</li>
+<li><b>The Compton point</b> is judged on Compton-scattering photons, the quantity it is fitted to (on other runs). On the same held-out runs it is worth 0.20 point (2.337% with it, 2.533% with the π⁰ point alone). A one-point against two-point comparison on η and on π⁰ by energy is still owed. <i>Dated note, 16 December 2026:</i> done on the same 13 held-out runs with each block fixed at the middle of its two points (the hand-over gains) against the two-point tables, paired run bootstrap 50: crystal π⁰ width +0.044 / +0.036 / +0.035 / +0.018 / +0.010 / +0.005 MeV with the lower photon at 0.5-0.75 / 0.75-1 / 1-1.5 / 1.5-2 / 2-3 / 3-4 GeV (sd 0.002-0.010), π⁰ positions within 0.02 MeV, η → γγ width +0.02 ± 0.013 MeV (no change), Compton width +0.073 ± 0.011 point. The <a href="../give-back/">give-back page</a> carries the reading.</li>
 <li><b>Width definitions</b> were mixed; this page labels raw and relative widths. <b>Convergence</b> (last move 0.34%) was not stated in the record; it is above.</li>
 <li><b>Event displays</b> of showers centred on (22, 7) and (10, 31) are owed if the raw-hit records of the comparison runs are on the workstation.</li>
 </ul>
@@ -740,7 +742,7 @@ Nothing provisional is used downstream: neither in the training sets of the next
 <tr><td>Pair table: calibration rounds without a reconstruction pass</td><td><span class="pill ok">measured</span></td><td>—</td></tr>
 <tr><td>π⁰-only joint fit better than the per-block median method</td><td><span class="pill no">measured: no</span></td><td>its lead came from the partner photons; the per-block median stays the π⁰-only reference</td></tr>
 <tr><td>Either π⁰-only fit faster than the other</td><td><span class="pill no">measured: no</span></td><td>timings in one job flip between machines</td></tr>
-<tr><td>One fit of both samples better than the two-point table (held out: early −0.03, late −0.21 to −0.26 point)</td><td><span class="pill adopt">adopted</span></td><td>joint early and late tables fitted with the corrected freeze rule (running), then measured on the 13 comparison runs</td></tr>
+<tr><td>One fit of both samples better than the two-point table (held out: early −0.03, late −0.21 to −0.26 point)</td><td><span class="pill adopt">candidate</span></td><td>adoption withdrawn 11 December after a cold review; median tables per run range in use, then measured on the 13 comparison runs</td></tr>
 <tr><td>Error budget: about 1.3% unexplained for ILRECO and the networks</td><td><span class="pill pend">provisional</span></td><td>three terms are estimates; redo with the early and late tables or the joint tables</td></tr>
 </tbody>
 </table>
@@ -751,7 +753,7 @@ Nothing provisional is used downstream: neither in the training sets of the next
 ## Open work
 
 <ol class="steps col">
-<li><b>Joint early and late tables.</b> Running since 2026-12-10, 10:29 pm ET (48 GB). Then measured on the 13 comparison runs for all four methods.</li>
+<li><b>Joint early and late tables.</b> Fitted the night of 10 December; the joint fit is now a candidate. Then measured on the 13 comparison runs for all four methods.</li>
 <li><b>Energy curves by region and energy.</b> Each method's energy curve refitted with region and energy dependence, with a table of peak positions before and after; only then is any width or position final.</li>
 <li><b>Drift within the early runs.</b> The late runs are now narrower than the early ones, and the π⁰ change steps between runs 132195—132368 and 132429—132464. Test: a table per run or per shorter run range.</li>
 <li><b>The table applied to hits, with reclustering.</b> The hit-level factories exist and pass tests on 2000 simulated π⁰ events (one factor per block, s<sub>b</sub> at 2.0 GeV by default). Run on the 13 comparison runs for all four methods; this tests whether ILRECO and the networks recover part of their simulated advantage once raw gains no longer distort how hits are shared between showers. Its cost is measured on one run first.</li>

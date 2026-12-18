@@ -3,7 +3,7 @@ title: About this site
 description: What the repository holds, how the site is built and published, where the kit's files come from, and the licence.
 ---
 
-The repository [emcal/ecal-goes-brrr](https://github.com/emcal/ecal-goes-brrr) holds the reconstruction kit of the GlueX forward calorimeter and this website. The whole site is Hall D internal: do not share it outside the collaboration. Every page opens with a bar saying so (it can be closed, and comes back after 30 days); pages with real data of the GlueX 2025-01 run period also carry a banner in the text. Publishing it on GitHub Pages, with this bar, was agreed with the spokesperson.
+The repository [emcal/ecal-goes-brrr](https://github.com/emcal/ecal-goes-brrr) holds the reconstruction kit of the GlueX forward calorimeter and this website. The whole site is Hall D internal: do not share it outside the collaboration. Every page opens with a bar saying so (it can be closed, and comes back after 30 days); real-data figures keep their own internal label. Publishing it on GitHub Pages, with this bar, was agreed with the spokesperson.
 
 ## The repository
 
@@ -39,7 +39,7 @@ npm run build     # static site in site/dist/
 
 `.github/workflows/site.yml` builds the site and publishes it with GitHub Pages on every push to `main`: the site address and base path come from the Pages settings of the repository (`https://emcal.github.io/ecal-goes-brrr/`), and `site/dist` is uploaded as the Pages artifact. Pull requests build the site without publishing. Until December 2026 the repository lived on code.jlab.org and the site on pages.jlab.org, published by GitLab CI.
 
-The real-data pages are the program's report pages, carried as they stood, with their figures, tables and expert notes. The source lists of the program (paths, scripts, farm job numbers), its decision ids and links to its private pages are left out, except in a report's part for experts where the report keeps them.
+The real-data pages are the program's report pages, carried as they stood, with their figures, tables and expert notes. The source lists of the program (paths, scripts, farm job numbers), and links to its private pages are left out, except in a report's part for experts where the report keeps them. The blog and a few report pages name the program's decision ids (such as EC-D-449) where a reader may want to look them up.
 
 ## Where the files come from
 

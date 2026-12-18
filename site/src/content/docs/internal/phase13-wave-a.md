@@ -8,6 +8,8 @@ tableOfContents:
 
 *The program's report of 12 December 2026, carried here as it stood. Its full title: Forward calorimeter shower networks fine-tuned on real Compton photons: Phase 13, first round (wave A). Decision records and file paths are kept in the part for experts only.*
 
+*Note, 18 December:* the plan for wave B below was superseded later on 12 December: wave B was stopped, and it waits until the user has validated the calibration; it restarts only on the user's word. The calibration it is to use is being rebuilt on the live database since 17 December.
+
 Report of 2026-12-12. Real data of the 2025-01 run period (13 comparison runs) and simulation. Every number below carries its source; the full list of files, jobs and scripts is in "For experts".
 
 ## The answer

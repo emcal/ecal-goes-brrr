@@ -223,8 +223,8 @@ every method. `kit/calibration/` corrects that once for all methods: a table wit
 s = E_measured / E_true, measured at two photon energies. The low point comes from π⁰ → γγ pairs near 2 GeV (pair
 mass against the π⁰ mass); the high point comes from Compton scattering γp → γp near 9.5 GeV, where the tagged beam
 photon and the recoil proton give the photon's energy to 0.1-0.2%. Between the two points the scale is linear in
-log E. The results, real data of the 2025-01 run period, are on the website page "Block calibration of the forward
-calorimeter" (Hall D internal).
+log E. The results, real data of the 2025-01 run period, are on the website page [Block calibration](../internal/block-calibration/)
+(Hall D internal).
 
 | file | what it does |
 |---|---|
@@ -252,8 +252,8 @@ On the workstation, CPU only, two threads: the smoke example (343, 345, 346, 101
 smoke files every other family and tool: 345 with `--plateau`; 362, 371 and 1014; 386, 387 and 1015; 301, 311,
 312 `--assembly cohere+out+xjoin` and 313; 404, 1018 and 1019. Not run here: `211_ilreco_calibrate.py` (it needs
 single-photon tasks, the smoke has pairs only), a training to convergence, the simulation chain, the C++ plugin
-with exported weights, and the GitLab CI job on JLab runners (its steps were replayed locally on a copy of the files git would carry,
-last on 2026-12-11 with `CI_PAGES_URL=https://pages.jlab.org/halld/ecal-goes-brrr`).
+with exported weights, and the site build (the GitHub Actions job `.github/workflows/site.yml` is not run here; the site is built locally with
+`npm run build`).
 
 On 2026-12-11, after the trainers 311, 345, 362 and 365 gained the real-photon option (`1083_real_term.py`): the
 smoke example again (passed), and two passes each of 311 (after 301), 362 and 386 (which runs 365's training loop) on the smoke files (validation loss
