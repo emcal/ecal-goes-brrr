@@ -47,7 +47,15 @@ tableOfContents:
 <p><b>Low-energy runs give too few Compton events to calibrate blocks: under 10 per newly reached block, where a block needs about 50.</b> Compton photons from lower beam energies would land on blocks that have no Compton point today: 296 crystal corner blocks and about 2 330 lead-glass blocks (2 630 in all). Three trials on raw files, 160 000 triggers each, measured the yield. No full pass is run, and this item is closed for both run periods.</p>
 <p><b>2025-01, the 13 runs with a low photon peak</b> (130962, 133189-133201; 2.1 × 10⁸ triggers). Compton scattering per tagged beam photon is the same as in a production run (1.8 ± 2.0 against 1.4 ± 0.4 per 10⁴ tags). But these runs record only 0.062 in-time tagged photons per trigger at 2.5-6 GeV, against 1.40 at 8-11.7 GeV in production. All 13 runs together would hold about 1 800 events, under one per newly reached block (90% upper bound 10 500, about 4 per block), for about 5 800 core-hours.</p>
 <p><b>2026-03, hydrogen runs at a 3.8 GeV electron beam</b> (140788-140860). These record 0.60 in-time tags per trigger, 55% of them in the photon peak at 1.0-1.2 GeV, where Compton photons go to the outer glass. Above 2.5 GeV the single-photon count is 4.9 ± 2.6 per 10⁴ tags. A 5 000 core-hour pass would give about 4 events per newly reached block (90% bound 9). With a detected proton there were no candidates in the crystals.</p>
-<p><b>Both counts are upper estimates.</b> On a production raw file the full Compton selection keeps only about 18% of this simple count (5.6 of 31.7 events); the cause is not found. It would reopen the question only if that loss were recovered.</p>
+<p><b>What limits the count is the number of tagged beam photons, not the proton.</b> Compton events per tagged photon are normal; the low photon-peak runs simply record few tagged photons at 2.5-6 GeV.</p>
+<p><b>Both counts are upper estimates, and the proton step is not broken.</b> On a production raw file the full Compton selection keeps about 18% of the simple count (5.7 ± 2.9 of 31.7 ± 8.6 events). A step-by-step count on that file (18 December) splits the loss into four parts of similar size, each under 2 standard deviations on its own:</p>
+<ul>
+<li>about a quarter of the simple count is Compton scattering at so small a momentum transfer that the proton never leaves the target;</li>
+<li>above that floor a good proton is found in 17.3 of 23.5 events;</li>
+<li>some events with a proton fall outside the Compton windows;</li>
+<li>the selection's rule of exactly one track in the event drops events that have a good proton and pass the windows but carry 1-2 more tracks. Allowing them would keep 10.3 instead of 5.7.</li>
+</ul>
+<p>This rests on 68 in-time events from one file. A larger sample is needed before the one-track rule is changed (see "Where the full selection loses events").</p>
 <p><b>Side result:</b> the 2025 reconstruction crashes on 2026 data. The GEM-TRD is marked installed for runs 140000-149999, and its position is missing from the 2026 geometry. The trial ran with a local database copy that marks it not installed.</p>
 </div>
 
@@ -102,8 +110,8 @@ tableOfContents:
 <h2>What the raw files gave</h2>
 <p>Each trial reconstructed one raw file of 160 000 triggers with the collaboration's reconstruction, then counted two things:</p>
 <ul>
-<li><b>The simple count:</b> events with exactly one forward photon above 0.25 GeV, no other shower above 0.05 GeV and no track, where the photon carries 0.85-1.10 of an in-time tagged beam photon's energy. Accidental tags (6-18 ns away) are subtracted with weight −1/6.</li>
-<li><b>The full selection:</b> one detected proton and the energy-balance and angle windows of the calibration, scaled to the beam energy.</li>
+<li><b>The simple count:</b> events with exactly one forward photon above 0.25 GeV and no other forward shower above 0.05 GeV, where the photon carries 0.85-1.10 of an in-time tagged beam photon's energy. It sets no condition on tracks, so a fault in track reconstruction cannot hide events from it. Accidental tags (6-18 ns away) are subtracted with weight −1/6.</li>
+<li><b>The full selection:</b> exactly one track in the event, positive, identified as a proton, with its vertex in the target; then the energy-balance and angle windows of the calibration, scaled to the beam energy. It is the same selection the calibration uses on the 2025-01 fit runs.</li>
 </ul>
 <p>Results, one trial at a time:</p>
 <ul>
@@ -133,9 +141,23 @@ tableOfContents:
 </ul>
 <p class="reading">Projected to a full pass of the 13 low-peak 2025-01 runs or of 5 000 core-hours of 2026-03 hydrogen files, every newly reached block gets fewer than 10 events even at the 90% upper bound and before the selection loss. A block-level Compton point needs about 50 events (a 1% level with a 7% single-photon width). The rule written before the 2026-03 trial asked for at least 50 events on each of at least 100 newly reached crystal or inner-glass blocks within 5 000 core-hours, so at least 5 000 events. The 2026-03 projection is 10 500 events (90% bound 23 200) spread over 2 630 blocks; after the selection's 18% keep even the bound is about 4 100. The three trials used about 17 core-hours.</p>
 
+<h2>Where the full selection loses events</h2>
+<p>The question: on a production raw file the full selection keeps only 18% of the simple count. Is the proton badly reconstructed, or does the loss come from somewhere else?</p>
+<p>Each event of the simple count was followed through the full selection, step by step, on the stored records of run 132281 (beam 8-11.7 GeV). First, the photon alone gives the momentum transfer |t|, from its angle and the beam energy. Below 0.08 GeV² the proton is too slow to leave the target, so no selection with a detected proton can keep those events. Above the floor, each event is assigned to the first step it fails. A second, looser selection then asks for exactly one good proton but allows other tracks in the event. Each bar below is a disjoint part of the simple count.</p>
+
+![where the full Compton selection loses single-photon events on run 132281: four losses of similar size](../../../assets/low-energy-compton/LE-4-selection-cutflow-132281.png)
+
+<p class="reading">No single step explains the 18%. About a quarter of the simple count (8.2 ± 5.0) sits below the momentum-transfer floor. Above it, a good proton is found in 17.3 of 23.5 events (74%). The windows remove 7.0 ± 3.7 of the events with a proton, and the one-track rule removes 4.7 ± 2.5 more that have a good proton and pass the windows. Each loss is under 2 standard deviations on its own (68 in-time events).</p>
+<p>The one-track rule is part of the calibration's own selection on the fit runs. If the extra tracks are noise (a split proton track, a track from another beam bunch), allowing them could add up to about 80% more Compton photons per block there, by this one file's numbers. What the extra tracks are was not looked at.</p>
+<details class="explain"><summary>Why "a good proton is found in 74%" is not a proton efficiency</summary>
+<p>The 6.2 events above the floor without a good proton may hold non-Compton single photons as well as Compton events whose proton was lost. The simple count's purity is not known, so this share is a lower limit on the proton-finding efficiency, measured on few events. On the fit runs the proton, when found, predicts the photon energy to better than 0.05% (Phase 13 tagger check).</p>
+</details>
+<p>On the two low-energy files the same count gives too few events to read: run 133199 at 2.5-6 GeV has 1.3 events above the floor, none passing; run 140797 at 2.5-3.8 GeV has 2.8 above the floor, 2.0 passing.</p>
+
 <h2>How it was done</h2>
 <ol>
 <li>Run metadata: RCDB conditions (beam energy, photon peak, radiator, target, solenoid, trigger count) for all runs; EPICS beam energy per run; the list of raw files on the disk cache.</li>
+<li>Step-by-step count (18 December): script <code>1232_p14_lowe_cutflow.py</code> on the trial records of runs 132281, 133199 and 140797 (login node, no job); figure by <code>1233_p14_lowe_cutflow_fig.py</code>. Counts only, no fit; errors are the square root of the summed squared weights.</li>
 <li>Floor: on the 97 fit runs' stored Compton photons (accidentals subtracted by their weights), the photon's distance from the beam (centre of its largest block) and |t| = 2EE′(1 − cos θ) per bin of E′, with θ seen from the target centre.</li>
 <li>Reach: two-body kinematics γp → γp at the floor, with the face planes of the crystals and the glass, and the block layout.</li>
 </ol>
@@ -143,7 +165,7 @@ tableOfContents:
 <h2>Limits and open questions</h2>
 <ul>
 <li>Each period was measured on one raw file. The 2025-01 estimate rests on 4 in-time events (hence the 90% bound); the 2026-03 one on a few tens.</li>
-<li>Why the full selection keeps only about 18% of the simple count on raw files is not known (track reconstruction on raw files, or the vertex and identification cuts). The simple count is an upper estimate of Compton events.</li>
+<li>The step-by-step count of the 18% keep rests on one raw file (68 in-time events): it shows four losses of similar size, none established alone. What the extra tracks in the one-track losses are, and how pure the simple count is, were not checked.</li>
 <li>Why run 133199 records so few tagged photons per trigger was not checked (it ran at 8.2 nA; beam current, tagger readout or trigger mix).</li>
 <li>The floor was measured at 7.5-11.6 GeV. At 3-4 GeV the proton is slower for the same |t|, and its detection may need a higher floor; the reach would then shrink.</li>
 <li>An earlier statement on this work, "no crystal can get a low-energy Compton point", read the floor from one block (0.122 GeV²). It is withdrawn.</li>
