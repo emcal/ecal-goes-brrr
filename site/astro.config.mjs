@@ -29,7 +29,14 @@ export default defineConfig({
             { label: '17 December 2026', slug: 'blog/2026-12-17' },
           ],
         },
-        { label: 'ILRECO: profile-based island clustering', slug: 'ilreco' },
+        {
+          label: 'ILRECO',
+          items: [
+            { label: 'Profile-based island clustering', slug: 'ilreco' },
+            { label: 'In halld_recon: pulses, time slices, bunch', slug: 'internal/ilreco-timing' },
+            { label: 'The halld_recon pull request: code and CCDB', slug: 'internal/give-back-ilreco' },
+          ],
+        },
         { label: 'η skim', slug: 'internal/eta-skim' },
         {
           label: 'AI reconstruction',

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-label="Factory chain: with DEFTAG the bunch finder's request for showers comes back to ILRECO">
+<defs><marker id="ilreco-deftag-loop-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
+<marker id="ilreco-deftag-loop-ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#e4002b"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="20" y="140" width="150" height="56" rx="4"/>
+<rect x="250" y="140" width="190" height="56" rx="4"/>
+<rect x="250" y="20" width="190" height="56" rx="4"/>
+<rect x="520" y="20" width="220" height="56" rx="4"/>
+<rect x="520" y="140" width="220" height="56" rx="4" stroke="#e4002b" stroke-width="2.5"/>
+<rect x="520" y="260" width="220" height="56" rx="4" stroke-dasharray="5 4"/>
+</g>
+<g font-size="13" fill="currentColor" text-anchor="middle">
+<text x="95" y="164" font-weight="600">calorimeter hits</text><text x="95" y="182" font-size="11.5">DECALHit, DFCALHit</text>
+<text x="345" y="164" font-weight="600">ILRECO clustering</text><text x="345" y="182" font-size="11.5">DIlrecoShower</text>
+<text x="345" y="44" font-weight="600">bunch finder</text><text x="345" y="62" font-size="11.5">DEventRFBunch</text>
+<text x="630" y="44" font-weight="600">track–shower matching</text><text x="630" y="62" font-size="11.5">DDetectorMatches</text>
+<text x="630" y="164" font-weight="600">ILRECO showers</text><text x="630" y="182" font-size="11.5">DFCAL/DECALShower:ILRECO</text>
+<text x="630" y="284" font-weight="600">today's default showers</text><text x="630" y="302" font-size="11.5">DFCALShower, DECALShower (island)</text>
+</g>
+<g stroke="currentColor" stroke-width="1.5" fill="none">
+<line x1="250" y1="168" x2="174" y2="168" marker-end="url(#ilreco-deftag-loop-ar2)"/>
+<line x1="345" y1="140" x2="345" y2="80" marker-end="url(#ilreco-deftag-loop-ar2)"/>
+<line x1="440" y1="48" x2="516" y2="48" marker-end="url(#ilreco-deftag-loop-ar2)"/>
+<line x1="520" y1="168" x2="444" y2="168" marker-end="url(#ilreco-deftag-loop-ar2)"/>
+<polyline points="740,60 752,60 752,288 744,288" stroke-dasharray="5 4" marker-end="url(#ilreco-deftag-loop-ar2)"/>
+</g>
+<line x1="630" y1="76" x2="630" y2="136" stroke="#e4002b" stroke-width="3" marker-end="url(#ilreco-deftag-loop-ar3)"/>
+<g font-size="12" fill="currentColor">
+<text x="212" y="160" text-anchor="middle">asks</text>
+<text x="338" y="114" text-anchor="end">asks: bunch time</text>
+<text x="478" y="40" text-anchor="middle">asks</text>
+<text x="482" y="160" text-anchor="middle">asks</text>
+<text x="620" y="100" fill="#e4002b" font-weight="600" text-anchor="end">with DEFTAG: its request</text>
+<text x="620" y="116" fill="#e4002b" font-weight="600" text-anchor="end">for DFCALShower goes to ILRECO</text>
+<text x="745" y="238" text-anchor="end">without DEFTAG</text>
+</g>
+<text x="20" y="250" font-size="13" fill="#e4002b" font-weight="600">Loop with DEFTAG: ILRECO → bunch finder → matching → ILRECO showers → ILRECO.</text>
+<text x="20" y="268" font-size="12.5" fill="currentColor">JANA throws "Encountered a cycle in the factory dependency graph!";</text>
+<text x="20" y="285" font-size="12.5" fill="currentColor">ILRECO catches it silently and has no bunch time.</text>
+</svg>
