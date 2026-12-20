@@ -274,11 +274,11 @@ The plugin on the branch now does steps 1–4 (`DIlrecoShower_factory::SelectSli
 
 Second block in brackets. How to read it: the first column is the share of the energy that arrived with the event's bunch that ends up in showers passing the timing cut. The second is the energy from other bunches in those same showers, in the same unit. With single-block showers kept, the plugin keeps more than the estimate (99.4% against 98.1%) because it times each shower on its own: an in-time shower built in a slice seeded by a nearby pile-up pulse still passes the cut. Without the timing cut, today's rule shows less other-bunch energy here (54.8%) than in the estimate (94.9%): the other 40.1% (glass: 11.0% of 35.1%) is in pulses the rule kept that end up in no shower, counted pulse by pulse on the same events.
 
-**What the two-block minimum costs.** The default drops showers of a single block, as the island factories do; the reason is the RF bunch ([Full chain with DEFTAG](#full-chain-with-deftag)). Most single-block showers are pile-up: 85 371 crystal and 64 345 glass ones in 20 000 events, spread over the whole time range. But those in the photon timing window are mostly real: their time distribution has a peak at the event's bunch far above the flat pile-up level. 10 270 crystal and 13 348 glass single-block showers fall in the ±2.5 ns window, carrying 930 GeV and 811 GeV; the pile-up level measured 10–60 ns away from the bunch accounts for 8% and 5% of that energy. 21% of them lie within 2.5 blocks and 5 ns of a kept shower, so part are pieces of real showers. The rest are isolated low-energy deposits.
+**What the two-block minimum costs.** The default drops showers of a single block, as the island factories do; the reason is the RF bunch ([Full chain with DEFTAG](#full-chain-with-deftag)). Most single-block showers are pile-up: 85 371 crystal and 64 345 glass ones in 20 000 events, spread over the whole time range. But those in the photon timing window are mostly real: their time distribution has a peak at the event's bunch far above the flat pile-up level. 10 270 crystal and 13 348 glass single-block showers fall in the ±2.5 ns window, carrying 930 GeV and 811 GeV; the pile-up level measured 10–60 ns away from the bunch accounts for 8% and 5% of that energy. 21% of them lie within 2.5 blocks and 5 ns of a kept shower, so part are pieces of real showers. The rest are isolated low-energy deposits. These are calibrated shower energies in the shower-time window; the shares in the table count the pulse energy that arrived with the bunch, so the two measures differ in size.
 
 ![Two panels, crystals and lead glass: time of single-block showers relative to the RF bunch, first 20 000 events, with single-block showers kept. A narrow peak at the bunch rises far above a flat pile-up level of 207 (crystals) and 106 (glass) showers per ns; in the ±2.5 ns window 10 270 and 13 348 showers, of which 1 037 and 529 are expected from pile-up. The glass shows a second, smaller peak near −12 ns.](../../../assets/ilreco-timing/F14-single-blocks.png)
 
-The lead glass shows a second peak about 12 ns before the bunch; it was not traced. For studies that need the single-block energy, `-PILRECO:MIN_BLOCKS=1` keeps it, read by tag.
+The lead glass shows a second peak about 12 ns before the bunch: 2361 showers between −16 and −9 ns, spread over 1311 blocks (the ten busiest hold 3.7%), median energy 44 MeV, so it is not a few mis-timed channels; its cause was not traced. For studies that need the single-block energy, `-PILRECO:MIN_BLOCKS=1` keeps it, read by tag.
 
 **The π⁰ peak** with photons above 0.5 GeV that pass the timing cut:
 
@@ -350,7 +350,7 @@ Scripts: `scripts/18_deftag_fullchain.sh`, `scripts/20_fullchain_check.py`, `scr
 ## Not checked
 
 - One run (132404), two blocks of 20 000 events of one file. Pile-up depends on the beam current; other runs may show other shares.
-- The seven differing events with track matches, and the second time peak of the glass single-block showers near −12 ns.
+- The seven differing events with track matches, and the cause of the second time peak of the glass single-block showers near −12 ns.
 - The CMake build on master's CMake (the build image lacks EVIO 4 and MySQL); the plugin builds on the CMake of halld_recon#1294.
 - Option B is described, not built: its numbers are expectations.
 - "In time" uses the bunch from the tracks as the reference: the best timing reference on data, and the same one the first version used, so the measure favours the first version where the two agree.
