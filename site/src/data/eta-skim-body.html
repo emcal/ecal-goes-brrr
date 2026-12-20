@@ -1,102 +1,102 @@
 <!-- η skim report body. One source for the website page (docs/src/pages/eta-skim.astro) and the artifact
      (page/index.html), both written by scripts/skim/188_eta_skim_page.py. Images: img/<id>-*.png. -->
 
-<p class="sk-nav"><a href="#cuts">Each cut on its variable</a> · <a href="#twochecks">Why the bug-hunt check keeps 49%, not 60%</a> · <a href="#software">The software version does not matter; the simulated trigger did</a> · <a href="#background">With real beam background</a> · <a href="#realdata">On real data: the stored skim file was written by the current selection</a> · <a href="#limits">Limits and open questions</a> · <a href="#method">How it was done</a> · <a href="#experts">For experts</a></p>
-<p class="sk-lede">On simulated γp → ηp, η → π⁰γγ, <b>the collaborator's skim keeps 60.8 ± 0.1% of triggered events</b> (137 598 of 226 371, with the skim's own selection code and reconstruction software). The chart shows where the other events go, cut by cut.</p>
+<p class="sk-nav"><a href="#cuts">Each cut on its variable</a> · <a href="#twochecks">Why the independent check keeps 49%, not 60%</a> · <a href="#software">The software version does not matter; the simulated trigger did</a> · <a href="#background">With real beam background</a> · <a href="#realdata">On real data: the stored skim file was written by the current selection</a> · <a href="#limits">Limits and open questions</a> · <a href="#method">How it was done</a> · <a href="#experts">For experts</a></p>
+<p class="sk-lede">On simulated γp → ηp, η → π⁰γγ, <b>the collaborator's skim keeps 60.8 ± 0.1% of triggered events</b> (137 598 of 226 371, with the skim's own selection code and reconstruction software). The chart follows the events through the skim's requirements one by one.</p>
 
 <figure class="sk"><div class="plate"><img src="./img/SKB-1-budget.png" alt="Bar chart of the share of events lost at each cut of the skim, split by where the generated proton went"></div>
-<figcaption><b>SKB-1.</b> 228 000 simulated events, smeared and reconstructed with halld_recon 5.16.0 and the latest calibrations (version set 7.10.0), run through the skim's own code. The cuts apply in order from the top; each bar is the share of all events lost at that cut, counting only events that passed every cut above. Colour: where the generated proton went. Orange, below 0.3 GeV: it cannot pass the momentum cut. Purple: outside the 40–80° or 0.3–3 GeV window. Blue: inside the window, an event the skim could have kept. No trigger is applied in the bars; the simulated trigger keeps 99.3% before them.</figcaption></figure>
-<p class="sk-read">The skim's cuts keep 60.4% of all events (137 624). Two effects make most of the loss: slow recoil protons (−t below 0.09 GeV²) that give no usable track, and e⁺e⁻ pairs from photon conversions that trip the vetoes on extra tracks. The independent bug-hunt check, with another generator, sees every cut act the same way; it keeps 49.4% because its generator makes twice as many slow protons.</p>
+<figcaption><b>SKB-1</b> (version 2). The skim's eight requirements in the order it applies them, top to bottom, on 228 000 simulated events smeared and reconstructed with halld_recon 5.16.0 and the latest calibrations (version set 7.10.0) and run through the skim's own code. Grey: share of all events still in after each requirement. Coloured piece to its right: events that requirement removed, with the number removed. Colour: where the generated proton went. Orange, below 0.3 GeV: it cannot pass the momentum requirement. Purple: outside the 40–80° or 0.3–3 GeV window. Blue: inside the window, an event the skim could have kept. The trigger is not applied here; it keeps 99.3% of events before the skim.</figcaption></figure>
+<p class="sk-read">The skim's cuts keep 60.4% of all events (137 624). Two effects make most of the loss: slow recoil protons (−t below 0.09 GeV²) that give no usable track, and e⁺e⁻ pairs from photon conversions that trip the vetoes on extra tracks. An independent check (a second analysis made separately, with its own event generator and its own code around the skim's selection) sees every cut act the same way; it keeps 49.4% because its generator makes twice as many slow protons.</p>
 
 <div class="sk-key">
 <div class="hl"><strong>60.8%</strong><span>of triggered simulated η → π⁰γγ kept by the skim</span></div>
 <div><strong>10.1%</strong><span>of events have no charged track at all; 97% of those have a proton below 0.3 GeV</span></div>
 <div><strong>15.8%</strong><span>are vetoed by an extra in-time track, mostly e⁺ or e⁻ from a converted photon</span></div>
-<div><strong>49.4%</strong><span>kept in the bug-hunt check; its generator has twice as many slow protons</span></div>
+<div><strong>49.4%</strong><span>kept in the independent check; its generator has twice as many slow protons</span></div>
 </div>
 
 <p>What the skim is: a pre-selection of the 2025-01 GlueX data written by a collaborator. An event is kept only if it has a large calorimeter energy, exactly one clean recoil proton and no other charged track; the sections below show each of these cuts on its own variable.</p>
 
 
 <h2 id="cuts">Each cut on its variable</h2>
-<p>Each figure below shows the whole distribution of one cut variable, with no other cut applied. Blue is what the cut keeps; orange, hatched, is what it throws away. The dashed lines are the skim's cut values. Our check is on the left (228 000 events). The bug-hunt check is on the right (75 000 events, its own generator and its own probe of the skim's code). Our track variables come from the older reconstruction (halld_recon 5.9.0) and use each track's best mass hypothesis; the bug-hunt figures use the proton hypothesis, as the skim does. In both, "proton track" means the positive track nearest in angle to the generated proton, within 20°.</p>
+<p>Each figure below shows the whole distribution of one cut variable, with no other cut applied. Blue is what the cut keeps; orange, hatched, is what it throws away. The dashed lines are the skim's cut values. This study is on the left (228 000 events). The independent check is on the right (75 000 events, its own generator and its own code around the skim's selection). Our track variables come from the older reconstruction (halld_recon 5.9.0) and use each track's best mass hypothesis; the figures of the independent check use the proton hypothesis, as the skim does. In both, "proton track" means the positive track nearest in angle to the generated proton, within 20°.</p>
 
 <h3 id="energy">Calorimeter energy ≥ 6 GeV</h3>
 <p>The skim adds the energies of every hit in the crystal (ECAL) and lead-glass (FCAL) forward calorimeters and every point in the barrel calorimeter (BCAL), and asks for at least 6 GeV. The four photons of an η → π⁰γγ event carry most of the 8–11.7 GeV beam energy.</p>
 <div class="pair">
-<figure class="sk"><span class="who">Our check, 228 000 events</span><div class="plate"><img src="./img/SKB-8-energy-sum.png" alt="Energy sum distribution with the 6 GeV cut, our sample"></div>
+<figure class="sk"><span class="who">This study, 228 000 events</span><div class="plate"><img src="./img/SKB-8-energy-sum.png" alt="Energy sum distribution with the 6 GeV cut, our sample"></div>
 <figcaption><b>SKB-8.</b> All events. Older software; the BCAL part is the sum of BCAL showers, which the skim takes as BCAL points: an approximation.</figcaption></figure>
-<figure class="sk"><span class="who">Bug-hunt check, 75 000 events</span><div class="plate"><img src="./img/BH-MXE-H1-energy-sum.png" alt="Energy sum distribution with the 6 GeV cut, bug-hunt sample"></div>
+<figure class="sk"><span class="who">Independent check, 75 000 events</span><div class="plate"><img src="./img/BH-MXE-H1-energy-sum.png" alt="Energy sum distribution with the 6 GeV cut, independent check"></div>
 <figcaption><b>BH-MXE-H1.</b> All events, the skim's exact sum.</figcaption></figure>
 </div>
-<p class="sk-read">The cut takes only the low tail: 2.3% of our events, 2.5% of the bug-hunt events.</p>
+<p class="sk-read">The cut takes only the low tail: 2.3% of our events, 2.5% of the independent check's events.</p>
 
 <h3 id="notrack">At least one charged track</h3>
 <p>The skim needs at least one reconstructed charged track: a track that the GlueX tracking built from hits in the central (CDC) and forward (FDC) drift chambers and fitted with drift times. The recoil proton's momentum is set by the momentum transfer: −t = 2M<sub>p</sub>T<sub>p</sub>, so p = 0.3 GeV is −t = 0.088 GeV². A slow proton loses most of its energy in the target, the start counter and the inner wall of the CDC before it crosses enough CDC layers for a track to be found (the expected reason; the figure measures the threshold). The figures put the events with no track on the generated proton's momentum and angle.</p>
 <div class="pair">
-<figure class="sk"><span class="who">Our check, 228 000 events</span><div class="plate"><img src="./img/SKB-9-no-track-vs-true-proton.png" alt="Events with and without a charged track against generated proton momentum and angle, our sample"></div>
+<figure class="sk"><span class="who">This study, 228 000 events</span><div class="plate"><img src="./img/SKB-9-no-track-vs-true-proton.png" alt="Events with and without a charged track against generated proton momentum and angle, our sample"></div>
 <figcaption><b>SKB-9.</b> The skim's own software (farm rerun). Orange: no charged track of any kind in the event. Generated momentum above 2.5 GeV is not drawn (1.0% of events).</figcaption></figure>
-<figure class="sk"><span class="who">Bug-hunt check, 75 000 events</span><div class="plate"><img src="./img/BH-MXE-H2-proton-track-found.png" alt="Events with and without a proton track against thrown proton momentum and angle, bug-hunt sample"></div>
+<figure class="sk"><span class="who">Independent check, 75 000 events</span><div class="plate"><img src="./img/BH-MXE-H2-proton-track-found.png" alt="Events with and without a proton track against thrown proton momentum and angle, independent check"></div>
 <figcaption><b>BH-MXE-H2.</b> Orange: no positive track within 20° of the thrown proton (a slightly wider loss than "no track at all").</figcaption></figure>
 </div>
-<p class="sk-read">With the generated proton below 0.25 GeV, 81% of our events have no track; at 0.25–0.3 GeV, 31%; above 0.3 GeV, 0.4%. Of the 23 078 events with no track (10.1%), 22 302 (97%) have a proton below 0.3 GeV. The bug-hunt sample: 22 618 of 75 000 (30%), 20 695 of them below 0.3 GeV. These protons go out near 75–80°.</p>
+<p class="sk-read">With the generated proton below 0.25 GeV, 81% of our events have no track; at 0.25–0.3 GeV, 31%; above 0.3 GeV, 0.4%. Of the 23 078 events with no track (10.1%), 22 302 (97%) have a proton below 0.3 GeV. The independent check: 22 618 of 75 000 (30%), 20 695 of them below 0.3 GeV. These protons go out near 75–80°.</p>
 
 <h3 id="vertex">Track from the target: |z − 65 cm| &lt; 20 cm and r &lt; 2 cm</h3>
 <p>The liquid-hydrogen target is 30 cm long, centred at z = 65 cm along the beam. The skim asks the proton track's point of closest approach to the beam line to lie within the target (z) and within 2 cm of the beam line (r).</p>
 <div class="pair">
-<figure class="sk"><span class="who">Our check, 189 973 proton tracks</span><div class="plate"><img src="./img/SKB-10-vertex-z.png" alt="Proton-track vertex z with the cut, our sample"></div>
+<figure class="sk"><span class="who">This study, 189 973 proton tracks</span><div class="plate"><img src="./img/SKB-10-vertex-z.png" alt="Proton-track vertex z with the cut, our sample"></div>
 <figcaption><b>SKB-10.</b> Events with a proton track (83% of 228 000). Logarithmic count axis. Our stored output has no vertex radius, so r has no panel on our side.</figcaption></figure>
-<figure class="sk"><span class="who">Bug-hunt check, 52 382 proton tracks</span><div class="plate"><img src="./img/BH-MXE-H3-vertex-z.png" alt="Proton-track vertex z with the cut, bug-hunt sample"></div>
+<figure class="sk"><span class="who">Independent check, 52 382 proton tracks</span><div class="plate"><img src="./img/BH-MXE-H3-vertex-z.png" alt="Proton-track vertex z with the cut, independent check"></div>
 <figcaption><b>BH-MXE-H3.</b> Same quantity, proton hypothesis.</figcaption></figure>
 </div>
-<figure class="sk half"><span class="who">Bug-hunt check, 52 382 proton tracks</span><div class="plate"><img src="./img/BH-MXE-H4-vertex-r.png" alt="Proton-track distance from the beam line with the 2 cm cut, bug-hunt sample"></div>
+<figure class="sk half"><span class="who">Independent check, 52 382 proton tracks</span><div class="plate"><img src="./img/BH-MXE-H4-vertex-r.png" alt="Proton-track distance from the beam line with the 2 cm cut, independent check"></div>
 <figcaption><b>BH-MXE-H4.</b> Distance of the proton track from the beam line, logarithmic count axis.</figcaption></figure>
-<p class="sk-read">Both cuts act on tails: z cuts 0.4% (ours) and 0.7% (bug hunt) of proton tracks, r a further 0.9% (bug hunt). In the cut sequence of SKB-1 the target cut loses 3.6% of events, more than these panels, because there it also removes events whose only positive track is not the proton.</p>
+<p class="sk-read">Both cuts act on tails: z cuts 0.4% (ours) and 0.7% (independent check) of proton tracks, r a further 0.9% (independent check). In the cut sequence of SKB-1 the target cut loses 3.6% of events, more than these panels, because there it also removes events whose only positive track is not the proton.</p>
 
 <h3 id="window">Proton window: momentum 0.3–3 GeV, polar angle 40–80°</h3>
 <p>The skim keeps a proton candidate only inside this window. The lower momentum edge sits in the peak of the recoil spectrum, and the slowest protons are also those at the largest angles.</p>
 <div class="pair">
-<figure class="sk"><span class="who">Our check, 189 973 proton tracks</span><div class="plate"><img src="./img/SKB-11-momentum.png" alt="Proton-track momentum with the 0.3 and 3 GeV cuts, our sample"></div>
+<figure class="sk"><span class="who">This study, 189 973 proton tracks</span><div class="plate"><img src="./img/SKB-11-momentum.png" alt="Proton-track momentum with the 0.3 and 3 GeV cuts, our sample"></div>
 <figcaption><b>SKB-11.</b> Reconstructed momentum, best mass hypothesis. The bin at 4 GeV collects everything above.</figcaption></figure>
-<figure class="sk"><span class="who">Bug-hunt check, 52 382 proton tracks</span><div class="plate"><img src="./img/BH-MXE-H5-momentum.png" alt="Proton-track momentum with the cuts, bug-hunt sample"></div>
+<figure class="sk"><span class="who">Independent check, 52 382 proton tracks</span><div class="plate"><img src="./img/BH-MXE-H5-momentum.png" alt="Proton-track momentum with the cuts, independent check"></div>
 <figcaption><b>BH-MXE-H5.</b> Proton hypothesis.</figcaption></figure>
-<figure class="sk"><span class="who">Our check, 189 973 proton tracks</span><div class="plate"><img src="./img/SKB-12-angle.png" alt="Proton-track polar angle with the 40 and 80 degree cuts, our sample"></div>
+<figure class="sk"><span class="who">This study, 189 973 proton tracks</span><div class="plate"><img src="./img/SKB-12-angle.png" alt="Proton-track polar angle with the 40 and 80 degree cuts, our sample"></div>
 <figcaption><b>SKB-12.</b> Reconstructed polar angle. The bin at 90° collects everything above.</figcaption></figure>
-<figure class="sk"><span class="who">Bug-hunt check, 52 382 proton tracks</span><div class="plate"><img src="./img/BH-MXE-H6-angle.png" alt="Proton-track polar angle with the cuts, bug-hunt sample"></div>
+<figure class="sk"><span class="who">Independent check, 52 382 proton tracks</span><div class="plate"><img src="./img/BH-MXE-H6-angle.png" alt="Proton-track polar angle with the cuts, independent check"></div>
 <figcaption><b>BH-MXE-H6.</b> Proton hypothesis.</figcaption></figure>
 </div>
-<p class="sk-read">The momentum cut takes 4.4% (ours) and 4.0% (bug hunt) of proton tracks, all at the lower edge. The angle cut takes 3.9% and 3.4%, at the upper edge; those protons have a median momentum of 0.32 GeV.</p>
+<p class="sk-read">The momentum cut takes 4.4% (ours) and 4.0% (independent check) of proton tracks, all at the lower edge. The angle cut takes 3.9% and 3.4%, at the upper edge; those protons have a median momentum of 0.32 GeV.</p>
 
 <h3 id="time">Proton in time with the beam bunch</h3>
 <p>The accelerator delivers photon bunches every 4.008 ns. The skim projects the track time back to the target and asks it to agree with the time of the bunch (the RF time) within half the spacing, ±2.004 ns.</p>
 <div class="pair">
-<figure class="sk"><span class="who">Our check, 189 973 proton tracks</span><div class="plate"><img src="./img/SKB-13-time.png" alt="Proton-track time minus RF time with the cut, our sample"></div>
+<figure class="sk"><span class="who">This study, 189 973 proton tracks</span><div class="plate"><img src="./img/SKB-13-time.png" alt="Proton-track time minus RF time with the cut, our sample"></div>
 <figcaption><b>SKB-13.</b> Logarithmic count axis; the end bins collect everything beyond ±10 ns.</figcaption></figure>
-<figure class="sk"><span class="who">Bug-hunt check, 52 382 proton tracks</span><div class="plate"><img src="./img/BH-MXE-H7-time.png" alt="Proton-track time minus RF time with the cut, bug-hunt sample"></div>
+<figure class="sk"><span class="who">Independent check, 52 382 proton tracks</span><div class="plate"><img src="./img/BH-MXE-H7-time.png" alt="Proton-track time minus RF time with the cut, independent check"></div>
 <figcaption><b>BH-MXE-H7.</b> Proton hypothesis.</figcaption></figure>
 </div>
-<p class="sk-read">68% of our proton tracks lie within ±0.26 ns; the cut takes 1.6% (ours) and 1.9% (bug hunt). With real beam background this cut costs more (see below).</p>
+<p class="sk-read">68% of our proton tracks lie within ±0.26 ns; the cut takes 1.6% (ours) and 1.9% (independent check). With real beam background this cut costs more (see below).</p>
 
 <h3 id="vetoes">No other charged track in time</h3>
 <p>The proton is the only charged particle of η → π⁰γγ, so the skim rejects an event with any other in-time track: a negative one, or a positive one that is not the proton candidate. Yet 15.8% of events are rejected this way. A photon crossing matter can convert into an electron–positron pair (γ → e⁺e⁻ in the field of a nucleus); with four photons per event, one of them often converts in the target, the start counter or the chamber walls, and the pair leaves tracks. The first figure shows the time of these extra tracks with the same ±2.004 ns window: the tracks along a photon are almost all in time, because they come from the same event.</p>
-<figure class="sk"><span class="who">Bug-hunt check, 75 000 events</span><div class="plate"><img src="./img/BH-MXE-H8-other-track-time.png" alt="Time of non-proton tracks with the veto window, split into tracks along a photon and all others"></div>
+<figure class="sk"><span class="who">Independent check, 75 000 events</span><div class="plate"><img src="./img/BH-MXE-H8-other-track-time.png" alt="Time of non-proton tracks with the veto window, split into tracks along a photon and all others"></div>
 <figcaption><b>BH-MXE-H8.</b> Left: e⁺ and e⁻ tracks within 5° of a generated photon. Right: all other non-proton tracks. Best mass hypothesis; logarithmic count axis.</figcaption></figure>
 <div class="pair">
-<figure class="sk"><span class="who">Bug-hunt check, 15 447 in-time e⁺/e⁻ tracks</span><div class="plate"><img src="./img/BH-MXE-H9-conversion-tracks.png" alt="Angle between e+/e- tracks and the nearest generated photon, and their momentum"></div>
+<figure class="sk"><span class="who">Independent check, 15 447 in-time e⁺/e⁻ tracks</span><div class="plate"><img src="./img/BH-MXE-H9-conversion-tracks.png" alt="Angle between e+/e- tracks and the nearest generated photon, and their momentum"></div>
 <figcaption><b>BH-MXE-H9.</b> Angle between each in-time e⁺/e⁻ track and the nearest generated photon (left), and the track momentum (right; the last bin collects everything above 5 GeV).</figcaption></figure>
-<figure class="sk"><span class="who">Our check, 25 009 events with an in-time negative track</span><div class="plate"><img src="./img/SKB-5-veto-tracks.png" alt="Polar angle and momentum of vetoing negative tracks, and forward neutral showers in vetoed and kept events"></div>
+<figure class="sk"><span class="who">This study, 25 009 events with an in-time negative track</span><div class="plate"><img src="./img/SKB-5-veto-tracks.png" alt="Polar angle and momentum of vetoing negative tracks, and forward neutral showers in vetoed and kept events"></div>
 <figcaption><b>SKB-5.</b> The vetoing negative tracks: polar angle (98.9% below 20°), momentum (median 0.94 GeV), and the number of forward neutral showers in vetoed events (mean 2.73) against kept events (3.58). Older software.</figcaption></figure>
 </div>
-<p class="sk-read">The vetoing tracks are forward, along a photon (median 1.4° for in-time e⁺/e⁻ along a photon; 2.1° over all vetoing negative tracks), and the vetoed events miss about one forward photon shower. The simulation's own record agrees: 99.6% of the events vetoed by a negative track have a secondary electron in the forward drift chambers, against 13.8% of the events that pass. Without these vetoes the bug-hunt sample would keep 58.4% instead of 49.4%.</p>
+<p class="sk-read">The vetoing tracks are forward, along a photon (median 1.4° for in-time e⁺/e⁻ along a photon; 2.1° over all vetoing negative tracks), and the vetoed events miss about one forward photon shower. The simulation's own record agrees: 99.6% of the events vetoed by a negative track have a secondary electron in the forward drift chambers, against 13.8% of the events that pass. Without these vetoes the independent check would keep 58.4% instead of 49.4%.</p>
 
-<h2 id="twochecks">Why the bug-hunt check keeps 49%, not 60%</h2>
-<p>The two checks use different generators. Ours is the η Regge model (genEtaRegge), which turns over at small −t. The bug-hunt sample uses a flat amplitude falling as exp(−4 GeV⁻² t′), where t′ = |t| − |t|<sub>min</sub> is measured from the smallest |t| allowed at each beam energy. The figure shows each generator's −t spectrum, every event marked kept or cut by the skim.</p>
+<h2 id="twochecks">Why the independent check keeps 49%, not 60%</h2>
+<p>The two checks use different generators. Ours is the η Regge model (genEtaRegge), which turns over at small −t. The independent check uses a flat amplitude falling as exp(−4 GeV⁻² t′), where t′ = |t| − |t|<sub>min</sub> is measured from the smallest |t| allowed at each beam energy. The figure shows each generator's −t spectrum, every event marked kept or cut by the skim.</p>
 <figure class="sk"><div class="plate"><img src="./img/CMP-2-t-spectra.png" alt="Generated -t spectra of both samples, each event marked kept or cut"></div>
-<figcaption><b>CMP-2</b> (version 2). Generated −t of both samples, events per 0.02 GeV². Events above 1 GeV² are not drawn (3.7% of ours, 1.8% of the bug-hunt events). Dashed line: −t = 0.088 GeV², proton momentum 0.3 GeV.</figcaption></figure>
+<figcaption><b>CMP-2</b> (version 2). Generated −t of both samples, events per 0.02 GeV². Events above 1 GeV² are not drawn (3.7% of ours, 1.8% of the independent check's events). Dashed line: −t = 0.088 GeV², proton momentum 0.3 GeV.</figcaption></figure>
 <p>If the skim acts the same in both samples, its kept share at fixed −t must agree. The next figure compares it bin by bin.</p>
 <figure class="sk"><div class="plate"><img src="./img/CMP-1-kept-vs-t-both-checks.png" alt="Kept share against generated -t for both checks"></div>
 <figcaption><b>CMP-1.</b> Kept share in twelve −t bins, binomial errors (one standard deviation); bins with fewer than 50 events are not drawn. The last bin (1.5–2 GeV²) differs because our protons there exceed 3 GeV more often; it holds 1.8% of our events.</figcaption></figure>
-<p class="sk-read">Our per-bin kept shares applied to the bug-hunt −t spectrum predict 50.9%; it measured 49.4%. The bug-hunt shares applied to ours predict 59.1%; we measured 60.4%. So the −t spectrum explains 9.5 of the 11 points. The remaining 1–3 points per bin are probably the reconstruction and calibration difference: the bug-hunt check used the halld-full container's halld_sim and halld_recon, a probe plugin built against a halld_recon master tree, and mc calibrations at 2025-12-24. That is not separated from the other differences inside a −t bin: the generators' beam-energy spectra and η decay angles differ, and 5 of the 20 bug-hunt files were left out. The efficiency for the real decay depends on its real −t spectrum.</p>
+<p class="sk-read">Our per-bin kept shares applied to the independent check's −t spectrum predict 50.9%; it measured 49.4%. Its shares applied to ours predict 59.1%; we measured 60.4%. So the −t spectrum explains 9.5 of the 11 points. The remaining 1–3 points per bin are probably the reconstruction and calibration difference: the independent check used the halld-full container's halld_sim and halld_recon, a probe plugin built against a halld_recon master tree, and mc calibrations at 2025-12-24. That is not separated from the other differences inside a −t bin: the generators' beam-energy spectra and η decay angles differ, and 5 of its 20 files were left out. The efficiency for the real decay depends on its real −t spectrum.</p>
 
 <h2 id="software">The software version does not matter; the simulated trigger did</h2>
 <p>Our first numbers came from an older release (halld_recon 5.9.0, calibrations frozen at 2025-12-24). The skim runs halld_recon 5.16.0 with the latest calibrations. All 228 000 stored events were smeared and reconstructed again on the farm with the skim's exact software, and the skim's selection code itself was run on them; the Geant step was not repeated.</p>
@@ -113,7 +113,7 @@
 <p class="sk-read">Background lowers the kept share by 4.4 points (63.1% → 58.7% in this older setup), mostly through the timing cut (0.8% → 5.0%). A similar loss applied to 60.8% would give about 56%: an estimate, not a measurement.</p>
 
 <h2 id="realdata">On real data: the stored skim file was written by the current selection</h2>
-<p>The bug-hunt session re-ran the selection on the first 120 000 events of the stored skim file of run 132404, with calibrations of 2026-11-23, to see which version of the selection wrote the file and whether its events pass today.</p>
+<p>The independent check also re-ran the selection on the first 120 000 events of the stored skim file of run 132404, with calibrations of 2026-11-23, to see which version of the selection wrote the file and whether its events pass today.</p>
 <div class="sk-scroll"><table class="sk-t">
 <thead><tr><th>Run 132404, first 120 000 events of the skim file</th><th>Result</th></tr></thead>
 <tbody>
@@ -128,7 +128,7 @@
 <h2 id="limits">Limits and open questions</h2>
 <ul>
 <li><b>Material.</b> The 15.8% veto loss depends on the material in the simulation in front of the drift chambers. It can be checked on data with photons of known origin (γp → π⁰p, or γp → ηp with η → γγ) by counting forward in-time e⁺e⁻ tracks in data and simulation. Not done.</li>
-<li><b>Production model.</b> 60.8% holds for our generator's −t spectrum; with the bug-hunt generator the same skim keeps 49.4%.</li>
+<li><b>Production model.</b> 60.8% holds for our generator's −t spectrum; with the independent check's generator the same skim keeps 49.4%.</li>
 <li><b>Background.</b> Measured only with the older software; the current value with background is an estimate (about 56%).</li>
 <li><b>Trigger.</b> Taken from the simulation's trigger emulation (99.3%); not compared with data.</li>
 <li><b>Calibrations on data.</b> 13% of one skimmed run's events fail today's selection; how that changes the efficiency on data is not known.</li>
@@ -136,7 +136,7 @@
 
 <h2 id="method">How it was done</h2>
 <ol>
-<li><b>Simulated events.</b> 228 000 events of γp → ηp, η → π⁰γγ from genEtaRegge for run 132404, through HDGeant4 3.2.1 (stored by the All-AI program; its held-out test tasks were not used).</li>
+<li><b>Simulated events.</b> 228 000 events of γp → ηp, η → π⁰γγ from genEtaRegge for run 132404, through HDGeant4 3.2.1 (an existing production of this program; its held-out test files were not used).</li>
 <li><b>Smearing and reconstruction with the skim's software.</b> On the JLab farm each stored HDGeant4 file was smeared again (mcsmear, halld_sim 5.11.0) and reconstructed (halld_recon 5.16.0, version set 7.10.0), CCDB variation mc with the latest values, one thread, DIRC matching off as in the skim job.</li>
 <li><b>The skim's own selection.</b> The collaborator's plugin (version of 2025-11-25) copied line for line; the only change is that every cut is evaluated and one line per event is written, where the original stops at the first failure and writes the event out.</li>
 <li><b>Cut budget.</b> Cuts in the skim's order, each event counted at the first cut it fails, joined with the generator truth (beam energy, proton momentum and angle, −t) by event number.</li>
@@ -168,7 +168,7 @@
 </details>
 <details><summary>Two checks side by side</summary>
 <div class="sk-scroll"><table class="sk-t">
-<thead><tr><th></th><th>Our check</th><th>Bug-hunt check</th></tr></thead>
+<thead><tr><th></th><th>This study</th><th>Independent check</th></tr></thead>
 <tbody>
 <tr><td>generator</td><td>genEtaRegge (η Regge model)</td><td>gen_amp, flat amplitude, exp(−4 GeV⁻² t′), t′ = |t| − |t|<sub>min</sub> ≤ 2 GeV², halld_sim 5.6.0</td></tr>
 <tr><td>events</td><td>228 000 (228 files of 1000)</td><td>75 000 (15 files of 5000; 5 more hang in mcsmear and are left out, so the 75 000 are a selection)</td></tr>
@@ -188,7 +188,7 @@
 </tbody></table></div>
 <p>64% of the 25 009 events with an in-time negative track also have another in-time positive one (older software).</p>
 <figure class="sk"><div class="plate"><img src="./img/BH-MXE-C6-C7-veto-tracks.png" alt="Angle of vetoing tracks to the nearest photon, and their momentum against polar angle"></div>
-<figcaption><b>BH-MXE-C6, C7.</b> Bug-hunt check. Left: angle of each vetoing track to the nearest simulated photon; 8 110 of 10 755 lie within 5°. Right: momentum against polar angle. The momenta above about 12 GeV exceed the beam energy and are failed track fits; the panel shows only that the vetoing tracks are forward.</figcaption></figure>
+<figcaption><b>BH-MXE-C6, C7.</b> Independent check. Left: angle of each vetoing track to the nearest simulated photon; 8 110 of 10 755 lie within 5°. Right: momentum against polar angle. The momenta above about 12 GeV exceed the beam energy and are failed track fits; the panel shows only that the vetoing tracks are forward.</figcaption></figure>
 </details>
 <details><summary>Sources: files, scripts, jobs</summary>
 <ul>
@@ -196,6 +196,6 @@
 <li>Farm rerun: <code>scripts/skim/184_skim_rerun.slurm.sh</code>, array 17186133 (228 of 228 tasks, 9.0 core-hours). Per-event lines: <code>/data/halld-goes-brrr/farm/results/skim-rerun/</code>.</li>
 <li>Plugin copy (outside the repository and the public mirror): <code>/data/halld-goes-brrr/skim/proton-window/skim_mxe_evt/</code>, originals and sha256 in <code>orig/</code>.</li>
 <li>Figures: <code>scripts/skim/185</code> (SKB-1, 6, 7), <code>181</code> (SKB-2, 4), <code>182</code> (SKB-5), <code>187</code> (SKB-8 to 13), <code>186</code> (CMP-1, 2); emulation on older software <code>180</code>; conversion truth <code>183</code>; page <code>188</code>.</li>
-<li>Bug-hunt check: <code>/data/halld-goes-brrr/bughunt-loop/skim_mxe/mc-100k/</code> (per-event <code>mxe_probe.csv</code>, figures H1 to H9 and C6, C7 from its <code>cuthist.py</code> and <code>cutflow.py</code>); real data <code>skim_mxe/farm-132404/</code>.</li>
+<li>Independent check: <code>/data/halld-goes-brrr/bughunt-loop/skim_mxe/mc-100k/</code> (per-event <code>mxe_probe.csv</code>, figures H1 to H9 and C6, C7 from its <code>cuthist.py</code> and <code>cutflow.py</code>); real data <code>skim_mxe/farm-132404/</code>.</li>
 </ul>
 </details>
