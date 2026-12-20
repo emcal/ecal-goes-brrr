@@ -5,7 +5,7 @@ tableOfContents:
   maxHeadingLevel: 3
 ---
 
-Updated 16 December 2026 by the forward calorimeter (ECAL) program. Every item below is prepared. Only the ILRECO part is in place (20 December 2026, see [Give-back: ILRECO alone](../give-back-ilreco/)): the four tables under `/ECAL/ilreco` in the collaboration's calibration database (CCDB) and its three files in `ECAL/ilreco/` of the resources area. Nothing else has been loaded or copied. The ECAL and FCAL calibrators decide what is loaded, and when.
+Updated 16 December 2026 by the forward calorimeter (ECAL) program. Every item below is prepared. Only the ILRECO part is in place (20 December 2026, see [HallD Recon Implementation Details](../give-back-ilreco/)): the four tables under `/ECAL/ilreco` in the collaboration's calibration database (CCDB) and its three files in `ECAL/ilreco/` of the resources area. Nothing else has been loaded or copied. The ECAL and FCAL calibrators decide what is loaded, and when.
 
 :::note[Being rebuilt since 17 December]
 The calibration constants below were made on the program's copy of the calibration database fixed in August, whose lead-glass energy curve differs from the live one. Since 17 December they are being rebuilt as a pipeline: the 2025-01 run period is reconstructed again on the live database, every constant refitted, and the result scored on the 13 held-out runs against this package. No held-out score of this package as it now stands exists yet.

@@ -14,7 +14,7 @@ import stepOrder from '../../../diagrams/ilreco-step-order.svg?raw';
 The figures on this page come from run 132404, a development run of the 2025-01 run period. Do not share outside the GlueX collaboration.
 :::
 
-Studied 20 December 2026 by the forward calorimeter (ECAL) program, on the local branch `ilreco` of halld_recon (master `3999b4275` plus the ILRECO plugin; see [Give-back: ILRECO alone](../give-back-ilreco/)). The method ILRECO itself is described on [ILRECO](../../ilreco/); this page covers the part that belongs to halld_recon: which hits ILRECO gets.
+Studied 20 December 2026 by the forward calorimeter (ECAL) program, on the branch `ilreco` of halld_recon (master `3999b4275` plus the ILRECO plugin, pull request 1295; see [HallD Recon Implementation Details](../give-back-ilreco/)). The method ILRECO itself is described on [ILRECO](../../ilreco/); this page covers the part that belongs to halld_recon: which hits ILRECO gets.
 
 :::note[In short]
 - **The question.** A calorimeter block often records several pulses in one event: one from the event's beam bunch and others from photons of other bunches (pile-up). ILRECO's shower fit needs exactly one energy per block, so the plugin must choose a pulse per block and a time window before it clusters.

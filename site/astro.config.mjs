@@ -34,7 +34,7 @@ export default defineConfig({
           items: [
             { label: 'Profile-based island clustering', slug: 'ilreco' },
             { label: 'In halld_recon: pulses, time slices, bunch', slug: 'internal/ilreco-timing' },
-            { label: 'The halld_recon pull request: code and CCDB', slug: 'internal/give-back-ilreco' },
+            { label: 'Implementation', slug: 'internal/give-back-ilreco' },
           ],
         },
         { label: 'η skim', slug: 'internal/eta-skim' },

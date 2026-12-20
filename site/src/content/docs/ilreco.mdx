@@ -32,7 +32,7 @@ On this site ILRECO is the second reference beside the existing reconstruction o
 
 ## In halld_recon: which hits ILRECO gets
 
-ILRECO's fit needs exactly one energy per block, while a block of the calorimeter often records several pulses in one event: one from the event's beam bunch and others from photons of other bunches (pile-up, bunches 4.008 ns apart). The plugin (local branch `ilreco`, see [Give-back: ILRECO alone](../internal/give-back-ilreco/)) therefore cuts the pulses of each detector into **time slices** and clusters every slice on its own:
+ILRECO's fit needs exactly one energy per block, while a block of the calorimeter often records several pulses in one event: one from the event's beam bunch and others from photons of other bunches (pile-up, bunches 4.008 ns apart). The plugin (branch `ilreco`, halld_recon pull request 1295, see [HallD Recon Implementation Details](../internal/give-back-ilreco/)) therefore cuts the pulses of each detector into **time slices** and clusters every slice on its own:
 
 1. pulses above 10 MeV (`MIN_HIT_E`) in good, existing blocks;
 2. the strongest unused pulse above 30 MeV (`SLICE_SEED_E`) is the seed of a slice;
