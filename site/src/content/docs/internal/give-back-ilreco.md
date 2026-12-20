@@ -9,12 +9,12 @@ tableOfContents:
 Hall D internal. Do not share outside the collaboration. Real data of the GlueX 2025-01 run period.
 :::
 
-Prepared 20 December 2026 by the forward calorimeter (ECAL) program. This page covers ILRECO only: no shower network, no detector calibration. The branch is local and uncommitted, waiting for review. Nothing has been pushed to GitHub, loaded into the collaboration's calibration database (CCDB) or copied into the resources area. The full package with the networks and the calibrations is on [Give-back: files, CCDB, code](../give-back/).
+Prepared 20 December 2026 by the forward calorimeter (ECAL) program. This page covers ILRECO only: no shower network, no detector calibration. The branch is local and uncommitted, waiting for review. Nothing has been pushed to GitHub. Since 20 December 2026 the four ILRECO tables are loaded in the collaboration's calibration database (CCDB) and the three resource files are in the resources area. The full package with the networks and the calibrations is on [Give-back: files, CCDB, code](../give-back/).
 
 :::note[In short]
 - **Code:** one optional plugin, `ilreco`, in `src/plugins/Utilities/ilreco` of `JeffersonLab/halld_recon`, on a local branch `ilreco` made from master at `3999b4275`. It touches two build files with 4 lines and adds 14 files. It clusters the pulses in time slices and asks for no beam-bunch time, so `DEFTAG` gives the same lists as reading them by tag. A job that does not select it is unchanged.
 - **Calibration database:** one new folder `/ECAL/ilreco` with four one-row tables: the settings table `/ECAL/ilreco/config` and three resource entries.
-- **Resource files:** three files (12.6 MB) for a new folder `ECAL/ilreco/` of the resources area.
+- **Resource files:** three files (12.6 MB) in a new folder `ECAL/ilreco/` of the resources area, placed on 20 December 2026.
 - **Tested:** before time slices, the plugin gave the same showers as the ILRECO part of the earlier `ilreco_ai` plugin, to the last printed digit. Time slices change the choice of hits by design; they were then measured against that first version on two blocks of 20 000 events ([below](#after-time-slices)).
 :::
 
@@ -36,7 +36,7 @@ Prepared 20 December 2026 by the forward calorimeter (ECAL) program. This page c
 The pull request to `JeffersonLab/halld_recon` opens with what it needs outside the code, ahead of the code:
 
 :::caution[ILRECO adds CCDB records and resource files]
-- **CCDB:** a new folder `/ECAL/ilreco` with four new one-row tables (`/ECAL/ilreco/config` and three resource entries), run range `0-`, variation `default`. No existing table changes. [Tables and load commands](#calibration-database-ccdb).
+- **CCDB:** a new folder `/ECAL/ilreco` with four new one-row tables (`/ECAL/ilreco/config` and three resource entries), run range `0-`, variation `default`. No existing table changes. **Loaded on 20 December 2026** (user `romanov`; `/ECAL/ilreco/config` is assignment 839392); the three resource files are in the resources area since the same day; a job reading the tables downloads them and gives the same showers as a job given the files (1736 showers in 458 events). [Tables and load commands](#calibration-database-ccdb).
 - **Resource files:** a new folder `ECAL/ilreco/` under `$JANA_RESOURCE_DIR` with three files, 12.6 MB. [Files and md5](#resource-files).
 - Jobs that do not load the plugin read none of these. A job that loads it for a run without `/ECAL/ilreco/config`, and without `-PILRECO:PROFILE_DIR` and `-PILRECO:CALIB`, stops with an error that names the table.
 :::
@@ -98,14 +98,14 @@ The first version of the plugin chose, per block, the pulse nearest the RF bunch
 
 ## Calibration database (CCDB)
 
-New folder `/ECAL/ilreco`, four tables of one row each, every column a `string`. Proposed run range: all runs (`0-`), variation `default`; the calibrators may narrow it to the runs with the crystal insert. A job reads these tables only when it loads the plugin.
+New folder `/ECAL/ilreco`, four tables of one row each, every column a `string`. Run range: all runs (`0-`), variation `default`, as loaded on 20 December 2026; the calibrators may narrow it to the runs with the crystal insert. A job reads these tables only when it loads the plugin.
 
 | table | columns | row |
 |---|---|---|
-| `/ECAL/ilreco/config` | `profile_pwo` `profile_lg` `calib` `stitching` `merge_radius` | `/ECAL/ilreco/ecal_ilreco_profile_pwo_v1.dat` `/ECAL/ilreco/ecal_ilreco_profile_lg_v1.dat` `/ECAL/ilreco/ecal_ilreco_calib_sim_v1.txt` `2` `8.94` |
-| `/ECAL/ilreco/ecal_ilreco_profile_pwo_v1.dat` | `URL_base` `path` `md5` | `https://halldweb.jlab.org/resources` `ECAL/ilreco/ecal_ilreco_profile_pwo_v1.dat` `3d450a5d71e791970522f683acc2a36e` |
-| `/ECAL/ilreco/ecal_ilreco_profile_lg_v1.dat` | `URL_base` `path` `md5` | `https://halldweb.jlab.org/resources` `ECAL/ilreco/ecal_ilreco_profile_lg_v1.dat` `a1bd44efb821251173745f5197d22ebf` |
-| `/ECAL/ilreco/ecal_ilreco_calib_sim_v1.txt` | `URL_base` `path` `md5` | `https://halldweb.jlab.org/resources` `ECAL/ilreco/ecal_ilreco_calib_sim_v1.txt` `4505ceb752cc653d73ec5fdf2f4ebecc` |
+| `/ECAL/ilreco/config` | `profile_pwo` `profile_lg` `calib` `stitching` `merge_radius` | `/ECAL/ilreco/profile_pwo_v1.dat` `/ECAL/ilreco/profile_lg_v1.dat` `/ECAL/ilreco/calib_sim_v1.txt` `2` `8.94` |
+| `/ECAL/ilreco/profile_pwo_v1.dat` | `URL_base` `path` `md5` | `https://halldweb.jlab.org/resources` `ECAL/ilreco/profile_pwo_v1.dat` `3d450a5d71e791970522f683acc2a36e` |
+| `/ECAL/ilreco/profile_lg_v1.dat` | `URL_base` `path` `md5` | `https://halldweb.jlab.org/resources` `ECAL/ilreco/profile_lg_v1.dat` `a1bd44efb821251173745f5197d22ebf` |
+| `/ECAL/ilreco/calib_sim_v1.txt` | `URL_base` `path` `md5` | `https://halldweb.jlab.org/resources` `ECAL/ilreco/calib_sim_v1.txt` `4505ceb752cc653d73ec5fdf2f4ebecc` |
 
 * `config` columns:
   * `profile_pwo`, `profile_lg`, `calib`: the names of the three resource tables; `calib` may be `none` (raw ilreco energies, see [ILRECO's energy calibration](#ilrecos-energy-calibration))
@@ -122,19 +122,19 @@ ccdb mktbl /ECAL/ilreco/<file> -r 1 URL_base=string path=string md5=string "#res
 ccdb add /ECAL/ilreco/<file> -r 0- resource_<file>.txt        # once per resource file
 ```
 
-* the table files and a script that runs these commands and reads the tables back: `space-ecal/ilreco-branch/ccdb/` of the program (`load_ccdb.sh <connection>`; it has no default connection). It was run on a private copy of the collaboration's sqlite file only
+* the table files and a script that runs these commands and reads the tables back: `space-ecal/ilreco-branch/ccdb/` of the program (`load_ccdb.sh <connection>`; it has no default connection). It was run on a private copy of the collaboration's sqlite file only (again with the final table names on 20 December: a job reading the tables gives the same showers as a job given the files, 1885 shower lines in 500 events)
 * read without change: `/ECAL/bad_block` and `/FCAL/block_quality` (blocks left out), `ECAL/ecal_parms`, `FCAL/fcal_parms` and `FCAL/shower_timing_correction` (time corrections, as the default showers read them), and the ECAL and FCAL geometry
 * not needed for ILRECO alone: `/ECAL/ai/config`, `/ECAL/ai/networks`, `/ECAL/blockcorr`, `/ECAL/blockcorr_shower`
 
 ## Resource files
 
-Destination: `$JANA_RESOURCE_DIR/ECAL/ilreco/`. `$JANA_RESOURCE_DIR` is `/group/halld/www/halldweb/html/resources`, served at `https://halldweb.jlab.org/resources`; today it has no `ECAL` folder. Pick-up: `give-back/resources/ECAL/ilreco/` in the program's farm folder, with `MD5SUMS` (the same files as on the [full give-back page](../give-back/)).
+Destination: `$JANA_RESOURCE_DIR/ECAL/ilreco/`. `$JANA_RESOURCE_DIR` is `/group/halld/www/halldweb/html/resources`, served at `https://halldweb.jlab.org/resources`. The three files are there since 20 December 2026 (md5 checked on the farm and after download from halldweb). Pick-up: `give-back/resources/ECAL/ilreco/` in the program's farm folder, with `MD5SUMS` (the same files as on the [full give-back page](../give-back/)).
 
 | file | bytes | md5 | content |
 |---|---|---|---|
-| `ecal_ilreco_profile_pwo_v1.dat` | 6 287 550 | `3d450a5d71e791970522f683acc2a36e` | crystal shower profile: mean energy fraction and its variance per offset, 501 × 501 nodes 0.01 block apart (one triangle, 125 751 lines) |
-| `ecal_ilreco_profile_lg_v1.dat` | 6 287 550 | `a1bd44efb821251173745f5197d22ebf` | lead-glass shower profile, same layout |
-| `ecal_ilreco_calib_sim_v1.txt` | 5 760 | `4505ceb752cc653d73ec5fdf2f4ebecc` | ILRECO's energy response per grid: scale E_true/E_ilreco, relative energy resolution and position resolution against log E, 12 bins per grid, fitted on simulated single photons |
+| `profile_pwo_v1.dat` | 6 287 550 | `3d450a5d71e791970522f683acc2a36e` | crystal shower profile: mean energy fraction and its variance per offset, 501 × 501 nodes 0.01 block apart (one triangle, 125 751 lines) |
+| `profile_lg_v1.dat` | 6 287 550 | `a1bd44efb821251173745f5197d22ebf` | lead-glass shower profile, same layout |
+| `calib_sim_v1.txt` | 5 760 | `4505ceb752cc653d73ec5fdf2f4ebecc` | ILRECO's energy response per grid: scale E_true/E_ilreco, relative energy resolution and position resolution against log E, 12 bins per grid, fitted on simulated single photons |
 
 ## JANA parameters
 
@@ -197,7 +197,7 @@ Details and figures: [ILRECO in halld_recon: pulses, time slices and the bunch](
 ```
 hd_root -PPLUGINS=ilreco -PDEFTAG:DECALShower=ILRECO -PDEFTAG:DFCALShower=ILRECO \
   -PILRECO:PROFILE_DIR=<folder with prof_pwo.dat and prof_lg.dat> \
-  -PILRECO:CALIB=<path>/ecal_ilreco_calib_sim_v1.txt -PILRECO:STITCHING=2 -PILRECO:MERGE_RADIUS=8.94 <file.evio>
+  -PILRECO:CALIB=<path>/calib_sim_v1.txt -PILRECO:STITCHING=2 -PILRECO:MERGE_RADIUS=8.94 <file.evio>
 ```
 
 3. With the tables loaded into a test copy of the database: `JANA_CALIB_URL=sqlite:///<copy>` and `JANA_RESOURCE_DIR=<folder holding ECAL/ilreco/>`, and only the first line's options. A job reads an entry only if the entry was made before the job's calibration time (`JANA_CALIB_CONTEXT "calibtime=..."`), so a test copy may need its new entries dated back.

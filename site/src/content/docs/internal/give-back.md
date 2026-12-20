@@ -5,7 +5,7 @@ tableOfContents:
   maxHeadingLevel: 3
 ---
 
-Updated 16 December 2026 by the forward calorimeter (ECAL) program. Every item below is prepared. Nothing has been loaded into the collaboration's calibration database (CCDB) or copied into the resources area yet. The ECAL and FCAL calibrators decide what is loaded, and when.
+Updated 16 December 2026 by the forward calorimeter (ECAL) program. Every item below is prepared. Only the ILRECO part is in place (20 December 2026, see [Give-back: ILRECO alone](../give-back-ilreco/)): the four tables under `/ECAL/ilreco` in the collaboration's calibration database (CCDB) and its three files in `ECAL/ilreco/` of the resources area. Nothing else has been loaded or copied. The ECAL and FCAL calibrators decide what is loaded, and when.
 
 :::note[Being rebuilt since 17 December]
 The calibration constants below were made on the program's copy of the calibration database fixed in August, whose lead-glass energy curve differs from the live one. Since 17 December they are being rebuilt as a pipeline: the 2025-01 run period is reconstructed again on the live database, every constant refitted, and the result scored on the 13 held-out runs against this package. No held-out score of this package as it now stands exists yet.
@@ -59,19 +59,19 @@ The calibration constants below were made on the program's copy of the calibrati
 
 Destination: `$JANA_RESOURCE_DIR`, which is `/group/halld/www/halldweb/html/resources`, served at `https://halldweb.jlab.org/resources`.
 
-- Today it has no `ECAL` folder; `AI/` holds `AI/CPP/`.
+- `ECAL/ilreco/` holds the three ILRECO files since 20 December 2026; `AI/` holds `AI/CPP/`.
 - The folders and file names below are proposals. The branch reads whatever paths the plugin tables name.
 - Pick-up: `give-back/resources/` on the farm, with `MD5SUMS`.
 
 * ILRECO crystal shower profile:
-  * file: `$JANA_RESOURCE_DIR/ECAL/ilreco/ecal_ilreco_profile_pwo_v1.dat` (6 287 550 bytes, md5 `3d450a5d71e791970522f683acc2a36e`)
-  * CCDB: `/ECAL/ilreco/ecal_ilreco_profile_pwo_v1.dat` (`URL_base`, `path`, `md5`), named in `/ECAL/ilreco/config`, column `profile_pwo`
+  * file: `$JANA_RESOURCE_DIR/ECAL/ilreco/profile_pwo_v1.dat` (6 287 550 bytes, md5 `3d450a5d71e791970522f683acc2a36e`)
+  * CCDB: `/ECAL/ilreco/profile_pwo_v1.dat` (`URL_base`, `path`, `md5`), named in `/ECAL/ilreco/config`, column `profile_pwo`
 * ILRECO lead-glass shower profile:
-  * file: `$JANA_RESOURCE_DIR/ECAL/ilreco/ecal_ilreco_profile_lg_v1.dat` (6 287 550 bytes, md5 `a1bd44efb821251173745f5197d22ebf`)
-  * CCDB: `/ECAL/ilreco/ecal_ilreco_profile_lg_v1.dat`, named in `/ECAL/ilreco/config`, column `profile_lg`
+  * file: `$JANA_RESOURCE_DIR/ECAL/ilreco/profile_lg_v1.dat` (6 287 550 bytes, md5 `a1bd44efb821251173745f5197d22ebf`)
+  * CCDB: `/ECAL/ilreco/profile_lg_v1.dat`, named in `/ECAL/ilreco/config`, column `profile_lg`
 * ILRECO energy calibration (fitted on simulated single photons):
-  * file: `$JANA_RESOURCE_DIR/ECAL/ilreco/ecal_ilreco_calib_sim_v1.txt` (5 760 bytes, md5 `4505ceb752cc653d73ec5fdf2f4ebecc`)
-  * CCDB: `/ECAL/ilreco/ecal_ilreco_calib_sim_v1.txt`, named in `/ECAL/ilreco/config`, column `calib`
+  * file: `$JANA_RESOURCE_DIR/ECAL/ilreco/calib_sim_v1.txt` (5 760 bytes, md5 `4505ceb752cc653d73ec5fdf2f4ebecc`)
+  * CCDB: `/ECAL/ilreco/calib_sim_v1.txt`, named in `/ECAL/ilreco/config`, column `calib`
 * Stitched network, the default network (weights):
   * file: `$JANA_RESOURCE_DIR/AI/ECAL/ecal_stitched_v1.safetensors` (442 972 bytes, md5 `08828004517892c067003b30a10c1627`)
   * CCDB: `/AI/ECAL/ecal_stitched_v1.safetensors`, named in `/ECAL/ai/networks`, column `weights`
