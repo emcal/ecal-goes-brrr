@@ -24,10 +24,9 @@ export default defineConfig({
         {
           label: 'Blog',
           items: [
-            { label: 'About the blog', slug: 'blog' },
+            { label: 'All entries', slug: 'blog' },
+            { label: '19 December 2026', slug: 'blog/2026-12-19' },
             { label: '17 December 2026', slug: 'blog/2026-12-17' },
-            { label: '16 December 2026', slug: 'blog/2026-12-16' },
-            { label: '15 December 2026', slug: 'blog/2026-12-15' },
           ],
         },
         { label: 'ILRECO: profile-based island clustering', slug: 'ilreco' },
