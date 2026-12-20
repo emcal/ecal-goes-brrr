@@ -30,6 +30,7 @@ export default defineConfig({
           ],
         },
         { label: 'ILRECO: profile-based island clustering', slug: 'ilreco' },
+        { label: 'η skim', slug: 'internal/eta-skim' },
         {
           label: 'AI reconstruction',
           items: [
