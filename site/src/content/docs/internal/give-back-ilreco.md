@@ -69,7 +69,7 @@ The first version of the plugin chose, per block, the pulse nearest the RF bunch
 * repository `JeffersonLab/halld_recon`, local branch `ilreco` from `origin/master` at `3999b4275` (fetched 20 December), not pushed
 * taken from the plugin `ilreco_ai` (branch `ilreco_ai`, commit `ed1e50e3e`): the ILRECO part only. Left out: the networks and their weight reader, the per-block hit correction (`BLOCKCORR`), the per-block shower correction (`TWOPOINT`), and the plugin's own `CMakeLists.txt`
 * the ilreco library is copied unchanged from `ilreco_ai` (`ilreco_c.inc`: ilreco.c of upstream commit `fdcd4a1` with one fix: the χ² position search also ends on a tie). It is compiled twice, once per material (`ilreco_pwo.c`, `ilreco_lg.c`), because the seed threshold scaling is a compile-time constant
-* changes against master (16 files, 2666 lines added, none removed):
+* changes against master (16 files, 2718 lines added, none removed):
 
 ```
  src/plugins/Utilities/CMakeLists.txt            |    3 +
@@ -77,11 +77,11 @@ The first version of the plugin chose, per block, the pulse nearest the RF bunch
  src/plugins/Utilities/ilreco/DIlrecoShower.h    |   39 +
  src/plugins/Utilities/ilreco/DShowerHitShares.h |   35 +
  src/plugins/Utilities/ilreco/ILRECO_LICENSE     |   21 +
- src/plugins/Utilities/ilreco/IlrecoFactories.cc |  393 +
- src/plugins/Utilities/ilreco/IlrecoFactories.h  |  102 +
+ src/plugins/Utilities/ilreco/IlrecoFactories.cc |  420 +
+ src/plugins/Utilities/ilreco/IlrecoFactories.h  |  113 +
  src/plugins/Utilities/ilreco/IlrecoGrid.cc      |   85 +
  src/plugins/Utilities/ilreco/IlrecoGrid.h       |   42 +
- src/plugins/Utilities/ilreco/README.md          |  121 +
+ src/plugins/Utilities/ilreco/README.md          |  135 +
  src/plugins/Utilities/ilreco/SConscript         |   11 +
  src/plugins/Utilities/ilreco/ilreco.h           |  139 +
  src/plugins/Utilities/ilreco/ilreco_c.inc       | 1628 +
@@ -123,7 +123,7 @@ ccdb add /ECAL/ilreco/<file> -r 0- resource_<file>.txt        # once per resourc
 ```
 
 * the table files and a script that runs these commands and reads the tables back: `space-ecal/ilreco-branch/ccdb/` of the program (`load_ccdb.sh <connection>`; it has no default connection). It was run on a private copy of the collaboration's sqlite file only
-* read without change: `/ECAL/bad_block` and `/FCAL/block_quality` (blocks left out), and the ECAL and FCAL geometry
+* read without change: `/ECAL/bad_block` and `/FCAL/block_quality` (blocks left out), `ECAL/ecal_parms`, `FCAL/fcal_parms` and `FCAL/shower_timing_correction` (time corrections, as the default showers read them), and the ECAL and FCAL geometry
 * not needed for ILRECO alone: `/ECAL/ai/config`, `/ECAL/ai/networks`, `/ECAL/blockcorr`, `/ECAL/blockcorr_shower`
 
 ## Resource files
@@ -150,6 +150,8 @@ All optional, `-PILRECO:<name>=<value>`. A parameter given on the command line r
 | `TIME_WINDOW` | 10 | ns: a time slice takes, per block, the pulse nearest its seed within this |
 | `SLICE_SEED_E` | 0.030 | GeV: a pulse above this starts a time slice |
 | `STITCH_DT` | 10 | ns: a crystal and a glass shower merge only if their times differ by at most this |
+| `TIME_CORRECTION` | 1 | 1: shower times corrected as the default showers' are (light path from the shower depth to the back of the block; FCAL energy polynomial), from the existing tables `ECAL/ecal_parms`, `FCAL/fcal_parms`, `FCAL/shower_timing_correction`; 0: energy-weighted hit time |
+| `MIN_SHOWER_E` | 0 | GeV: showers below this, after stitching and calibration, are dropped (the default showers drop below 50 MeV) |
 
 A job that selects ILRECO with no `/ECAL/ilreco/config` for its run, and without `PROFILE_DIR` and `CALIB`, stops with an error that names the table.
 
@@ -177,11 +179,11 @@ These tests were made before time slices, with the first version of the plugin, 
 
 Time slices change which hits ILRECO clusters, so the lists differ from `ilreco_ai` by design. On two blocks of 20 000 events of run 132404, in the dev container (master `3999b4275` with the branch, CCDB 2.5.0, collaboration sqlite of 18 November):
 
-* `DEFTAG` and reading by tag give the same lists: 19 997 of 19 997 events, 226 717 showers;
+* `DEFTAG` and reading by tag give the same lists: 19 997 of 19 997 events, 226 712 showers;
 * gdb `catch throw` on a `DEFTAG` job: no exception through ILRECO (19, all from reading the geometry XML);
-* under a stand-in for the analysis's photon timing cut (±2.5 ns of the bunch plus a constant offset per detector), time slices keep 99.5% (crystals) and 99.3% (glass) of the energy that arrived with the event's bunch, against 94.6% and 97.7% for the first version, with 4.8% and 6.2% from other bunches against 4.2% and 6.0%; the π⁰ peak is unchanged;
+* under a stand-in for the analysis's photon timing cut (±2.5 ns of the bunch plus a constant offset per detector), time slices keep 99.4% (crystals) and 99.3% (glass) of the energy that arrived with the event's bunch, against 94.6% and 97.7% for the first version, with 5.0% and 6.7% from other bunches against 4.2% and 6.0%; the π⁰ peak is unchanged;
 * the lists are longer: 6.6 crystal and 4.7 glass showers per event against 2.5 and 2.7.
-* **open:** A full reconstruction with `DEFTAG` (3000 events) runs to the end and REST holds exactly the ILRECO lists (2731 of 2731 events). **But the RF bunch changes against the default reconstruction in 385 of 2997 events (12.8%)**: 124 by +1 beam period, 5 by −1, 31 by 2–5 and 225 by more than 5. ILRECO shower times are 1.4 ns (crystals) and 2.2 ns (glass) later than island shower times for the same photon, because ILRECO does not apply the island factories' depth and FCAL energy timing corrections; that probably explains the +1 shifts. The larger shifts are not traced. Details: [full chain with DEFTAG](../ilreco-timing/#full-chain-with-deftag).
+* **full chain:** A full reconstruction with `DEFTAG` (3000 events) runs to the end, and REST holds exactly the ILRECO lists. ILRECO shower times carry the island factories' time corrections (light path from the shower depth to the back of the block; FCAL energy polynomial) and agree with island times within 0.2 ns. The RF bunch then equals the default reconstruction's in 2719 of the 2849 events where both have voting tracks (95.4%; 91.3% without the correction). **Open:** in 118 of them (4.1%) the bunch moves by 2 periods or more; not traced. In 148 events the default has no voting track and its bunch is a fallback; the bunches differ in 141 of them. Details: [full chain with DEFTAG](../ilreco-timing/#full-chain-with-deftag).
 * where time slices hand ILRECO the same hits as the first version, the showers are identical to 17 digits (32 of 32 events); over all events 96.4% of the first version's showers come back exactly.
 
 Details and figures: [ILRECO in halld_recon: pulses, time slices and the bunch](../ilreco-timing/#time-slices-in-the-plugin).

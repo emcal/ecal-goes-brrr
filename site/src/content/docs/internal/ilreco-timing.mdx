@@ -20,9 +20,9 @@ Studied 20 December 2026 by the forward calorimeter (ECAL) program, on the local
 - **The question.** A calorimeter block often records several pulses in one event: one from the event's beam bunch and others from photons of other bunches (pile-up). ILRECO's shower fit needs exactly one energy per block, so the plugin must choose a pulse per block and a time window before it clusters.
 - **The first version of the plugin** (called "today's rule" on this page, never pushed) kept the pulse nearest the event's RF bunch time plus the flight time, then the hits within ±10 ns of the detector's strongest kept hit. It took the bunch time from the collaboration's bunch finder (`DEventRFBunch`).
 - **The loop.** With the first version and `-PDEFTAG:DFCALShower=ILRECO`, the bunch finder's own request for showers came back to ILRECO. JANA stopped the loop with an exception, ILRECO hid it, and then took the most energetic pulse in each block. That changed 6.6% of crystal and 3.3% of glass showers.
-- **Open: the RF bunch under DEFTAG.** In a full reconstruction with DEFTAG the RF bunch differs from the default reconstruction in 12.8% of events; ILRECO shower times are 1.4 ns / 2.2 ns later than island times (no depth and FCAL timing corrections). See [Full chain with DEFTAG](#full-chain-with-deftag).
+- **The RF bunch under DEFTAG.** With ILRECO's shower times corrected as the island times are, a full reconstruction with DEFTAG keeps the default RF bunch in 95.4% of events with voting tracks; 4.1% move by 2 periods or more (open, not traced). See [Full chain with DEFTAG](#full-chain-with-deftag).
 - **The window is the larger effect.** Centred on the strongest hit, ILRECO's window lets in energy from other bunches equal to 95% of the event's own energy in the crystals and 35% in the glass.
-- **Time slices, now in the plugin** (decided 20 December 2026): ILRECO clusters each time slice separately and leaves the choice of bunch to the analysis's photon timing cut, as for the island showers. Measured in the plugin under the same timing cut: 99.5% / 99.3% of the event's energy kept in photons (crystals / glass) against 94.6% / 97.7% today, with 4.8% / 6.2% from other bunches against 4.2% / 6.0%; the second block of 20 000 events gives the same. The π⁰ peak is unchanged. With and without DEFTAG the lists are identical in 19 997 of 19 997 events. The price: 6.6 crystal and 4.7 glass showers per event, most of them small pile-up showers, against 2.4 and 1.7 in the island lists.
+- **Time slices, now in the plugin** (decided 20 December 2026): ILRECO clusters each time slice separately and leaves the choice of bunch to the analysis's photon timing cut, as for the island showers. Measured in the plugin under the same timing cut: 99.4% / 99.3% of the event's energy kept in photons (crystals / glass) against 94.6% / 97.7% today, with 5.0% / 6.7% from other bunches against 4.2% / 6.0%; the second block of 20 000 events gives the same. The π⁰ peak is unchanged. With and without DEFTAG the lists are identical in 19 997 of 19 997 events. The price: 6.6 crystal and 4.7 glass showers per event, most of them small pile-up showers, against 2.4 and 1.7 in the island lists.
 :::
 
 <details>
@@ -238,7 +238,7 @@ The decision (question EC-Q88 of the program) was put to the user with three opt
 | A | yes | yes | 4.4% / 2.1% (measured) | 94.7% / 98.2% | 106.6% / 36.5% | about 20 lines | no |
 | B | yes | yes | about 0 (expected, not measured) | about 94.9% / 98.3% (expected) | about 94.9% / 35.1% (expected) | about 100 lines | yes |
 | C, a DEFTAG job | no | no | 6.6% / 3.3% (measured) | 94.6% / 98.2% | 106.5% / 36.5% | none | through the loop |
-| **D, time slices** | **yes** | **yes (19 997 of 19 997 events)** | 96.4% of the first version's showers come back exactly; pile-up showers added | 98.1% / 97.9% (estimated); in the plugin with the photon cut 99.5% / 99.3% | 4.9% / 7.2% (estimated); in the plugin with the photon cut 4.8% / 6.2% | a loop around the clustering | no |
+| **D, time slices** | **yes** | **yes (19 997 of 19 997 events)** | 96.4% of the first version's showers come back exactly; pile-up showers added | 98.1% / 97.9% (estimated); in the plugin with the photon cut 99.4% / 99.3% | 4.9% / 7.2% (estimated); in the plugin with the photon cut 5.0% / 6.7% | a loop around the clustering | no |
 
 </div>
 
@@ -253,13 +253,13 @@ The plugin on the branch now does steps 1–4 (`DIlrecoShower_factory::SelectSli
 
 ![Two panels: crystal minus glass shower time of border pairs closer than 8.94 cm. Today's rule: 1604 pairs, 98.5% within ±10 ns. Time slices without a time condition: 2511 pairs, 81.9% within ±10 ns, the rest from other slices.](../../../assets/ilreco-timing/F10-stitch-dt.png)
 
-98.5% of the pairs merged under today's rule lie within ±10 ns (median −1.2 ns: the crystal time is earlier). Time slices without a condition add pairs from different slices, 18% of them more than 10 ns apart. `STITCH_DT` = 10 ns, the width of a slice, keeps the pairs of one photon and refuses the others.
+98.5% of the pairs merged under today's rule lie within ±10 ns (median −1.2 ns: the crystal time is earlier). Time slices without a condition add pairs from different slices, 18% of them more than 10 ns apart. `STITCH_DT` = 10 ns, the width of a slice, keeps the pairs of one photon and refuses the others. With the corrected shower times the picture is the same: slice border pairs without a time condition have a median of −0.75 ns and 81.9% within 10 ns.
 
-**DEFTAG no longer loops.** The ILRECO lists of a job with `-PDEFTAG:DECALShower=ILRECO -PDEFTAG:DFCALShower=ILRECO` and of a job without it are identical in 19 997 of 19 997 events (226 717 showers). In gdb with `catch throw`, a DEFTAG job of 5 events throws 19 exceptions, all from reading the geometry XML, as any job does; none passes through ILRECO and no cycle is reported.
+**DEFTAG no longer loops.** The ILRECO lists of a job with `-PDEFTAG:DECALShower=ILRECO -PDEFTAG:DFCALShower=ILRECO` and of a job without it are identical in 19 997 of 19 997 events (226 712 showers). In gdb with `catch throw`, a DEFTAG job of 5 events throws 19 exceptions, all from reading the geometry XML, as any job does; none passes through ILRECO and no cycle is reported.
 
-**Energy kept, under the same photon timing cut.** Every shower list gets the same stand-in for the analysis's cut: shower time within ±2.5 ns of the RF bunch time plus a constant offset per detector. The analysis itself cuts on each photon's time propagated to the target, so this is an approximation of it (the median of shower time minus bunch time for showers above 0.5 GeV: 20.6 ns crystals, 21.2 ns glass). Each hit of a photon takes a share of one pulse of its block, the pulse nearest the shower time (time slices) or nearest the bunch plus the flight time (today). That share counts as in time when its pulse lies within ±2 ns of the bunch plus the flight time, as in the estimate.
+**Energy kept, under the same photon timing cut.** Every shower list gets the same stand-in for the analysis's cut: shower time within ±2.5 ns of the RF bunch time plus a constant offset per detector. The analysis itself cuts on each photon's time propagated to the target, so this is an approximation of it (the median of shower time minus bunch time for showers above 0.5 GeV: today's rule 20.6 ns crystals and 21.2 ns glass; time slices, whose times carry the island time corrections (see [Full chain with DEFTAG](#full-chain-with-deftag)), 19.1 ns in both). Each hit of a photon takes a share of one pulse of its block, the pulse nearest the shower time (time slices) or nearest the bunch plus the flight time (today). That share counts as in time when its pulse lies within ±2 ns of the bunch plus the flight time, as in the estimate.
 
-![Bars for crystals and lead glass, both blocks: today's rule without and with the photon cut, time slices with the photon cut. Time slices keep 99.5% and 99.3% of the in-time energy, today 94.6% and 97.7%; energy from other bunches 4.8% and 6.2% against 4.2% and 6.0%.](../../../assets/ilreco-timing/F12-slices-plugin.png)
+![Bars for crystals and lead glass, both blocks: today's rule without and with the photon cut, time slices with the photon cut. Time slices keep 99.4% and 99.3% of the in-time energy, today 94.6% and 97.7%; energy from other bunches 5.0% and 6.7% against 4.2% and 6.0%.](../../../assets/ilreco-timing/F12-slices-plugin.png)
 
 <div style="overflow-x:auto">
 
@@ -267,21 +267,21 @@ The plugin on the branch now does steps 1–4 (`DIlrecoShower_factory::SelectSli
 |---|---|---|
 | today, no photon cut | 94.9% / 98.2% (94.5% / 98.3%) | 54.8% / 24.1% (59.6% / 33.6%) |
 | today, photon cut | 94.6% / 97.7% (94.2% / 97.9%) | 4.2% / 6.0% (4.0% / 6.0%) |
-| **time slices, photon cut** | **99.5% / 99.3% (99.5% / 99.4%)** | **4.8% / 6.2% (4.7% / 6.3%)** |
+| **time slices, photon cut** | **99.4% / 99.3% (99.4% / 99.4%)** | **5.0% / 6.7% (4.7% / 6.8%)** |
 
 </div>
 
-Second block in brackets. How to read it: the first column is the share of the energy that arrived with the event's bunch that ends up in showers passing the timing cut. The second is the energy from other bunches in those same showers, in the same unit. The plugin keeps more than the estimate (99.5% against 98.1%) because it times each shower on its own: an in-time shower built in a slice seeded by a nearby pile-up pulse still passes the cut. Without the timing cut, today's rule shows less other-bunch energy here (54.8%) than in the estimate (94.9%): the other 40.1% (glass: 11.0% of 35.1%) is in pulses the rule kept that end up in no shower, counted pulse by pulse on the same events.
+Second block in brackets. How to read it: the first column is the share of the energy that arrived with the event's bunch that ends up in showers passing the timing cut. The second is the energy from other bunches in those same showers, in the same unit. The plugin keeps more than the estimate (99.4% against 98.1%) because it times each shower on its own: an in-time shower built in a slice seeded by a nearby pile-up pulse still passes the cut. Without the timing cut, today's rule shows less other-bunch energy here (54.8%) than in the estimate (94.9%): the other 40.1% (glass: 11.0% of 35.1%) is in pulses the rule kept that end up in no shower, counted pulse by pulse on the same events.
 
 **The π⁰ peak** with photons above 0.5 GeV that pass the timing cut:
 
-![Three panels of the two-photon mass, first block: today without cut 1222 ± 149 π⁰, today with the photon cut 1054 ± 115, time slices with the photon cut 1097 ± 118; peaks 130.5, 130.9 and 130.7 MeV.](../../../assets/ilreco-timing/F11-pi0-slices-first-20000.png)
+![Three panels of the two-photon mass, first block: today without cut 1222 ± 149 π⁰, today with the photon cut 1054 ± 115, time slices with the photon cut 1096 ± 119; peaks 130.5, 130.9 and 130.8 MeV.](../../../assets/ilreco-timing/F11-pi0-slices-first-20000.png)
 
-![The same for the second block: today with the photon cut 1040 ± 98 π⁰ at 130.9 MeV, time slices 1018 ± 92 at 130.7 MeV.](../../../assets/ilreco-timing/F11-pi0-slices-second-20000.png)
+![The same for the second block: today with the photon cut 1040 ± 98 π⁰ at 130.9 MeV, time slices 1023 ± 92 at 130.7 MeV.](../../../assets/ilreco-timing/F11-pi0-slices-second-20000.png)
 
-First block: 1054 ± 115 π⁰ (peak 130.9 ± 0.7 MeV, width 10.1 MeV) today, 1097 ± 118 (130.7 ± 0.7 MeV, 10.1 MeV) with time slices. Second block: 1040 ± 98 and 1018 ± 92. The samples are the same events, so the errors are mostly shared; no change is visible.
+First block: 1054 ± 115 π⁰ (peak 130.9 ± 0.7 MeV, width 10.1 MeV) today, 1096 ± 119 (130.8 ± 0.7 MeV, 10.1 MeV) with time slices. Second block: 1040 ± 98 and 1023 ± 92. The samples are the same events, so the errors are mostly shared; no change is visible.
 
-**The clustering itself is unchanged.** Where every good block of a detector has a single pulse and all pulses lie within 10 ns of the strongest, time slices hand ILRECO exactly the hits the first version used. In such events with a slice in both detectors, the two shower lists are identical to 17 digits: 32 of 32 events. Events where a detector's strongest pulse is below the 30 MeV seed get no slice in that detector by design; the first version still built a shower there (1409 showers in 1318 detector-events, 1.4% of its showers). Over all events 96.4% of the first version's showers come back exactly and 98.2% within 2 cm.
+**The clustering itself is unchanged.** Where every good block of a detector has a single pulse and all pulses lie within 10 ns of the strongest, time slices hand ILRECO exactly the hits the first version used. In such events with a slice in both detectors, the two shower lists are identical to 17 digits: 32 of 32 events. Events where a detector's strongest pulse is below the 30 MeV seed get no slice in that detector by design; the first version still built a shower there (1409 showers in 1318 detector-events, 1.4% of its showers). Over all events 96.4% of the first version's showers come back exactly and 98.2% within 2 cm. (This check ran before the time correction, which changes only the shower times.)
 
 **Shower counts.** Time slices build showers from pile-up too, as island clustering does, but more of them:
 
@@ -291,7 +291,7 @@ First block: 1054 ± 115 π⁰ (peak 130.9 ± 0.7 MeV, width 10.1 MeV) today, 10
 |---|---:|---:|---:|---:|
 | island (default) | 2.42 | | 1.68 | |
 | ILRECO, today's rule | 2.47 | 1.24 | 2.73 | 1.77 |
-| ILRECO, time slices | 6.61 | 1.46 | 4.73 | 1.87 |
+| ILRECO, time slices | 6.61 | 1.46 | 4.73 | 1.91 |
 | ILRECO, time slices, showers above 50 MeV | 4.71 | 1.21 | 3.06 | 1.42 |
 
 </div>
@@ -304,23 +304,29 @@ The island counts come from 2000 events. 57% of the time-slice showers are below
 
 ### Full chain with DEFTAG
 
-The checks above read the ILRECO lists by tag, in jobs without tracking. With `-PDEFTAG:DECALShower=ILRECO -PDEFTAG:DFCALShower=ILRECO` in a full reconstruction, tracking, track–shower matching and the RF bunch all read ILRECO's showers. Four jobs on the first 3000 events of file 000, in the dev container:
+The checks above read the ILRECO lists by tag, in jobs without tracking. With `-PDEFTAG:DECALShower=ILRECO -PDEFTAG:DFCALShower=ILRECO` in a full reconstruction, tracking, track–shower matching and the RF bunch all read ILRECO's showers. Jobs on the first 3000 events of file 000, in the dev container, against the default reconstruction of the same events.
+
+**Shower times.** The first full-chain run showed ILRECO shower times later than island shower times for the same photon (within 2 cm, above 0.3 GeV): +1.43 ns in the crystals (90% within 0.51–2.11 ns, 2512 pairs) and +2.24 ns in the glass (1.76–2.84 ns, 2105 pairs). The island factories correct the time for the light path from the shower depth to the back of the block (`DECALShower_factory.cc:123`, `DFCALShower_factory.cc:394`), and in FCAL for an energy-dependent offset from CCDB (`:397`, table `FCAL/shower_timing_correction`). ILRECO now applies the same corrections (`ILRECO:TIME_CORRECTION`, on by default; it reads the existing tables `ECAL/ecal_parms`, `FCAL/fcal_parms` and `FCAL/shower_timing_correction`). After the correction the difference is −0.18 ns (crystals, 90% within −1.14 to 0.42 ns) and −0.10 ns (glass, −0.23 to 0.51 ns). The crystal spread remains because island ECAL showers take the time of their most energetic hit, ILRECO the energy-weighted time.
+
+**The RF bunch.** Time-based tracking takes a start time from calorimeter showers when no start counter or TOF time is available, and the bunch finder reads the matched showers, so a 2 ns later shower time can move the bunch by one period. Event by event, `DEventRFBunch` with DEFTAG against the default reconstruction:
+
+![Three panels for the 2849 events with voting tracks in both jobs: same bunch 2602 (91.3%) before the time correction and 2719 (95.4%) after; ±1 period 125 (4.4%) before and 12 (0.4%) after; 2 or more periods 122 (4.3%) before and 118 (4.1%) after.](../../../assets/ilreco-timing/F13-bunch-deftag.png)
 
 <div style="overflow-x:auto">
 
-| check | result |
-|---|---|
-| `hd_root` with `danarest`, DEFTAG, 8 threads | exit 0; 30.4 s, 1.9 GB peak memory (default reconstruction: 27.8 s, 1.8 GB) |
-| REST showers against the by-tag ILRECO lists of the same job | identical in 2731 of 2731 events (18 083 crystal, 13 538 glass showers) |
-| `DEventRFBunch` with DEFTAG against the default reconstruction, event by event | same bunch in 2612 of 2997 events; **385 (12.8%) differ**: 124 by +1 beam period, 5 by −1, 31 by 2–5, 225 by more than 5 |
-| shower time, ILRECO minus island, same photon (within 2 cm, above 0.3 GeV) | crystals +1.43 ns (90% within 0.51–2.11 ns, 2512 pairs); glass +2.24 ns (1.76–2.84 ns, 2105 pairs) |
+| check (3000 events) | without time correction | with time correction |
+|---|---|---|
+| `hd_root` with `danarest`, DEFTAG, 8 threads | exit 0; 30.4 s, 1.9 GB (default: 27.8 s, 1.8 GB) | exit 0, 1.9 GB |
+| REST showers against the by-tag ILRECO lists of the same job | identical, 2731 of 2731 events | identical, 2731 of 2731 events |
+| both jobs have voting tracks: same bunch / ±1 period / 2 or more | 2602 / 125 / 122 of 2849 | **2719 / 12 / 118** of 2849 |
+| default has no voting track (its bunch is a fallback): same / differs | 10 / 138 of 148 | 7 / 141 of 148 |
+| with a 50 MeV ILRECO shower threshold (`ILRECO:MIN_SHOWER_E=0.05`), both voting: same / ±1 / 2 or more | | 2744 / 8 / 97 of 2849 |
 
 </div>
 
-The island factories correct the shower time for the light path from the shower depth to the back of the block (`DECALShower_factory.cc:123`, `DFCALShower_factory.cc:394`), and in FCAL for an energy-dependent offset from CCDB (`:397`). ILRECO gives the energy-weighted hit time without these corrections. Time-based tracking takes a start time from calorimeter showers when no start counter or TOF time is available, and the bunch finder reads the matched showers, so a 2 ns later shower time can move the bunch by one period: that is probably the source of the one-sided +1 shifts. The 225 shifts by more than 5 periods are not traced; the longer ILRECO lists with their pile-up showers are a candidate. The photon timing cut used on this page takes its bunch from the default reconstruction and its offsets from ILRECO's own times, so it is not affected.
+The ±1-period shifts were the shower times and are gone. **Open:** in 118 events (4.1%) where both jobs have voting tracks, the bunch moves by 2 periods or more (8 ns or more). In most of them DEFTAG has more voting tracks than the default (for example one track instead of none), so a track gets a time from an ILRECO shower that it does not get from the island showers. Dropping ILRECO showers below 50 MeV, as the island factories do, removes a sixth of these events; the rest is not traced. Which of the two bunches is right in these events was not judged. The run time of the corrected job (54 s) came on a loaded machine and is not a measurement.
 
-Until this is resolved, reading the lists by tag (`event->Get(list, "ILRECO")`) leaves tracking, matching and the bunch as in the default reconstruction. Scripts: `scripts/18_deftag_fullchain.sh`, `scripts/20_fullchain_check.py`, `scripts/21_time_offset.py`.
-
+Until this is resolved, reading the lists by tag (`event->Get(list, "ILRECO")`) leaves tracking, matching and the bunch as in the default reconstruction. Scripts: `scripts/18_deftag_fullchain.sh`, `scripts/20_fullchain_check.py`, `scripts/21_time_offset.py`, `scripts/22_bunch_figure.py` (figure 13).
 
 ## Not checked
 
