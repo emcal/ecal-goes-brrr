@@ -66,6 +66,14 @@
 </div>
 <p class="sk-read">Momentum removes 4.4% (this study) and 4.0% (independent check) of proton tracks, at the lower edge. Angle removes 3.9% and 3.4%, at the upper edge; those protons have a median momentum of 0.32 GeV.</p>
 
+<h3 id="etaphotons">η direction and photon acceptance against the proton window</h3>
+<p>In γp → ηp the η and the proton share the momentum transfer: a proton at a large angle and low momentum (small −t) goes with a forward η, a proton at a small angle (large −t) with a wide-angle η. The question is whether the window selects events whose four photons (two from the η, two from its π⁰) reach the calorimeters. Each generated photon is followed in a straight line from a vertex in the target: it reaches the barrel calorimeter (BCAL, about 11—126°) when it crosses its inner surface, the forward calorimeter (ECAL crystals and FCAL lead glass, below about 11°) when it meets the block map within half a block, otherwise it misses (beam hole, backward). The π⁰ is decayed isotropically in its rest frame; no showering, conversions or energy thresholds.</p>
+<figure class="sk"><span class="who">This study, 228 000 events, generator level</span><div class="plate"><img src="./img/ETA-1-eta-angle-vs-proton.png" alt="Generated eta polar angle against generated proton polar angle and momentum, with the proton window"></div>
+<figcaption><b>ETA-1.</b> Generated η polar angle against the generated proton's polar angle (left) and momentum (right); logarithmic colour scale. Red dashed lines: the skim's window. Dotted line at 10.6°: boundary between forward calorimeter and BCAL for an η photon from the target centre. The flat band near η = 0° holds protons below about 0.1 GeV, whose direction is poorly defined near the smallest allowed −t. No generated proton has p ≥ 0.3 GeV and θ &gt; 80°, so the momentum and angle edges cut the same events from both sides.</figcaption></figure>
+<figure class="sk"><span class="who">This study, 228 000 events, generator level</span><div class="plate"><img src="./img/ETA-2-photons-by-proton-group.png" alt="Where the four photons land, by proton group and by the skim's decision"></div>
+<figcaption><b>ETA-2.</b> Share of events by where the four generated photons land. Top three rows: groups by the generated proton. Bottom two rows: the skim's own decisions on the farm rerun, kept events and events removed by the window (row 5 of SKB-1, 14 149 events).</figcaption></figure>
+<p class="sk-read">With the proton inside the window, 90% of η fly at 2.0—6.1°; with the proton below 0.3 GeV, at 0.4—1.9°. Both send their photons into the calorimeters: 99.7% of events have all four photons in the forward calorimeter or the BCAL, 99.8% of kept events and 99.6% of events removed by the window. Only protons outside the window with p ≥ 0.3 GeV (θ below 40° or p above 3 GeV, large −t, 1.0% of events) send the η above 10° (median 29.8°), with a photon missing in 6.1% of them. The window therefore does not select η photons by calorimeter acceptance; the events it removes are as well contained as the events it keeps. Of the 14 149 events it removes, 7 752 have a generated proton inside the window and fall outside only after reconstruction, 5 447 have a proton below 0.3 GeV.</p>
+
 <h3 id="time">Proton time within ±2.004 ns of the beam bunch</h3>
 <p>Photon bunches arrive every 4.008 ns. The skim projects the track time to the target and compares it with the bunch time (RF time), allowing half the bunch spacing.</p>
 <div class="pair">
@@ -140,6 +148,7 @@
 <li><b>The skim's selection.</b> The collaborator's plugin (version of 2025-11-25), copied line for line. One change: every requirement is evaluated and one line per event is written, where the original stops at the first failure and writes the event out.</li>
 <li><b>Cut flow.</b> Requirements in the skim's order, each event counted at the first one it fails, joined with the generator record (beam energy, proton momentum and angle, −t) by event number.</li>
 <li><b>Cut distributions.</b> Each variable over all events or all proton tracks, with no other cut applied.</li>
+<li><b>Photon acceptance.</b> Generated π⁰ and photons from gen.hddm, π⁰ decayed isotropically in its rest frame, vertex z drawn uniformly over the 50.2—79.7 cm cell on the beam line; BCAL inner radius 64.3 cm between z = 17 and 407 cm; forward calorimeter from the hdds block map.</li>
 <li><b>Conversion check.</b> The particle type HDGeant4 records for every drift-chamber hit, compared between rejected and kept events.</li>
 <li><b>Comparison.</b> Each sample's kept share per −t bin applied to the other's −t spectrum (a closure test).</li>
 </ol>
@@ -194,7 +203,7 @@
 <li>Numbers: <code>space-skim/proton-window/budget/</code> (README.md, numbers-rerun.json, compare-bughunt.json, budget-rerun.csv, one CSV beside each figure).</li>
 <li>Farm rerun: <code>scripts/skim/184_skim_rerun.slurm.sh</code>, array 17186133 (228 of 228 tasks, 9.0 core-hours). Per-event lines: <code>/data/halld-goes-brrr/farm/results/skim-rerun/</code>.</li>
 <li>Plugin copy (outside the repository and the public mirror): <code>/data/halld-goes-brrr/skim/proton-window/skim_mxe_evt/</code>; originals and sha256 in <code>orig/</code>.</li>
-<li>Figures: <code>scripts/skim/185</code> (SKB-1, 6, 7), <code>181</code> (SKB-2, 4), <code>182</code> (SKB-5), <code>187</code> (SKB-8 to 13), <code>186</code> (CMP-1, 2); older-software emulation <code>180</code>; conversion record <code>183</code>; page <code>188</code>.</li>
+<li>Figures: <code>scripts/skim/185</code> (SKB-1, 6, 7), <code>181</code> (SKB-2, 4), <code>182</code> (SKB-5), <code>187</code> (SKB-8 to 13), <code>186</code> (CMP-1, 2), <code>189</code> and <code>190</code> (ETA-1, 2); older-software emulation <code>180</code>; conversion record <code>183</code>; page <code>188</code>.</li>
 <li>Independent check: <code>/data/halld-goes-brrr/bughunt-loop/skim_mxe/mc-100k/</code> (per-event <code>mxe_probe.csv</code>; figures H1 to H9 and C6, C7 from its <code>cuthist.py</code> and <code>cutflow.py</code>); run 132404 <code>skim_mxe/farm-132404/</code>.</li>
 </ul>
 </details>
