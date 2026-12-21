@@ -60,6 +60,7 @@ export default defineConfig({
         {
           label: 'Detector tuning',
           items: [
+            { label: 'Calibration', slug: 'internal/calibration' },
             { label: 'Calibration explorer', slug: 'internal/calibration-explorer' },
             { label: 'Give-back: files, CCDB, code', slug: 'internal/give-back' },
             { label: 'Block calibration', slug: 'internal/block-calibration' },
