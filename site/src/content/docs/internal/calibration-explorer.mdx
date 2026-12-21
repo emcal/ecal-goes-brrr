@@ -1,0 +1,55 @@
+---
+title: Calibration explorer
+description: The forward calorimeter block by block - how far each crystal and glass block reads off under the calibration in force, per measured run range, with its errors, counts and proposed gain.
+tableOfContents: false
+---
+
+import CalibExplorer from '../../../components/CalibExplorer.astro';
+
+:::danger[Hall D internal]
+Hall D internal. Do not share outside the collaboration. Real data of the GlueX 2025-01 run period.
+:::
+
+Each square is one block of the forward calorimeter: the 1596 lead-tungstate crystals of the ECAL insert in the
+middle (2.1 cm) and the 2360 lead-glass blocks of the FCAL around them (4.0 cm). Its colour says how far the block's
+energy scale sits from where it should be under the calibration in force today: white is on target, red reads high,
+blue reads low. Choose a temperature period or a measured run range, then tap a block to see its numbers in every run
+range and the gain this program proposes for it.
+
+<CalibExplorer />
+
+## What is measured
+
+The calibration of a block is its **gain**: the number that turns the block's signal into energy. A photon that hits
+the calorimeter spreads its energy over several blocks (a **shower**). When a π⁰ meson decays into two photons, the
+mass computed from the two showers should be the known π⁰ mass, 135.0 MeV; if the blocks a shower crosses read too
+high, the mass comes out high.
+
+For every block the program fits its **energy scale s**: the factor by which the block's energies must be divided so
+that the π⁰ pairs (and, where used, Compton-scattered photons of known energy) come out right. The quantity shown is
+**(s − 1) in percent**: +3% means the block reads 3% high under the calibration in force. For a crystal the proposed
+new gain is the gain in force divided by s. For the glass the proposal also removes ring-shaped and square patterns
+across the face and keeps the overall glass level, so it is not exactly the gain in force divided by s.
+
+- **Calibration in force:** the gains of the collaboration's calibration database as of 17 December 2026, for each run.
+- **Fitted points:** s is fitted at up to two photon energies: a **π⁰ point** (photons of 1.4-2.5 GeV from π⁰ pairs)
+  and, where the block has enough of them, a **Compton point** (photons of 8-11 GeV from Compton scattering, whose
+  energy is predicted from the tagged beam photon and the recoil proton). Between the two points s is linear in the
+  logarithm of the energy; with one point it is constant. The colour uses s at the middle energy (the
+  geometric mean of the two points), which is the value the proposed gain uses.
+- **Errors:** one standard deviation, statistical. **Entries:** π⁰ pairs behind the π⁰ point; for the Compton point
+  the effective number of photons after the subtraction of accidental beam photons.
+- **No fitted point:** too few entries, or the block was masked (one crystal). Such blocks keep the gain in force. The
+  four crystal places around the beam are the beam hole; glass places under the crystal insert are not drawn.
+- **Run ranges:** each table is fitted on about 25 runs inside its run range and used for the whole range. The
+  proposed gains exist for runs 132194-132467 and 133526-133606; run 132468 and runs from 133607 on are not covered. The
+  temperature periods are the collaboration's split of the 2025-01 run period by stable ECAL temperature; this program
+  has measured tables for periods 12, 13 and 21 so far.
+
+## Not shown yet
+
+- Temperature periods without a measured table (1 to 11, 14 to 20): no data yet.
+- The result after the new gains: the same map recomputed with the proposed gains (a "before / after" switch) comes
+  when those gains have been applied to the data.
+- The π⁰ mass peak of each block (the histogram behind its number), and the gain history over the whole run period.
+- None of the proposed gains is in the collaboration's database; they have not yet passed the program's final checks.

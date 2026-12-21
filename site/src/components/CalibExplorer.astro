@@ -1,0 +1,271 @@
+---
+// Calibration explorer: the calorimeter face block by block, coloured by how far each block's pi0 energy scale sits
+// from 1 under the calibration in force, for one measured run range at a time. Data: public/calib-explorer/*.json,
+// written by scripts/calib-explorer-data.py. Everything is drawn in the browser; nothing here is fetched from outside.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<div class="cx" data-base={`${base}calib-explorer/`}>
+  <p class="cx-step">1. Temperature period of the 2025-01 run period <span class="cx-hint">(filled: measured; empty: no data yet)</span></p>
+  <div class="cx-periods" role="list"></div>
+  <p class="cx-step">2. Measured run range</p>
+  <div class="cx-ranges" role="tablist"></div>
+  <p class="cx-step">3. Detector</p>
+  <div class="cx-dets" role="tablist">
+    <button type="button" data-det="1" class="on">Crystals (ECAL)</button>
+    <button type="button" data-det="2">Lead glass (FCAL)</button>
+    <button type="button" data-det="0">Whole face</button>
+  </div>
+  <p class="cx-title"></p>
+  <div class="cx-mapwrap"><svg class="cx-map" role="img" aria-label="calorimeter face, one square per block"></svg></div>
+  <div class="cx-legend"></div>
+  <p class="cx-sum"></p>
+  <div class="cx-block" hidden></div>
+  <p class="cx-loading">Loading the block tables...</p>
+</div>
+
+<script is:inline>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  if (!root || !root.classList.contains('cx')) return;
+  const B = root.dataset.base;
+  const $ = (s) => root.querySelector(s);
+  const NS = 'http://www.w3.org/2000/svg';
+  const CLIP = 8; // colour scale ends at +-8 %
+  let ix = null, cur = null, det = 1, sel = null;
+  const cache = {};
+  const load = (n) => cache[n] || (cache[n] = fetch(`${B}range-${n}.json`).then((r) => r.json()));
+  const pct = (s) => (s - 1) * 100;
+  const f1 = (x) => (x >= 0 ? '+' : '\u2212') + Math.abs(x).toFixed(1);
+  const runs = (a, b) => (a === b ? `run ${a}` : `runs ${a}\u2013${b}`);
+
+  // diverging colour: blue = reads low, red = reads high, near white = on target
+  const lerp = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const LO = [33, 102, 172], MID = [242, 240, 235], HI = [178, 24, 43];
+  const col = (p) => {
+    const t = Math.max(-1, Math.min(1, p / CLIP));
+    const c = t < 0 ? lerp(MID, LO, -t) : lerp(MID, HI, t);
+    return `rgb(${c[0]},${c[1]},${c[2]})`;
+  };
+
+  function legend() {
+    const stops = [-CLIP, -4, 0, 4, CLIP];
+    $('.cx-legend').innerHTML =
+      `<div class="cx-bar" style="background:linear-gradient(90deg,${col(-CLIP)},${col(0)},${col(CLIP)})"></div>` +
+      `<div class="cx-ticks">${stops.map((s) => `<span>${s === 0 ? '0' : f1(s).replace('.0', '')}${s === CLIP ? '% or more' : s === -CLIP ? '% or less' : '%'}</span>`).join('')}</div>` +
+      `<div class="cx-keys"><span><i class="cx-sw" style="background:${col(-5)}"></i>reads low</span>` +
+      `<span><i class="cx-sw" style="background:${col(5)}"></i>reads high</span>` +
+      `<span><i class="cx-sw cx-none"></i>no fitted point</span></div>`;
+  }
+
+  function periods() {
+    const box = $('.cx-periods');
+    box.innerHTML = '';
+    for (const p of ix.periods) {
+      const has = ix.ranges.filter((r) => r.periods.includes(p.n));
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cx-per' + (has.length ? ' has' : '');
+      b.textContent = p.n;
+      b.title = `period ${p.n}: ${p.dates}, ${p.last ? runs(p.first, p.last) : `runs ${p.first}\u2013`}` + (has.length ? '' : ' (no data yet)');
+      b.addEventListener('click', () => {
+        if (has.length) pick(has[0].name);
+        else $('.cx-title').textContent = `Temperature period ${p.n} (${p.dates}, ${p.last ? runs(p.first, p.last) : `runs from ${p.first}`}): no data yet.`;
+      });
+      b.dataset.n = p.n;
+      box.appendChild(b);
+    }
+  }
+
+  function rangeButtons() {
+    const box = $('.cx-ranges');
+    box.innerHTML = '';
+    for (const r of ix.ranges) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.dataset.r = r.name;
+      b.innerHTML = `${runs(r.first, r.last)}<small>period ${r.periods.join(' and ')}</small>`;
+      b.addEventListener('click', () => pick(r.name));
+      box.appendChild(b);
+    }
+  }
+
+  async function pick(name) {
+    root.querySelectorAll('.cx-ranges button').forEach((b) => b.classList.toggle('on', b.dataset.r === name));
+    const meta = ix.ranges.find((r) => r.name === name);
+    root.querySelectorAll('.cx-per').forEach((b) => b.classList.toggle('on', meta.periods.includes(+b.dataset.n)));
+    cur = await load(name);
+    draw();
+    if (sel !== null) showBlock(sel);
+  }
+
+  function draw() {
+    const svg = $('.cx-map');
+    svg.innerHTML = '';
+    const idx = ix.blocks.map((b, i) => i).filter((i) => det === 0 || ix.blocks[i][0] === det);
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const i of idx) {
+      const [, , , x, y, s] = ix.blocks[i];
+      x0 = Math.min(x0, x - s / 2); x1 = Math.max(x1, x + s / 2); y0 = Math.min(y0, y - s / 2); y1 = Math.max(y1, y + s / 2);
+    }
+    const pad = 1;
+    svg.setAttribute('viewBox', `${x0 - pad} ${-y1 - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}`);
+    const frag = document.createDocumentFragment();
+    const vals = { 1: [], 2: [] };
+    for (const i of idx) {
+      const [d, , , x, y, s] = ix.blocks[i];
+      const r = document.createElementNS(NS, 'rect');
+      const g = s * 0.94;
+      r.setAttribute('x', x - g / 2); r.setAttribute('y', -y - g / 2);
+      r.setAttribute('width', g); r.setAttribute('height', g);
+      const v = cur.s[i];
+      if (v === null) r.setAttribute('class', 'none');
+      else { r.setAttribute('fill', col(pct(v))); vals[d].push(pct(v)); }
+      r.dataset.i = i;
+      frag.appendChild(r);
+    }
+    svg.appendChild(frag);
+    // the beam: a small cross at the centre
+    const c = document.createElementNS(NS, 'path');
+    c.setAttribute('d', 'M-1.5 0H1.5M0 -1.5V1.5'); c.setAttribute('class', 'beam');
+    svg.appendChild(c);
+    if (sel !== null) mark(sel);
+    summary(vals);
+  }
+
+  const q = (a, f) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(f * s.length))]; };
+  function summary(vals) {
+    const meta = ix.ranges.find((r) => r.name === cur.name);
+    const name = { 1: 'crystals', 2: 'glass blocks' };
+    const parts = [];
+    let title = '';
+    for (const d of det === 0 ? [1, 2] : [det]) {
+      const v = vals[d];
+      const total = ix.blocks.filter((b) => b[0] === d).length;
+      if (!v.length) continue;
+      const off = v.filter((x) => Math.abs(x) > 2).length;
+      parts.push(`${name[d]}: ${v.length} of ${total} with a fitted point; median ${f1(q(v, 0.5))}%, middle two thirds ${f1(q(v, 1 / 6))}% to ${f1(q(v, 5 / 6))}%; ${off} read more than 2% off`);
+      if (!title) title = `${off} of ${v.length} ${name[d]} read more than 2% off under the calibration in force`;
+    }
+    $('.cx-title').textContent = `${title} (${runs(meta.first, meta.last)})`;
+    $('.cx-sum').innerHTML = parts.join('<br>') +
+      `<br><span class="cx-hint">Fitted on ${meta.fit_runs} runs between ${meta.fit_first} and ${meta.fit_last}; calibration in force: ${ix.snapshot}. Tap a block for its numbers.</span>`;
+  }
+
+  function mark(i) {
+    root.querySelectorAll('.cx-map rect.sel').forEach((r) => r.classList.remove('sel'));
+    const r = root.querySelector(`.cx-map rect[data-i="${i}"]`);
+    if (r) { r.classList.add('sel'); r.parentNode.appendChild(r); }
+  }
+
+  async function showBlock(i) {
+    sel = i; mark(i);
+    const [d, row, colm, x, y] = ix.blocks[i];
+    const all = await Promise.all(ix.ranges.map((r) => load(r.name)));
+    const rows = all.map((t) => {
+      const s = t.s[i];
+      const pts = s === null ? 'no fitted point' :
+        `\u03c0\u2070 point ${f1(pct(t.slo[i]))} \u00b1 ${(t.dlo[i] * 100).toFixed(1)}% at ${t.elo[i]} GeV` +
+        (t.shi[i] !== null ? `; Compton point ${f1(pct(t.shi[i]))} \u00b1 ${(t.dhi[i] * 100).toFixed(1)}% at ${t.ehi[i]} GeV` : '');
+      const gains = t.sets.map((g) => g.old[i] === null ? '' :
+        `${runs(g.first, g.last)}: ${g.old[i].toFixed(4)} \u2192 ${g.new[i] === null ? 'not in the package' : g.new[i].toFixed(4)}`).filter(Boolean).join('<br>');
+      return `<div class="cx-card${t.name === cur.name ? ' on' : ''}"><p class="cx-cr">${runs(t.first, t.last)}` +
+        `<b>${s === null ? 'no fitted point' : f1(pct(s)) + '% at the middle energy'}</b></p>` +
+        (s === null ? '' : `<p>Fitted points: ${pts}<br>Entries: ${t.nlo[i] ?? '\u2013'} \u03c0\u2070 pairs${t.nhi[i] ? ', ' + t.nhi[i] + ' Compton photons (effective)' : ''}</p>`) +
+        `<p>Gain in force \u2192 proposed gain:<br>${gains || '\u2013'}</p></div>`;
+    }).join('');
+    $('.cx-block').hidden = false;
+    $('.cx-block').innerHTML =
+      `<p class="cx-bt">${d === 1 ? 'Crystal' : 'Glass block'} row ${row}, column ${colm} <span class="cx-hint">(x ${x.toFixed(1)} cm, y ${y.toFixed(1)} cm from the beam)</span></p>` +
+      chart(all, i) +
+      `<div class="cx-cards">${rows}</div><p class="cx-hint">Errors: one standard deviation, statistical.</p>`;
+  }
+
+  // the block's offset in every measured run range, with its error bar; the line at 0 is the target
+  function chart(all, i) {
+    const W = 320, H = 130, L = 44, R = 10, T = 12, Bm = 30;
+    const pts = all.map((t, k) => ({ k, v: t.s[i] === null ? null : pct(t.s[i]), e: t.dlo[i] === null ? 0 : t.dlo[i] * 100, t }));
+    const ok = pts.filter((p) => p.v !== null);
+    if (!ok.length) return '<p class="cx-hint">No fitted point in any run range.</p>';
+    let lo = Math.min(-2, ...ok.map((p) => p.v - p.e)), hi = Math.max(2, ...ok.map((p) => p.v + p.e));
+    const span = hi - lo; lo -= span * 0.1; hi += span * 0.1;
+    const X = (k) => L + (k + 0.5) * (W - L - R) / all.length, Y = (v) => T + (hi - v) * (H - T - Bm) / (hi - lo);
+    let g = `<line x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}" class="zero"/><text x="${W - R}" y="${Y(0) - 3}" class="lab" text-anchor="end">on target</text>`;
+    for (const v of [lo, (lo + hi) / 2, hi]) g += `<text x="${L - 4}" y="${Y(v) + 4}" class="lab" text-anchor="end">${f1(v)}</text>`;
+    for (const p of pts) {
+      g += `<text x="${X(p.k)}" y="${H - Bm + 14}" class="lab" text-anchor="middle">${p.t.first}</text>`;
+      g += `<text x="${X(p.k)}" y="${H - Bm + 26}" class="lab" text-anchor="middle">\u2013${String(p.t.last).slice(-3)}</text>`;
+      if (p.v === null) { g += `<text x="${X(p.k)}" y="${Y(0) - 6}" class="lab" text-anchor="middle">none</text>`; continue; }
+      g += `<line x1="${X(p.k)}" x2="${X(p.k)}" y1="${Y(p.v - p.e)}" y2="${Y(p.v + p.e)}" class="err"/>`;
+      g += `<circle cx="${X(p.k)}" cy="${Y(p.v)}" r="4" fill="${col(p.v)}" class="pt"/>`;
+      g += `<text x="${X(p.k) + 7}" y="${Y(p.v) + 4}" class="val">${f1(p.v)}%</text>`;
+    }
+    return `<p class="cx-ct">How far this block reads off (%), per measured run range</p><svg class="cx-chart" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  }
+
+  root.querySelector('.cx-map').addEventListener('click', (e) => {
+    const r = e.target.closest('rect');
+    if (r) showBlock(+r.dataset.i);
+  });
+  root.querySelectorAll('.cx-dets button').forEach((b) => b.addEventListener('click', () => {
+    root.querySelectorAll('.cx-dets button').forEach((x) => x.classList.toggle('on', x === b));
+    det = +b.dataset.det;
+    if (cur) draw();
+  }));
+
+  fetch(`${B}index.json`).then((r) => r.json()).then((d) => {
+    ix = d;
+    $('.cx-loading').remove();
+    legend(); periods(); rangeButtons();
+    pick(ix.ranges[0].name);
+  }).catch(() => { $('.cx-loading').textContent = 'The block tables could not be loaded.'; });
+})();
+</script>
+
+<style is:global>
+  /* global: most of these elements are made by the script, so they carry no scoped-style mark; every rule starts with .cx */
+  .cx { margin: 1rem 0 2rem; }
+  .cx-step { font-weight: 600; margin: 1rem 0 0.4rem; color: var(--sl-color-white); }
+  .cx-hint { font-weight: 400; color: var(--sl-color-gray-3); font-size: 0.9em; }
+  .cx-periods > *, .cx-ranges > *, .cx-dets > *, .cx-legend *, .cx-cards > * { margin-top: 0; }
+  .cx-periods { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+  .cx-per { width: 2.1rem; height: 2.1rem; border-radius: 6px; border: 1px solid var(--sl-color-gray-5); background: transparent;
+    color: var(--sl-color-gray-3); font: inherit; font-size: 0.85rem; cursor: pointer; padding: 0; }
+  .cx-per.has { background: var(--sl-color-accent-low); border-color: var(--sl-color-accent); color: var(--sl-color-white); font-weight: 600; }
+  .cx-per.on { outline: 2px solid var(--sl-color-text-accent); outline-offset: 1px; }
+  .cx-ranges, .cx-dets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+  .cx-ranges button, .cx-dets button { font: inherit; font-size: 0.9rem; padding: 0.35rem 0.7rem; border-radius: 6px; cursor: pointer;
+    border: 1px solid var(--sl-color-gray-5); background: transparent; color: var(--sl-color-gray-2); text-align: left; line-height: 1.25; }
+  .cx-ranges button small { display: block; font-size: 0.75rem; color: var(--sl-color-gray-3); }
+  .cx-ranges button.on, .cx-dets button.on { border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); color: var(--sl-color-white); }
+  .cx-title { font-weight: 600; font-size: 1.05rem; margin: 1.25rem 0 0.5rem; color: var(--sl-color-white); }
+  .cx-mapwrap { max-width: 34rem; margin: 0; }
+  .cx-map { width: 100%; height: auto; display: block; }
+  .cx-map rect { cursor: pointer; }
+  .cx-map rect.none { fill: var(--sl-color-gray-6); stroke: var(--sl-color-gray-5); stroke-width: 0.15; }
+  .cx-map rect.sel { stroke: var(--sl-color-white); stroke-width: 0.6; }
+  .cx-map .beam { stroke: var(--sl-color-gray-3); stroke-width: 0.3; }
+  .cx-legend { max-width: 34rem; margin: 0.5rem 0 0; font-size: 0.8rem; color: var(--sl-color-gray-3); }
+  .cx-bar { height: 10px; border-radius: 3px; }
+  .cx-ticks { display: flex; justify-content: space-between; margin-top: 2px; }
+  .cx-keys { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 0.35rem; }
+  .cx-sw { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -0.1rem; margin-right: 0.3rem; }
+  .cx-sw.cx-none { background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-gray-5); }
+  .cx-sum { font-size: 0.95rem; margin-top: 0.75rem; }
+  .cx-block { border-top: 1px solid var(--sl-color-gray-5); margin-top: 1rem; padding-top: 0.75rem; }
+  .cx-bt { font-weight: 600; color: var(--sl-color-white); margin: 0; }
+  .cx-ct { font-size: 0.9rem; margin: 0.6rem 0 0; color: var(--sl-color-gray-2); }
+  .cx-chart { width: 100%; max-width: 26rem; height: auto; display: block; }
+  .cx-chart .zero { stroke: var(--sl-color-gray-3); stroke-dasharray: 3 3; }
+  .cx-chart .err { stroke: var(--sl-color-gray-2); stroke-width: 1.5; }
+  .cx-chart .pt { stroke: var(--sl-color-gray-1); stroke-width: 1; }
+  .cx-chart .lab { fill: var(--sl-color-gray-3); font-size: 10px; }
+  .cx-chart .val { fill: var(--sl-color-gray-1); font-size: 11px; }
+  .cx-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.6rem; margin-top: 0.75rem; }
+  .cx-card { border: 1px solid var(--sl-color-gray-5); border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 0.9rem; }
+  .cx-card.on { border-color: var(--sl-color-accent); background: var(--sl-color-accent-low); }
+  .cx-card p { margin: 0.3rem 0 0; }
+  .cx-cr { color: var(--sl-color-gray-3); }
+  .cx-cr b { display: block; color: var(--sl-color-white); font-size: 1rem; }
+  .cx-loading { color: var(--sl-color-gray-3); }
+</style>
