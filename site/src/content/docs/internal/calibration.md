@@ -19,7 +19,7 @@ tableOfContents:
 <dt>What they do</dt>
 <dd>Against the database as it stands, on the 96 fit runs, package 1 narrows the crystal Compton-scattering distribution from 3.10% to 2.14% (−31%), the crystal π⁰ peak from 2.94% to 2.40% of its position (−18%) and the glass π⁰ peak from 5.99% to 5.56% (−7%), and moves the crystal π⁰ peak from 138.35 MeV to the π⁰ mass. These runs were used in the fit; on 11 runs that no fit saw, the first block correction narrows the Compton-scattering energy distribution in the crystals from 3.15% to 2.31% (−27%), the π⁰ peak from 6.54 to 6.00 MeV (−8%) and the η peak, never used in any fit, from 21.48 to 19.78 MeV (−8%). Every one of the 13 comparison runs narrows. The pipeline that makes these constants automatically (package 1) gives the same result as the hand-made constants on 13 held-out runs: every measured line within its limit.</dd>
 <dt>What is open</dt>
-<dd>Package 1 against the database as it stands has not been measured on the held-out runs (that would be a second read of them; the user decides). Nothing here is loaded into the collaboration's calibration database. Five glass blocks with a π⁰ peak 28-47 MeV low are not corrected (they are listed). Of the 1662 production runs of 2025-01, the collaboration has reconstructed 209; package 1 covers 208 of them.</dd>
+<dd>Package 1 against the database as it stands has not been measured on the held-out runs (that would be a second read of them; the user decides). How the pipeline was run, its limits and what it still lacks: [Calibration pipeline, 2025-01](../calibration-pipeline/). Nothing here is loaded into the collaboration's calibration database. Five glass blocks with a π⁰ peak 28-47 MeV low are not corrected (they are listed). Of the 1662 production runs of 2025-01, the collaboration has reconstructed 209; package 1 covers 208 of them.</dd>
 </dl>
 
 </div>
@@ -301,6 +301,8 @@ The crystal π⁰ peak of the database as it stands sits 2.5% high (138.35 MeV);
 
 The hand-made package gives the same changes within these errors (crystal Compton width −0.962, crystal π⁰ −0.536, glass π⁰ −0.445 point), as the held-out score found.
 
+**Where the narrowing comes from.** A package changes two things: the per-block gains and one factor on the crystal energy curve (the level). A control on the hand-made package took its block gains without the level and compared them with the database as it stands and with the full package, on the same 96 fit runs (50 resamplings of the runs). The block gains alone narrow the crystal Compton width by 0.963 ± 0.011 point and the crystal π⁰ width over position by 0.536 ± 0.008 point; adding the level changes them by +0.001 ± 0.001 and +0.000 ± 0.001 point while it moves the crystal π⁰ peak from 138.08 to 135.02 MeV. The narrowing is the block gains'; the level sets the scale. The same rows with the share term and with the older August reconstruction are on the [Calibration pipeline](../calibration-pipeline/#five-calibrations-on-the-same-96-fit-runs) page.
+
 ### On runs no fit saw: the block correction
 
 These numbers are from the first block correction (December 10; one table for all runs, fitted on the 97 fit runs), applied to the 13 comparison runs that the fit never saw. "Before" is the earlier pass. The same photons and the same pairs enter before and after.
@@ -388,7 +390,7 @@ Package 1 measures the same on the held-out runs as on the fit runs, so the impr
 - **Glass coverage.** 1300-1526 of the 2360 glass positions get a fitted value; the outer blocks see too few photons and keep their gain. Glass blocks under the insert (max(|x|, |y|) < 41.8 cm) have no data.
 - **Run coverage.** Of the 1662 production runs of 2025-01, the collaboration has reconstructed 209 (the skim); package 1 covers 208 of them (not run 132468, which has a gain set of its own in the database). The other 1453 runs have no reconstruction to fit or check.
 - **Nothing is calibrated per run.** One table holds for its run range; the per-run scales of the database stay as they are. Per-crystal Compton medians move from run to run by 0.43%, against 2.06% from crystal to crystal (earlier pass).
-- **ILRECO.** The constants of the program's island reconstruction (ILRECO) for package 1 are fitted and held until their closure test (running).
+- **ILRECO.** The energy curve of the program's island reconstruction (ILRECO) for package 1 is fitted and closed on four of five checks; at the edge between crystals and glass it differs from the default by +1.19%, where simulation shows the default 2.0 ± 0.7% low. It went to the ILRECO work as a candidate ([Calibration pipeline](../calibration-pipeline/#ilreco-calibration-file)).
 
 ![Run coverage of the 2025-01 run period by the constants](../../../assets/calibration/COV-1-coverage.png)
 
