@@ -180,12 +180,12 @@ The 1596 lead-tungstate crystals of the inner insert. The numbers of the section
 <div class="tw">
 <table>
 <caption>ECAL crystals: the database as it stands → package 1 on the 96 fit runs (in sample), and package 1 on the 13 held-out runs (out of sample). π⁰ photons 0.5-4 GeV, one fit each; errors of the change from 200 resamplings of the runs.</caption>
-<thead><tr><th>Reaction and measurement</th><th class="r">database as it stands → package 1, fit runs</th><th class="r">change</th><th class="r">in errors</th><th class="r">package 1, held-out runs</th></tr></thead>
+<thead><tr><th>Reaction and measurement</th><th class="r">database as it stands, fit runs</th><th class="r">package 1, fit runs</th><th class="r">change</th><th class="r">in errors</th><th class="r">package 1, held-out runs</th></tr></thead>
 <tbody>
-<tr><td>γp → γp: relative width of E/E_miss</td><td class="r"><span class="b">3.10%</span> → <span class="a">2.14%</span></td><td class="r">−31% (−0.964 ± 0.013 point)</td><td class="r">75</td><td class="r">2.11%</td></tr>
-<tr><td>π⁰ → γγ: width / position</td><td class="r"><span class="b">2.94%</span> → <span class="a">2.40%</span></td><td class="r">−18% (−0.542 ± 0.009 point)</td><td class="r">63</td><td class="r">2.40%</td></tr>
-<tr><td>π⁰ → γγ: peak position (π⁰ mass 134.977 MeV)</td><td class="r"><span class="b">138.35 MeV</span> → <span class="a">135.00 MeV</span></td><td class="r">−2.4% (−3.35 ± 0.01 MeV)</td><td class="r"></td><td class="r">134.96 MeV</td></tr>
-<tr><td>γp → γp: median of E/E_miss</td><td class="r"><span class="b">1.010</span> → <span class="a">0.988</span></td><td class="r">set by the level factor</td><td class="r"></td><td class="r">0.986</td></tr>
+<tr><td>γp → γp: relative width of E/E_miss</td><td class="r"><span class="b">3.10%</span></td><td class="r"><span class="a">2.14%</span></td><td class="r">−31% (−0.964 ± 0.013 point)</td><td class="r">75</td><td class="r">2.11%</td></tr>
+<tr><td>π⁰ → γγ: width / position</td><td class="r"><span class="b">2.94%</span></td><td class="r"><span class="a">2.40%</span></td><td class="r">−18% (−0.542 ± 0.009 point)</td><td class="r">63</td><td class="r">2.40%</td></tr>
+<tr><td>π⁰ → γγ: peak position (π⁰ mass 134.977 MeV)</td><td class="r"><span class="b">138.35 MeV</span></td><td class="r"><span class="a">135.00 MeV</span></td><td class="r">−2.4% (−3.35 ± 0.01 MeV)</td><td class="r"></td><td class="r">134.96 MeV</td></tr>
+<tr><td>γp → γp: median of E/E_miss</td><td class="r"><span class="b">1.010</span></td><td class="r"><span class="a">0.988</span></td><td class="r">set by the level factor</td><td class="r"></td><td class="r">0.986</td></tr>
 </tbody>
 </table>
 </div>
@@ -204,12 +204,12 @@ The lead-glass blocks around the insert. The numbers of the sections above, gath
 <div class="tw">
 <table>
 <caption>FCAL lead glass: the database as it stands → package 1 on the 96 fit runs (in sample), and package 1 on the 13 held-out runs (out of sample). π⁰ photons 0.5-4 GeV, one fit each; errors of the change from 200 resamplings of the runs.</caption>
-<thead><tr><th>Reaction and measurement</th><th class="r">database as it stands → package 1, fit runs</th><th class="r">change</th><th class="r">in errors</th><th class="r">package 1, held-out runs</th></tr></thead>
+<thead><tr><th>Reaction and measurement</th><th class="r">database as it stands, fit runs</th><th class="r">package 1, fit runs</th><th class="r">change</th><th class="r">in errors</th><th class="r">package 1, held-out runs</th></tr></thead>
 <tbody>
-<tr><td>γp → γp: relative width of E/E_miss</td><td class="r"><span class="b">5.35%</span> → <span class="a">4.74%</span></td><td class="r">−11% (−0.610 ± 0.029 point)</td><td class="r">21</td><td class="r">4.87%</td></tr>
-<tr><td>π⁰ → γγ: width / position</td><td class="r"><span class="b">5.99%</span> → <span class="a">5.56%</span></td><td class="r">−7% (−0.440 ± 0.005 point)</td><td class="r">83</td><td class="r">5.56%</td></tr>
-<tr><td>π⁰ → γγ: peak position (π⁰ mass 134.977 MeV)</td><td class="r"><span class="b">135.35 MeV</span> → <span class="a">135.44 MeV</span></td><td class="r">level held</td><td class="r"></td><td class="r">135.84 MeV</td></tr>
-<tr><td>γp → γp: median of E/E_miss</td><td class="r"><span class="b">0.9694</span> → <span class="a">0.9693</span></td><td class="r">−0.0001 ± 0.0003</td><td class="r">0.3</td><td class="r">0.9658</td></tr>
+<tr><td>γp → γp: relative width of E/E_miss</td><td class="r"><span class="b">5.35%</span></td><td class="r"><span class="a">4.74%</span></td><td class="r">−11% (−0.610 ± 0.029 point)</td><td class="r">21</td><td class="r">4.87%</td></tr>
+<tr><td>π⁰ → γγ: width / position</td><td class="r"><span class="b">5.99%</span></td><td class="r"><span class="a">5.56%</span></td><td class="r">−7% (−0.440 ± 0.005 point)</td><td class="r">83</td><td class="r">5.56%</td></tr>
+<tr><td>π⁰ → γγ: peak position (π⁰ mass 134.977 MeV)</td><td class="r"><span class="b">135.35 MeV</span></td><td class="r"><span class="a">135.44 MeV</span></td><td class="r">level held</td><td class="r"></td><td class="r">135.84 MeV</td></tr>
+<tr><td>γp → γp: median of E/E_miss</td><td class="r"><span class="b">0.9694</span></td><td class="r"><span class="a">0.9693</span></td><td class="r">−0.0001 ± 0.0003</td><td class="r">0.3</td><td class="r">0.9658</td></tr>
 </tbody>
 </table>
 </div>
