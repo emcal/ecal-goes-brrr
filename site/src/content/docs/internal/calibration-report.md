@@ -1,5 +1,5 @@
 ---
-title: Calibration report, 9 December
+title: Calibration, first report (9 December)
 description: "Block by block, run by run and inside one run: the π⁰ peak, the database's per-run energy scales and the shower energy corrections in data and simulation, as of 9 December 2026."
 tableOfContents:
   maxHeadingLevel: 3
@@ -8,7 +8,7 @@ tableOfContents:
 
 *The program's calibration report of 9 December 2026, carried here as it stood. The block-by-block correction that followed is on the page on block calibration.*
 
-*Note, 18 December:* since 17 December the program reconstructs 2025-01 on the live calibration database (snapshot of 17 December), no longer on the two repaired copies read at 30 November. Several items of the further calibration work below have since been done: the block tables and the joint fit (page [Block calibration](../block-calibration/)), the crystal energy curve and new glass gains ([Give-back](../give-back/)), the glass per-run scale term (there, as a candidate). The Calibration Faults page named below is not carried on this site.
+*Note, 18 December:* since 17 December the program reconstructs 2025-01 on the live calibration database (snapshot of 17 December), no longer on the two repaired copies read at 30 November. Several items of the further calibration work below have since been done: the block tables and the joint fit (page [Calibration, early report](../block-calibration/)), the crystal energy curve and new glass gains ([Give-back](../give-back/)), the glass per-run scale term (there, as a candidate). The Calibration Faults page named below is not carried on this site.
 
 <style>
 .sl-markdown-content .r-calibration-report {--bg:#f7f8f6;--fg:#1d2326;--muted:#59646b;--line:#d6dbd8;--plate:#ffffff;--acc:#1f5aa6;--warn-bg:#fbeee6;--warn-fg:#7a2f12;--code:#eef0ee}

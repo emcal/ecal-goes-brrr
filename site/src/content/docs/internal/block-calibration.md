@@ -1,5 +1,5 @@
 ---
-title: Block calibration
+title: Calibration, early report (10 December)
 description: Correcting the block-to-block energy scale of the GlueX forward calorimeter with Compton scattering and pi0 decays, real data of the 2025-01 run period (Hall D internal).
 tableOfContents:
   maxHeadingLevel: 3

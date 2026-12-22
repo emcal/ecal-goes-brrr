@@ -10,6 +10,11 @@ export default defineConfig({
   site: process.env.SITE_URL,
   base,
   trailingSlash: 'always',
+  // Renamed pages keep their old address working.
+  redirects: {
+    // The destination needs the base path written out: Astro does not add it to redirect targets.
+    '/internal/calibration-pipeline/': `${base.replace(/\/$/, '')}/internal/calibration-automation/`,
+  },
   integrations: [
     starlight({
       title: 'ecal goes brrr',
@@ -62,15 +67,21 @@ export default defineConfig({
           items: [
             { label: 'Calibration', slug: 'internal/calibration' },
             { label: 'Calibration explorer', slug: 'internal/calibration-explorer' },
-            { label: 'Calibration pipeline, 2025-01', slug: 'internal/calibration-pipeline' },
+            { label: 'Calibration automation', slug: 'internal/calibration-automation' },
             { label: 'Give-back: files, CCDB, code', slug: 'internal/give-back' },
-            { label: 'Block calibration', slug: 'internal/block-calibration' },
             { label: 'Crystal energy corrections (ECAL)', slug: 'internal/energy-ecal' },
             { label: 'Lead-glass energy corrections (FCAL)', slug: 'internal/energy-fcal' },
             { label: 'Low-energy Compton scattering', slug: 'internal/low-energy-compton' },
             { label: 'Default and Somov, 11 December', slug: 'internal/energy-corrections' },
             { label: 'Simulation tuning', slug: 'internal/simulation-against-data' },
-            { label: 'Prior calibration report', slug: 'internal/calibration-report' },
+            {
+              label: 'Earlier reports',
+              collapsed: true,
+              items: [
+                { label: 'Calibration, early report (10 December)', slug: 'internal/block-calibration' },
+                { label: 'Calibration, first report (9 December)', slug: 'internal/calibration-report' },
+              ],
+            },
           ],
         },
         {

@@ -1,5 +1,5 @@
 ---
-title: Calibration pipeline, 2025-01
+title: Calibration automation
 description: The calibration rebuilt as a script pipeline and run for the 2025-01 run period on the live database; how its package compares with the hand-made one and with the database as it stands, and what is still missing.
 tableOfContents:
   maxHeadingLevel: 3
@@ -66,7 +66,7 @@ A stage starts when the stage before it has passed its check, written down befor
 
 **Closure.** On four fit runs, the loaded package and the program's chain agree shower by shower: crystal median residual at most 0.016%, spread (IQR) at most 0.22%, glass 0.000%, 98.9-99.4% of showers matched. 7-8% of glass showers and 20-25% of crystal showers differ by more than 1 MeV; for crystal showers of several GeV that is inside the 0.22% spread.
 
-## On runs no fit saw: package 1 against the hand-made package
+## Automated constants against hand-made constants, on runs no fit saw
 
 **How to read.** Three lines decide: the crystal Compton relative width, and the π⁰ width over position in crystals and in glass. Five guards must hold: the π⁰ peak positions in crystals and glass, the Compton medians in crystals and glass, and the change of the crystal Compton width between early and late runs. Each line is the change from the hand-made package to package 1 (positive is worse), compared with a limit fixed in advance. Its noise comes from 400 sets of fit runs sized like the held-out set. Both packages are measured on the same reconstruction and the same 13 runs.
 

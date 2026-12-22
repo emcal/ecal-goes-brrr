@@ -19,12 +19,12 @@ tableOfContents:
 <dt>What they do</dt>
 <dd>Against the database as it stands, on the 96 fit runs, package 1 narrows the crystal Compton-scattering distribution from 3.10% to 2.14% (−31%), the crystal π⁰ peak from 2.94% to 2.40% of its position (−18%) and the glass π⁰ peak from 5.99% to 5.56% (−7%), and moves the crystal π⁰ peak from 138.35 MeV to the π⁰ mass. These runs were used in the fit; on 11 runs that no fit saw, the first block correction narrows the Compton-scattering energy distribution in the crystals from 3.15% to 2.31% (−27%), the π⁰ peak from 6.54 to 6.00 MeV (−8%) and the η peak, never used in any fit, from 21.48 to 19.78 MeV (−8%). Every one of the 13 comparison runs narrows. The pipeline that makes these constants automatically (package 1) gives the same result as the hand-made constants on 13 held-out runs: every measured line within its limit.</dd>
 <dt>What is open</dt>
-<dd>Package 1 against the database as it stands has not been measured on the held-out runs (that would be a second read of them; the user decides). How the pipeline was run, its limits and what it still lacks: [Calibration pipeline, 2025-01](../calibration-pipeline/). Nothing here is loaded into the collaboration's calibration database. Five glass blocks with a π⁰ peak 28-47 MeV low are not corrected (they are listed). Of the 1662 production runs of 2025-01, the collaboration has reconstructed 209; package 1 covers 208 of them.</dd>
+<dd>Package 1 against the database as it stands has not been measured on the held-out runs (that would be a second read of them; the user decides). How the pipeline was run, its limits and what it still lacks: [Calibration automation](../calibration-automation/). Nothing here is loaded into the collaboration's calibration database. Five glass blocks with a π⁰ peak 28-47 MeV low are not corrected (they are listed). Of the 1662 production runs of 2025-01, the collaboration has reconstructed 209; package 1 covers 208 of them.</dd>
 </dl>
 
 </div>
 
-The [calibration explorer](../calibration-explorer/) shows every block's numbers and the distributions its fit used. Earlier pages carry the full history: [Block calibration](../block-calibration/), [Crystal energy corrections](../energy-ecal/), [Lead-glass energy corrections](../energy-fcal/), [Give-back](../give-back/).
+The [calibration explorer](../calibration-explorer/) shows every block's numbers and the distributions its fit used. Earlier pages carry the full history: [Calibration, early report](../block-calibration/), [Crystal energy corrections](../energy-ecal/), [Lead-glass energy corrections](../energy-fcal/), [Give-back](../give-back/).
 
 ## Four sets of constants on this page
 
@@ -43,7 +43,183 @@ Every comparison on this page names which constants it compares. There are four,
 </table>
 </div>
 
-## 1. What is calibrated
+## 1. Results
+
+This chapter comes first because it shows why the calibration was made. How the constants are made follows in sections 2-8, where the terms used here (Compton scattering, π⁰ → γγ, run ranges, the per-block table, the level) are explained. After the three comparisons, the results are gathered by detector: [ECAL, the crystals](#ecal-lead-tungstate-crystals) and [FCAL, the lead glass](#fcal-lead-glass-blocks).
+
+<a id="against-the-database-as-it-stands"></a>
+
+### Against the database as it stands
+
+**How far blocks are off today.** Under the database as it stands, the block scales fitted on the 97 fit runs spread by 3.1-3.5% rms in the crystals and 6.1-6.7% in the glass; 677-767 crystals and 745-849 glass blocks per run range read more than 2% off. The statistical error of one block is 0.3% (crystals) and 0.6% (glass), so in the crystals the spread is the detector's, not the fit's; Figure CAL-2 in section 5 shows that two independent reactions see the same crystal pattern. In the glass, neighbouring blocks often carry offsets of opposite sign (for example +10.2% next to −31%) that largely cancel in a shower's energy, so the glass spread overstates what a photon sees; for the glass the measure that counts is the narrower π⁰ peak below.
+
+![Histograms of block offsets under the database as it stands, crystals and glass, four run ranges](../../../assets/calibration/CAL-1-offsets.png)
+
+<p class="figcap"><b>Under the database as it stands, blocks read off by 3.1-3.5% (crystals) and 6.1-6.7% (glass) rms.</b> Each histogram: (s − 1) at the middle energy for every block with a fitted point, one run range per column. Grey band: ± the median statistical error of one block. In the glass, offsets of opposite sign in neighbouring blocks cancel in part within a shower. The same numbers per block are in the calibration explorer.</p>
+
+<!-- L0-RESULT -->
+**The full chain against the database as it stands.** The 96 fit runs were reconstructed once with the database as it stands. The same showers were then measured twice: with the energies as the database gives them, and with package 1 applied (new block gains through the fitted tables, the crystal level factor 0.976498, the glass construction). Each version selects its own photons and pairs on its own energies; the counts differ by under 2%. The tables were fitted on these runs, so this is an in-sample measurement; the out-of-sample evidence follows in the next two sections and shows changes of the same size.
+
+<div class="tw">
+<table>
+<caption>The database as it stands → package 1, 96 fit runs, the collaboration's reconstruction (fit errors below 0.01 MeV and 0.01 point; errors from the run-to-run scatter in the next table)</caption>
+<thead><tr><th>Reaction and measurement</th><th class="r">database as it stands → package 1</th><th class="r">change</th><th class="r">sample</th></tr></thead>
+<tbody>
+<tr><td>γp → γp, crystals: relative width of E/E_miss</td><td class="r"><span class="b">3.10%</span> → <span class="a">2.14%</span></td><td class="r">−31%</td><td class="r">607 700 net photons</td></tr>
+<tr><td>γp → γp, lead glass: relative width of E/E_miss</td><td class="r"><span class="b">5.35%</span> → <span class="a">4.74%</span></td><td class="r">−11%</td><td class="r">45 900 net photons</td></tr>
+<tr><td>π⁰ → γγ, both photons in crystals, 0.5-4 GeV: width / position</td><td class="r"><span class="b">2.94%</span> → <span class="a">2.40%</span></td><td class="r">−18%</td><td class="r">3.01 / 3.06 million pairs</td></tr>
+<tr><td>π⁰ → γγ, both photons in glass, 0.5-4 GeV: width / position</td><td class="r"><span class="b">5.99%</span> → <span class="a">5.56%</span></td><td class="r">−7%</td><td class="r">2.07 million pairs</td></tr>
+<tr><td>π⁰ → γγ, crystals: peak position</td><td class="r"><span class="b">138.35 MeV</span> → <span class="a">135.00 MeV</span></td><td class="r">π⁰ mass 134.977</td><td class="r"></td></tr>
+<tr><td>π⁰ → γγ, glass: peak position</td><td class="r"><span class="b">135.35 MeV</span> → <span class="a">135.44 MeV</span></td><td class="r">glass level held</td><td class="r"></td></tr>
+</tbody>
+</table>
+</div>
+
+The crystal π⁰ peak of the database as it stands sits 2.5% high (138.35 MeV); package 1 puts it at 135.00 MeV through the level factor. The widths below are given as width over position, so the level change does not enter them.
+
+![pi0 mass spectra of the database as it stands and package 1 with fits, crystals and glass](../../../assets/calibration/L0-1-mass.png)
+
+<p class="figcap"><b>π⁰ → γγ: package 1 narrows the crystal peak by 18% and the glass peak by 7% (width over position) and moves the crystal peak to the π⁰ mass.</b> Pairs with both photons of 0.5-4 GeV in the crystals (top) or in the glass (bottom), events with one proton, 96 fit runs. Left: the database as it stands; right: package 1. Red: the fit (Gaussian peak and quadratic background), with position and width on each panel; dotted: the background; dashed: 134.977 MeV. The Gaussian lies slightly under the highest bins in both versions.</p>
+
+![Compton ratio distributions of the database as it stands and package 1, crystals and glass](../../../assets/calibration/L0-2-compton.png)
+
+<p class="figcap"><b>Compton scattering: the crystal distribution narrows from 3.10% to 2.14% and its peak rises by half on the same number of photons; the glass from 5.35% to 4.74%.</b> E/E_miss of single Compton photons, accidental beam photons subtracted, 96 fit runs. Red line: the median with its error; dotted: ratio 1. The crystal median moves from 1.010 to 0.988 with the level factor (set on the π⁰ peak); the glass median stays at 0.969.</p>
+
+![Bar charts of pi0 width over position per lower photon energy bin, crystals and glass](../../../assets/calibration/L0-3-bins.png)
+
+<p class="figcap"><b>The gain is there at every photon energy and grows with energy in the crystals: −11% at 0.5-0.75 GeV, −20% at 2-4 GeV.</b> π⁰ width over position per bin of the lower photon's energy, each bin fitted separately, 96 fit runs; the number above each pair is the change with package 1. Glass: −6% to −8% in every bin. A gain that grows with energy is what correcting block-to-block errors (a constant term of the resolution) should give.</p>
+
+**How sure.** The errors above are statistical errors of the fits; runs differ from each other by more than that. Resampling the 96 runs (200 draws with replacement, the same draw for both versions) gives the error of each change from the run-to-run scatter. Every change is 20-75 times that error.
+
+<div class="tw">
+<table>
+<caption>Change from the database as it stands to package 1 with its run-to-run error, 96 fit runs (π⁰ widths here are the pair-weighted mean of six energy bins 0.5-4 GeV, each bin fitted, so they differ slightly from the single fit above)</caption>
+<thead><tr><th>Reaction and measurement</th><th class="r">database as it stands</th><th class="r">package 1</th><th class="r">change ± error</th><th class="r">in errors</th></tr></thead>
+<tbody>
+<tr><td>γp → γp, crystals: relative width</td><td class="r">3.105%</td><td class="r">2.141%</td><td class="r">−0.964 ± 0.013 point</td><td class="r">75</td></tr>
+<tr><td>γp → γp, lead glass: relative width</td><td class="r">5.349%</td><td class="r">4.739%</td><td class="r">−0.610 ± 0.029 point</td><td class="r">21</td></tr>
+<tr><td>π⁰ → γγ, crystals: width / position</td><td class="r">2.957%</td><td class="r">2.415%</td><td class="r">−0.542 ± 0.009 point</td><td class="r">63</td></tr>
+<tr><td>π⁰ → γγ, lead glass: width / position</td><td class="r">6.004%</td><td class="r">5.564%</td><td class="r">−0.440 ± 0.005 point</td><td class="r">83</td></tr>
+<tr><td>π⁰ → γγ, crystals: peak position, 0.5-4 GeV</td><td class="r">138.35 MeV</td><td class="r">135.00 MeV</td><td class="r">−3.35 ± 0.01 MeV</td><td class="r"></td></tr>
+<tr><td>γp → γp, lead glass: median</td><td class="r">0.9694</td><td class="r">0.9693</td><td class="r">−0.0001 ± 0.0003</td><td class="r">0.3</td></tr>
+</tbody>
+</table>
+</div>
+
+The hand-made package gives the same changes within these errors (crystal Compton width −0.962, crystal π⁰ −0.536, glass π⁰ −0.445 point), as the held-out score found.
+
+**Where the narrowing comes from.** A package changes two things: the per-block gains and one factor on the crystal energy curve (the level). A control on the hand-made package took its block gains without the level and compared them with the database as it stands and with the full package, on the same 96 fit runs (50 resamplings of the runs). The block gains alone narrow the crystal Compton width by 0.963 ± 0.011 point and the crystal π⁰ width over position by 0.536 ± 0.008 point; adding the level changes them by +0.001 ± 0.001 and +0.000 ± 0.001 point while it moves the crystal π⁰ peak from 138.08 to 135.02 MeV. The narrowing is the block gains'; the level sets the scale. The same rows with the share term and with the older August reconstruction are on the [Calibration automation](../calibration-automation/#five-calibrations-on-the-same-96-fit-runs) page.
+
+### On runs no fit saw: the block correction
+
+These numbers are from the first block correction (December 10; one table for all runs, fitted on the 97 fit runs), applied to the 13 comparison runs that the fit never saw. "Before" is the earlier pass. The same photons and the same pairs enter before and after.
+
+<div class="tw">
+<table>
+<caption>One table, 11 early comparison runs, the collaboration's reconstruction (statistical errors 0.01 point for Compton, 0.01 MeV for π⁰, 0.12-0.15 MeV for η)</caption>
+<thead><tr><th>Measurement</th><th class="r">earlier pass → block correction</th><th class="r">change</th><th class="r">sample</th></tr></thead>
+<tbody>
+<tr><td>Compton scattering γp → γp, crystals: relative width of E/E_miss</td><td class="r"><span class="b">3.15%</span> → <span class="a">2.31%</span></td><td class="r">−26.7%</td><td class="r">42 791 net photons</td></tr>
+<tr><td>block-to-block scatter of the Compton median, crystals</td><td class="r"><span class="b">2.06%</span> → <span class="a">0.63%</span></td><td class="r">−69%</td><td class="r">same photons</td></tr>
+<tr><td>π⁰ → γγ peak width, same pairs</td><td class="r"><span class="b">6.54 MeV</span> → <span class="a">6.00 MeV</span></td><td class="r">−8.3%</td><td class="r">874 707 pairs</td></tr>
+<tr><td>η → γγ peak width, same pairs (never fitted)</td><td class="r"><span class="b">21.48 MeV</span> → <span class="a">19.78 MeV</span></td><td class="r">−7.9%</td><td class="r">124 382 pairs</td></tr>
+</tbody>
+</table>
+</div>
+
+The η peak, which gave the fit no input, narrows as much as the π⁰: the correction measures the blocks, not the π⁰ mass. The two late comparison runs change the same way (Compton 3.25-3.32% → 2.38-2.42%, π⁰ −7.9%). Three other reconstruction methods tested at the time narrow by the same amounts.
+
+![Bar charts: Compton width and block scatter before and after for four methods](../../../assets/block-calibration/BRC-3.png)
+
+<p class="figcap"><b>Compton scattering in the crystals: width −27% and block scatter 2.06% → 0.63%, every method alike.</b> Before (grey), after (blue); 42 791 net photons, 11 early comparison runs.</p>
+
+![Four histograms of E measured over E expected, before and after](../../../assets/block-calibration/R221-1-compton-spectra.png)
+
+<p class="figcap"><b>The distributions behind the widths: the peak narrows and both tails shrink.</b> E/E_miss of Compton photons in the crystals, before (grey) and after (blue), 42 791 net photons per method; leftmost column: the collaboration's reconstruction.</p>
+
+![Bar charts of pi0 and eta peak widths before and after on the same pairs](../../../assets/block-calibration/BRC-6.png)
+
+<p class="figcap"><b>π⁰ → γγ −8.3% and η → γγ −7.9% on the same photon pairs.</b> 874 707 π⁰ pairs and 124 382 η pairs, events with one proton, 11 early comparison runs.</p>
+
+![pi0 and eta mass spectra before and after for four methods with fitted widths](../../../assets/block-calibration/R221-2-mass-spectra.png)
+
+<p class="figcap"><b>The mass spectra behind the π⁰ and η numbers, with their fits.</b> Upper row π⁰, lower row η; each column one reconstruction method (leftmost: the collaboration's); the same events before and after; fitted σ in the legends.</p>
+
+![Per-run changes of Compton width and pi0 width for 13 runs and four methods](../../../assets/block-calibration/R221-3-run-by-run.png)
+
+<p class="figcap"><b>Every one of the 13 comparison runs narrows, in every method.</b> Paired change per run. Compton width, collaboration's reconstruction: −0.90 ± 0.05 point over the 11 early runs (run-to-run sd 0.16; without the outlier 132464, which has the fewest photons, −0.85 ± 0.016). π⁰ width −0.54 ± 0.015 MeV.</p>
+
+![Compton width by expected energy and pi0 crystal-pair width by lower photon energy, before and after](../../../assets/block-calibration/R221-4-energy.png)
+
+<p class="figcap"><b>The gain grows with energy, as a constant term in the resolution should.</b> Compton 3.11 → 2.28% at 8-9 GeV and 3.16 → 2.30% at 10-11.6 GeV; π⁰ crystal pairs −5% at 0.25-0.5 GeV, −14% at 1-1.5 GeV, −18% at 4-6 GeV. Same pairs in all methods.</p>
+
+### On runs no fit saw: automated constants against hand-made constants
+
+Package 1 runs the hand-made package's steps as one script pipeline, on the database as it stands (page [Calibration automation](../calibration-automation/)). On the 13 held-out runs, read once with a scoring rule fixed before the read, the two are equal: every scored line is inside its limit. The crystal Compton relative width goes 2.106% → 2.105% (limit 0.05 point), and the π⁰ width over position changes by under 0.005 point in crystals and glass (limit 0.07 point). Package 1's glass energy scale sits 0.11-0.18% higher. The score, its figures and the guard lines are on the [Calibration automation](../calibration-automation/#automated-constants-against-hand-made-constants-on-runs-no-fit-saw) page.
+
+Package 1 measures the same on the held-out runs as on the fit runs, so the improvement measured in sample on the fit runs carries over to runs the fit never saw:
+
+<div class="tw">
+<table>
+<caption>Package 1 on the fit runs and on the held-out runs (same fits: Gaussian peak and quadratic background; photons 0.5-4 GeV)</caption>
+<thead><tr><th>Measurement</th><th class="r">96 fit runs</th><th class="r">13 held-out runs</th><th class="r">database as it stands, 96 fit runs</th></tr></thead>
+<tbody>
+<tr><td>π⁰ → γγ, crystals: width / position</td><td class="r">2.403%</td><td class="r">2.398%</td><td class="r">2.944%</td></tr>
+<tr><td>π⁰ → γγ, glass: width / position</td><td class="r">5.558%</td><td class="r">5.556%</td><td class="r">5.994%</td></tr>
+<tr><td>γp → γp, crystals: relative width</td><td class="r">2.14%</td><td class="r">2.11%</td><td class="r">3.10%</td></tr>
+<tr><td>γp → γp, glass: relative width</td><td class="r">4.74%</td><td class="r">4.87%</td><td class="r">5.35%</td></tr>
+</tbody>
+</table>
+</div>
+
+
+### ECAL: lead-tungstate crystals
+
+The 1596 lead-tungstate crystals of the inner insert. The numbers of the sections above, gathered for this detector.
+
+<div class="tw">
+<table>
+<caption>ECAL crystals: the database as it stands → package 1 on the 96 fit runs (in sample), and package 1 on the 13 held-out runs (out of sample). π⁰ photons 0.5-4 GeV, one fit each; errors of the change from 200 resamplings of the runs.</caption>
+<thead><tr><th>Reaction and measurement</th><th class="r">database as it stands → package 1, fit runs</th><th class="r">change</th><th class="r">in errors</th><th class="r">package 1, held-out runs</th></tr></thead>
+<tbody>
+<tr><td>γp → γp: relative width of E/E_miss</td><td class="r"><span class="b">3.10%</span> → <span class="a">2.14%</span></td><td class="r">−31% (−0.964 ± 0.013 point)</td><td class="r">75</td><td class="r">2.11%</td></tr>
+<tr><td>π⁰ → γγ: width / position</td><td class="r"><span class="b">2.94%</span> → <span class="a">2.40%</span></td><td class="r">−18% (−0.542 ± 0.009 point)</td><td class="r">63</td><td class="r">2.40%</td></tr>
+<tr><td>π⁰ → γγ: peak position (π⁰ mass 134.977 MeV)</td><td class="r"><span class="b">138.35 MeV</span> → <span class="a">135.00 MeV</span></td><td class="r">−2.4% (−3.35 ± 0.01 MeV)</td><td class="r"></td><td class="r">134.96 MeV</td></tr>
+<tr><td>γp → γp: median of E/E_miss</td><td class="r"><span class="b">1.010</span> → <span class="a">0.988</span></td><td class="r">set by the level factor</td><td class="r"></td><td class="r">0.986</td></tr>
+</tbody>
+</table>
+</div>
+
+- **Why the crystals needed it.** Under the database as it stands, crystal scales spread by 3.1-3.5% rms (677-767 crystals per run range more than 2% off), ten times the 0.3% error of one block. Two independent reactions find the same crystals off.
+- **Out of sample.** On 11 early comparison runs the fit never saw, the first block correction (10 December, against the earlier pass) narrows the Compton width 3.15% → 2.31% (−27%) and the block-to-block scatter of the Compton median 2.06% → 0.63%. Package 1 measures the same widths on the held-out runs as on the fit runs.
+- **Energy dependence.** The π⁰ narrowing grows from −11% at 0.5-0.75 GeV to −20% at 2-4 GeV, as a correction of block-to-block errors (a constant term of the resolution) should.
+- **Scale.** The crystal π⁰ peak sat 2.5% high; one factor on the crystal energy curve (0.976498) puts it at the π⁰ mass. It moves the scale and leaves the widths unchanged.
+- **Open.** In the first gain set (runs 132194-132333), 19 crystals, mostly in the edge row, keep the gain in force, 10-14% below the hand-made package's.
+
+
+### FCAL: lead-glass blocks
+
+The lead-glass blocks around the insert. The numbers of the sections above, gathered for this detector.
+
+<div class="tw">
+<table>
+<caption>FCAL lead glass: the database as it stands → package 1 on the 96 fit runs (in sample), and package 1 on the 13 held-out runs (out of sample). π⁰ photons 0.5-4 GeV, one fit each; errors of the change from 200 resamplings of the runs.</caption>
+<thead><tr><th>Reaction and measurement</th><th class="r">database as it stands → package 1, fit runs</th><th class="r">change</th><th class="r">in errors</th><th class="r">package 1, held-out runs</th></tr></thead>
+<tbody>
+<tr><td>γp → γp: relative width of E/E_miss</td><td class="r"><span class="b">5.35%</span> → <span class="a">4.74%</span></td><td class="r">−11% (−0.610 ± 0.029 point)</td><td class="r">21</td><td class="r">4.87%</td></tr>
+<tr><td>π⁰ → γγ: width / position</td><td class="r"><span class="b">5.99%</span> → <span class="a">5.56%</span></td><td class="r">−7% (−0.440 ± 0.005 point)</td><td class="r">83</td><td class="r">5.56%</td></tr>
+<tr><td>π⁰ → γγ: peak position (π⁰ mass 134.977 MeV)</td><td class="r"><span class="b">135.35 MeV</span> → <span class="a">135.44 MeV</span></td><td class="r">level held</td><td class="r"></td><td class="r">135.84 MeV</td></tr>
+<tr><td>γp → γp: median of E/E_miss</td><td class="r"><span class="b">0.9694</span> → <span class="a">0.9693</span></td><td class="r">−0.0001 ± 0.0003</td><td class="r">0.3</td><td class="r">0.9658</td></tr>
+</tbody>
+</table>
+</div>
+
+- **Why the glass needed it.** Under the database as it stands, glass scales spread by 6.1-6.7% rms (745-849 blocks per run range more than 2% off). Neighbouring blocks often carry offsets of opposite sign that cancel in part within a shower, so the narrower π⁰ peak is the measure that counts for the glass.
+- **Energy dependence.** The glass π⁰ narrows by 6-8% in every photon-energy bin.
+- **Scale.** The glass level is held (section 7): the Compton median stays at 0.969, about 3% low, while the π⁰ peak sits 0.3% above the π⁰ mass. The two reactions disagree on the glass level, and that disagreement is open.
+- **Coverage.** 1300-1526 of the 2360 glass positions get a fitted value; outer blocks see too few photons and keep their gain, and blocks under the insert have no data. Five glass blocks (3915, 4342, 4343; 3238 and 3503 in the late runs) keep a π⁰ peak 28-47 MeV low.
+
+## 2. What is calibrated
 
 The forward calorimeter is a wall of blocks facing the beam. Its centre is an insert of lead-tungstate (PbWO₄) crystals of about 2 cm (the ECAL, 40 × 40 positions, 1596 crystals, a 2 × 2 beam hole); around it are lead-glass blocks of 4.0157 cm on a 59 × 59 grid (the FCAL; its gain table has 2800 rows, of which about 2360 positions lie outside the insert). A photon makes a shower that spreads over several blocks. The reconstruction groups the blocks of one shower into a cluster and turns their signals into one photon energy in three steps:
 
@@ -60,7 +236,7 @@ This calibration produces the block gains g_b (both detectors) and a level facto
 
 <p class="figcap"><b>Gain errors of 1% already cost a visible part of the resolution (toy simulation).</b> 400 000 toy photons per bar; start values: crystal π⁰ width 2.95 MeV, crystal Compton relative width 2.11%. Assumed energy sharing: 70% in the largest block, 7.5% in each of four neighbours. Shows the order of magnitude only.</p>
 
-## 2. Two reactions with known photon energy
+## 3. Two reactions with known photon energy
 
 A calibration needs photons whose energy is known without the calorimeter.
 
@@ -81,7 +257,7 @@ A calibration needs photons whose energy is known without the calorimeter.
 </div>
 </details>
 
-## 3. Runs and run ranges
+## 4. Runs and run ranges
 
 All data are production runs of the 2025-01 run period (11.7 GeV beam, hydrogen target) from the collaboration's skim. 110 runs are used: 97 **fit runs** that the constants are fitted on and 13 **held-out runs** (132195 132272 132273 132298 132308 132345 132368 132429 132447 132462 132464 133583 133597) that no fit sees and that are read once per decision. The database changes its gain sets at runs 132334, 132360, 132398 and 133526; the fit uses four **run ranges** and fits one table per range.
 
@@ -116,7 +292,7 @@ The second range straddles the database's gain change at 132360. The fit measure
 
 <a id="the-per-block-fit"></a>
 
-## 4. The per-block fit
+## 5. The per-block fit
 
 ### Model
 
@@ -199,7 +375,7 @@ The strongest check of the block pattern uses the crystals that have both points
 
 <p class="figcap"><b>The two reactions find the same crystals off: correlation 0.86-0.90 over 673-848 crystals per run range.</b> Each dot is one crystal with both points under the database as it stands; dashed: equal values; red: straight-line fit (slope 0.88-0.91). The rms difference, 1.6-1.9%, is larger than the combined statistical error of about 0.5%: part of a block's offset depends on energy, which is why the model keeps two points.</p>
 
-## 5. Crystal energy curve and level
+## 6. Crystal energy curve and level
 
 The table carries the block pattern with a median of 1 per detector, so a separate step sets the energy level. The crystal curve of the database as it stands (entered 15 December) keeps its shape; all four parameters are multiplied by one level factor so that the crystal π⁰ peak of the 97 fit runs, after the block tables, sits at 134.977 MeV:
 
@@ -216,7 +392,7 @@ The shape is checked on pairs of two photons of nearly equal energy (where the �
 
 <p class="figcap"><b>Shape check of the crystal curve.</b> Upper: fitted crystal π⁰ peak position for pairs of two photons of nearly equal energy, against that energy, with the number of pairs per point. Lower: median E/E_miss of Compton photons in the crystals. Made on the previous pass with an earlier curve; the database as it stands already holds the corrected curve of 15 December.</p>
 
-## 6. Lead glass: ring and square patterns, level held
+## 7. Lead glass: ring and square patterns, level held
 
 Most glass blocks get only a π⁰ point, and their table values show smooth patterns over the face: a trend with the distance from the beam and an excess along the axes at 68-84 cm. Smooth structure of this kind belongs to the energy curve and the shower leakage, and the block fit cannot fix it; the block table should carry the block-to-block pattern only. Package 1 therefore builds the glass gains in three steps (construction "CSL"), from the table files only:
 
@@ -226,7 +402,7 @@ Most glass blocks get only a π⁰ point, and their table values show smooth pat
 
 The figures of this construction are on the page [Lead-glass energy corrections](../energy-fcal/).
 
-## 7. From tables to gains
+## 8. From tables to gains
 
 <div class="formula">new gain_b = gain in force_b / s_b(E_ref),    E_ref = √(E_lo · E_hi)   (the geometric middle of the two points)
 crystals: as written;   glass: after ring and square removal and level hold
@@ -238,150 +414,6 @@ The database holds one gain per block, so the two-point scale is collapsed at th
 
 <p class="figcap"><b>Package 1 against the hand-made package: the typical gain moves by less than 0.3%, the spread is 0.6-1.9%.</b> Every channel's gain in package 1 divided by its gain in the hand-made package, minus one; columns: gain sets, rows: detectors; logarithmic counts, values beyond ±10% piled at the edges. The crystals of the first gain set have a low tail (19 channels beyond 10%, mostly the edge row); four glass channels have gains between 2.0 and 2.9 in both packages.</p>
 
-## 8. Results
-
-<a id="against-the-database-as-it-stands"></a>
-
-### Against the database as it stands
-
-**How far blocks are off today.** Under the database as it stands, the block scales fitted on the 97 fit runs spread by 3.1-3.5% rms in the crystals and 6.1-6.7% in the glass; 677-767 crystals and 745-849 glass blocks per run range read more than 2% off. The statistical error of one block is 0.3% (crystals) and 0.6% (glass), so in the crystals the spread is the detector's, not the fit's; Figure CAL-2 above shows that two independent reactions see the same crystal pattern. In the glass, neighbouring blocks often carry offsets of opposite sign (for example +10.2% next to −31%) that largely cancel in a shower's energy, so the glass spread overstates what a photon sees; for the glass the measure that counts is the narrower π⁰ peak below.
-
-![Histograms of block offsets under the database as it stands, crystals and glass, four run ranges](../../../assets/calibration/CAL-1-offsets.png)
-
-<p class="figcap"><b>Under the database as it stands, blocks read off by 3.1-3.5% (crystals) and 6.1-6.7% (glass) rms.</b> Each histogram: (s − 1) at the middle energy for every block with a fitted point, one run range per column. Grey band: ± the median statistical error of one block. In the glass, offsets of opposite sign in neighbouring blocks cancel in part within a shower. The same numbers per block are in the calibration explorer.</p>
-
-<!-- L0-RESULT -->
-**The full chain against the database as it stands.** The 96 fit runs were reconstructed once with the database as it stands. The same showers were then measured twice: with the energies as the database gives them, and with package 1 applied (new block gains through the fitted tables, the crystal level factor 0.976498, the glass construction). Each version selects its own photons and pairs on its own energies; the counts differ by under 2%. The tables were fitted on these runs, so this is an in-sample measurement; the out-of-sample evidence follows in the next two sections and shows changes of the same size.
-
-<div class="tw">
-<table>
-<caption>The database as it stands → package 1, 96 fit runs, the collaboration's reconstruction (fit errors below 0.01 MeV and 0.01 point; errors from the run-to-run scatter in the next table)</caption>
-<thead><tr><th>Reaction and measurement</th><th class="r">database as it stands → package 1</th><th class="r">change</th><th class="r">sample</th></tr></thead>
-<tbody>
-<tr><td>γp → γp, crystals: relative width of E/E_miss</td><td class="r"><span class="b">3.10%</span> → <span class="a">2.14%</span></td><td class="r">−31%</td><td class="r">607 700 net photons</td></tr>
-<tr><td>γp → γp, lead glass: relative width of E/E_miss</td><td class="r"><span class="b">5.35%</span> → <span class="a">4.74%</span></td><td class="r">−11%</td><td class="r">45 900 net photons</td></tr>
-<tr><td>π⁰ → γγ, both photons in crystals, 0.5-4 GeV: width / position</td><td class="r"><span class="b">2.94%</span> → <span class="a">2.40%</span></td><td class="r">−18%</td><td class="r">3.01 / 3.06 million pairs</td></tr>
-<tr><td>π⁰ → γγ, both photons in glass, 0.5-4 GeV: width / position</td><td class="r"><span class="b">5.99%</span> → <span class="a">5.56%</span></td><td class="r">−7%</td><td class="r">2.07 million pairs</td></tr>
-<tr><td>π⁰ → γγ, crystals: peak position</td><td class="r"><span class="b">138.35 MeV</span> → <span class="a">135.00 MeV</span></td><td class="r">π⁰ mass 134.977</td><td class="r"></td></tr>
-<tr><td>π⁰ → γγ, glass: peak position</td><td class="r"><span class="b">135.35 MeV</span> → <span class="a">135.44 MeV</span></td><td class="r">glass level held</td><td class="r"></td></tr>
-</tbody>
-</table>
-</div>
-
-The crystal π⁰ peak of the database as it stands sits 2.5% high (138.35 MeV); package 1 puts it at 135.00 MeV through the level factor. The widths below are given as width over position, so the level change does not enter them.
-
-![pi0 mass spectra of the database as it stands and package 1 with fits, crystals and glass](../../../assets/calibration/L0-1-mass.png)
-
-<p class="figcap"><b>π⁰ → γγ: package 1 narrows the crystal peak by 18% and the glass peak by 7% (width over position) and moves the crystal peak to the π⁰ mass.</b> Pairs with both photons of 0.5-4 GeV in the crystals (top) or in the glass (bottom), events with one proton, 96 fit runs. Left: the database as it stands; right: package 1. Red: the fit (Gaussian peak and quadratic background), with position and width on each panel; dotted: the background; dashed: 134.977 MeV. The Gaussian lies slightly under the highest bins in both versions.</p>
-
-![Compton ratio distributions of the database as it stands and package 1, crystals and glass](../../../assets/calibration/L0-2-compton.png)
-
-<p class="figcap"><b>Compton scattering: the crystal distribution narrows from 3.10% to 2.14% and its peak rises by half on the same number of photons; the glass from 5.35% to 4.74%.</b> E/E_miss of single Compton photons, accidental beam photons subtracted, 96 fit runs. Red line: the median with its error; dotted: ratio 1. The crystal median moves from 1.010 to 0.988 with the level factor (set on the π⁰ peak); the glass median stays at 0.969.</p>
-
-![Bar charts of pi0 width over position per lower photon energy bin, crystals and glass](../../../assets/calibration/L0-3-bins.png)
-
-<p class="figcap"><b>The gain is there at every photon energy and grows with energy in the crystals: −11% at 0.5-0.75 GeV, −20% at 2-4 GeV.</b> π⁰ width over position per bin of the lower photon's energy, each bin fitted separately, 96 fit runs; the number above each pair is the change with package 1. Glass: −6% to −8% in every bin. A gain that grows with energy is what correcting block-to-block errors (a constant term of the resolution) should give.</p>
-
-**How sure.** The errors above are statistical errors of the fits; runs differ from each other by more than that. Resampling the 96 runs (200 draws with replacement, the same draw for both versions) gives the error of each change from the run-to-run scatter. Every change is 20-75 times that error.
-
-<div class="tw">
-<table>
-<caption>Change from the database as it stands to package 1 with its run-to-run error, 96 fit runs (π⁰ widths here are the pair-weighted mean of six energy bins 0.5-4 GeV, each bin fitted, so they differ slightly from the single fit above)</caption>
-<thead><tr><th>Reaction and measurement</th><th class="r">database as it stands</th><th class="r">package 1</th><th class="r">change ± error</th><th class="r">in errors</th></tr></thead>
-<tbody>
-<tr><td>γp → γp, crystals: relative width</td><td class="r">3.105%</td><td class="r">2.141%</td><td class="r">−0.964 ± 0.013 point</td><td class="r">75</td></tr>
-<tr><td>γp → γp, lead glass: relative width</td><td class="r">5.349%</td><td class="r">4.739%</td><td class="r">−0.610 ± 0.029 point</td><td class="r">21</td></tr>
-<tr><td>π⁰ → γγ, crystals: width / position</td><td class="r">2.957%</td><td class="r">2.415%</td><td class="r">−0.542 ± 0.009 point</td><td class="r">63</td></tr>
-<tr><td>π⁰ → γγ, lead glass: width / position</td><td class="r">6.004%</td><td class="r">5.564%</td><td class="r">−0.440 ± 0.005 point</td><td class="r">83</td></tr>
-<tr><td>π⁰ → γγ, crystals: peak position, 0.5-4 GeV</td><td class="r">138.35 MeV</td><td class="r">135.00 MeV</td><td class="r">−3.35 ± 0.01 MeV</td><td class="r"></td></tr>
-<tr><td>γp → γp, lead glass: median</td><td class="r">0.9694</td><td class="r">0.9693</td><td class="r">−0.0001 ± 0.0003</td><td class="r">0.3</td></tr>
-</tbody>
-</table>
-</div>
-
-The hand-made package gives the same changes within these errors (crystal Compton width −0.962, crystal π⁰ −0.536, glass π⁰ −0.445 point), as the held-out score found.
-
-**Where the narrowing comes from.** A package changes two things: the per-block gains and one factor on the crystal energy curve (the level). A control on the hand-made package took its block gains without the level and compared them with the database as it stands and with the full package, on the same 96 fit runs (50 resamplings of the runs). The block gains alone narrow the crystal Compton width by 0.963 ± 0.011 point and the crystal π⁰ width over position by 0.536 ± 0.008 point; adding the level changes them by +0.001 ± 0.001 and +0.000 ± 0.001 point while it moves the crystal π⁰ peak from 138.08 to 135.02 MeV. The narrowing is the block gains'; the level sets the scale. The same rows with the share term and with the older August reconstruction are on the [Calibration pipeline](../calibration-pipeline/#five-calibrations-on-the-same-96-fit-runs) page.
-
-### On runs no fit saw: the block correction
-
-These numbers are from the first block correction (December 10; one table for all runs, fitted on the 97 fit runs), applied to the 13 comparison runs that the fit never saw. "Before" is the earlier pass. The same photons and the same pairs enter before and after.
-
-<div class="tw">
-<table>
-<caption>One table, 11 early comparison runs, the collaboration's reconstruction (statistical errors 0.01 point for Compton, 0.01 MeV for π⁰, 0.12-0.15 MeV for η)</caption>
-<thead><tr><th>Measurement</th><th class="r">earlier pass → block correction</th><th class="r">change</th><th class="r">sample</th></tr></thead>
-<tbody>
-<tr><td>Compton scattering γp → γp, crystals: relative width of E/E_miss</td><td class="r"><span class="b">3.15%</span> → <span class="a">2.31%</span></td><td class="r">−26.7%</td><td class="r">42 791 net photons</td></tr>
-<tr><td>block-to-block scatter of the Compton median, crystals</td><td class="r"><span class="b">2.06%</span> → <span class="a">0.63%</span></td><td class="r">−69%</td><td class="r">same photons</td></tr>
-<tr><td>π⁰ → γγ peak width, same pairs</td><td class="r"><span class="b">6.54 MeV</span> → <span class="a">6.00 MeV</span></td><td class="r">−8.3%</td><td class="r">874 707 pairs</td></tr>
-<tr><td>η → γγ peak width, same pairs (never fitted)</td><td class="r"><span class="b">21.48 MeV</span> → <span class="a">19.78 MeV</span></td><td class="r">−7.9%</td><td class="r">124 382 pairs</td></tr>
-</tbody>
-</table>
-</div>
-
-The η peak, which gave the fit no input, narrows as much as the π⁰: the correction measures the blocks, not the π⁰ mass. The two late comparison runs change the same way (Compton 3.25-3.32% → 2.38-2.42%, π⁰ −7.9%). Three other reconstruction methods tested at the time narrow by the same amounts.
-
-![Bar charts: Compton width and block scatter before and after for four methods](../../../assets/block-calibration/BRC-3.png)
-
-<p class="figcap"><b>Compton scattering in the crystals: width −27% and block scatter 2.06% → 0.63%, every method alike.</b> Before (grey), after (blue); 42 791 net photons, 11 early comparison runs.</p>
-
-![Four histograms of E measured over E expected, before and after](../../../assets/block-calibration/R221-1-compton-spectra.png)
-
-<p class="figcap"><b>The distributions behind the widths: the peak narrows and both tails shrink.</b> E/E_miss of Compton photons in the crystals, before (grey) and after (blue), 42 791 net photons per method; leftmost column: the collaboration's reconstruction.</p>
-
-![Bar charts of pi0 and eta peak widths before and after on the same pairs](../../../assets/block-calibration/BRC-6.png)
-
-<p class="figcap"><b>π⁰ → γγ −8.3% and η → γγ −7.9% on the same photon pairs.</b> 874 707 π⁰ pairs and 124 382 η pairs, events with one proton, 11 early comparison runs.</p>
-
-![pi0 and eta mass spectra before and after for four methods with fitted widths](../../../assets/block-calibration/R221-2-mass-spectra.png)
-
-<p class="figcap"><b>The mass spectra behind the π⁰ and η numbers, with their fits.</b> Upper row π⁰, lower row η; each column one reconstruction method (leftmost: the collaboration's); the same events before and after; fitted σ in the legends.</p>
-
-![Per-run changes of Compton width and pi0 width for 13 runs and four methods](../../../assets/block-calibration/R221-3-run-by-run.png)
-
-<p class="figcap"><b>Every one of the 13 comparison runs narrows, in every method.</b> Paired change per run. Compton width, collaboration's reconstruction: −0.90 ± 0.05 point over the 11 early runs (run-to-run sd 0.16; without the outlier 132464, which has the fewest photons, −0.85 ± 0.016). π⁰ width −0.54 ± 0.015 MeV.</p>
-
-![Compton width by expected energy and pi0 crystal-pair width by lower photon energy, before and after](../../../assets/block-calibration/R221-4-energy.png)
-
-<p class="figcap"><b>The gain grows with energy, as a constant term in the resolution should.</b> Compton 3.11 → 2.28% at 8-9 GeV and 3.16 → 2.30% at 10-11.6 GeV; π⁰ crystal pairs −5% at 0.25-0.5 GeV, −14% at 1-1.5 GeV, −18% at 4-6 GeV. Same pairs in all methods.</p>
-
-### On runs no fit saw: package 1 against the hand-made package
-
-The hand-made package was built from these block tables plus the curve level and the glass construction, step by step. Package 1 does the same steps by script, on the database as it stands. Both were measured on the 13 held-out runs, once, with a scoring rule fixed before the read: three deciding lines (crystal Compton width, crystal and glass π⁰ width over position, 0.5-4 GeV) and seven guard lines (peak positions and Compton medians). Each line's limit is the smallest change the program counts; its noise was measured beforehand on 400 draws of fit runs.
-
-![Every scored line as change divided by its limit, with noise bars](../../../assets/calibration/S9-1-lines.png)
-
-<p class="figcap"><b>Package 1 equals the hand-made package on the 13 held-out runs: every line inside its limit.</b> Each point: the change from the hand-made package to package 1 in units of the line's limit (right = worse); error bar: the noise of a 13-run sample, fixed before the read. Blue: deciding lines; orange: guard lines. The glass Compton median is the closest, at 0.88 of its limit.</p>
-
-<div class="tw">
-<table>
-<caption>The measured values, 13 held-out runs, photons 0.5-4 GeV (π⁰) and all Compton photons</caption>
-<thead><tr><th>Measurement</th><th class="r">hand-made package</th><th class="r">package 1</th><th class="r">sample</th></tr></thead>
-<tbody>
-<tr><td>crystal π⁰ position / width</td><td class="r">134.983 / 3.242 MeV</td><td class="r">134.961 / 3.236 MeV</td><td class="r">283 267 pairs</td></tr>
-<tr><td>glass π⁰ position / width</td><td class="r">135.678 / 7.531 MeV</td><td class="r">135.839 / 7.547 MeV</td><td class="r"></td></tr>
-<tr><td>crystal Compton median / relative width</td><td class="r">0.98653 / 2.106%</td><td class="r">0.98612 / 2.105%</td><td class="r">51 789 photons</td></tr>
-<tr><td>glass Compton median / relative width</td><td class="r">0.96404 / 4.876%</td><td class="r">0.96575 / 4.869%</td><td class="r">2 974 photons</td></tr>
-</tbody>
-</table>
-</div>
-
-Package 1 measures the same on the held-out runs as on the fit runs, so the improvement measured in sample on the fit runs carries over to runs the fit never saw:
-
-<div class="tw">
-<table>
-<caption>Package 1 on the fit runs and on the held-out runs (same fits: Gaussian peak and quadratic background; photons 0.5-4 GeV)</caption>
-<thead><tr><th>Measurement</th><th class="r">96 fit runs</th><th class="r">13 held-out runs</th><th class="r">database as it stands, 96 fit runs</th></tr></thead>
-<tbody>
-<tr><td>π⁰ → γγ, crystals: width / position</td><td class="r">2.403%</td><td class="r">2.398%</td><td class="r">2.944%</td></tr>
-<tr><td>π⁰ → γγ, glass: width / position</td><td class="r">5.558%</td><td class="r">5.556%</td><td class="r">5.994%</td></tr>
-<tr><td>γp → γp, crystals: relative width</td><td class="r">2.14%</td><td class="r">2.11%</td><td class="r">3.10%</td></tr>
-<tr><td>γp → γp, glass: relative width</td><td class="r">4.74%</td><td class="r">4.87%</td><td class="r">5.35%</td></tr>
-</tbody>
-</table>
-</div>
-
 ## 9. Limits and open items
 
 - **Not in the database.** None of these constants is loaded into the collaboration's calibration database.
@@ -390,7 +422,7 @@ Package 1 measures the same on the held-out runs as on the fit runs, so the impr
 - **Glass coverage.** 1300-1526 of the 2360 glass positions get a fitted value; the outer blocks see too few photons and keep their gain. Glass blocks under the insert (max(|x|, |y|) < 41.8 cm) have no data.
 - **Run coverage.** Of the 1662 production runs of 2025-01, the collaboration has reconstructed 209 (the skim); package 1 covers 208 of them (not run 132468, which has a gain set of its own in the database). The other 1453 runs have no reconstruction to fit or check.
 - **Nothing is calibrated per run.** One table holds for its run range; the per-run scales of the database stay as they are. Per-crystal Compton medians move from run to run by 0.43%, against 2.06% from crystal to crystal (earlier pass).
-- **ILRECO.** The energy curve of the program's island reconstruction (ILRECO) for package 1 is fitted and closed on four of five checks; at the edge between crystals and glass it differs from the default by +1.19%, where simulation shows the default 2.0 ± 0.7% low. It went to the ILRECO work as a candidate ([Calibration pipeline](../calibration-pipeline/#ilreco-calibration-file)).
+- **ILRECO.** The energy curve of the program's island reconstruction (ILRECO) for package 1 is fitted and closed on four of five checks; at the edge between crystals and glass it differs from the default by +1.19%, where simulation shows the default 2.0 ± 0.7% low. It went to the ILRECO work as a candidate ([Calibration automation](../calibration-automation/#ilreco-calibration-file)).
 
 ![Run coverage of the 2025-01 run period by the constants](../../../assets/calibration/COV-1-coverage.png)
 

@@ -223,7 +223,7 @@ every method. `kit/calibration/` corrects that once for all methods: a table wit
 s = E_measured / E_true, measured at two photon energies. The low point comes from π⁰ → γγ pairs near 2 GeV (pair
 mass against the π⁰ mass); the high point comes from Compton scattering γp → γp near 9.5 GeV, where the tagged beam
 photon and the recoil proton give the photon's energy to 0.1-0.2%. Between the two points the scale is linear in
-log E. The results, real data of the 2025-01 run period, are on the website page [Block calibration](../internal/block-calibration/)
+log E. The results, real data of the 2025-01 run period, are on the website page [Calibration, early report](../internal/block-calibration/)
 (Hall D internal).
 
 | file | what it does |
