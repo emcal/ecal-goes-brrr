@@ -89,6 +89,7 @@ export default defineConfig({
           items: [
             { label: 'Calorimeter objects in halld_recon', slug: 'calorimeter-objects' },
             { label: 'Training networks', slug: 'train' },
+            { label: 'Calibration', slug: 'internal/calibration-guide' },
             { label: 'About this site', slug: 'about' },
           ],
         },
