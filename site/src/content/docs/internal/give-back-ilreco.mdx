@@ -33,7 +33,7 @@ export const classes = `classDiagram
     +Init() reads the ILRECO parameters
     +BeginRun() geometry, bad blocks, time constants
     +Process() one event
-    -Configure() settings and files, first run
+    -Configure() settings and files, every new run
     -SelectSlices() pulses into time slices
     -Grid crystals
     -Grid glass
@@ -80,14 +80,14 @@ export const steps = `flowchart TB
   B["2. time slices, per detector: the strongest unused pulse above 30 MeV is a seed;<br/>each block gives the pulse nearest the seed within 10 ns; repeat"]
   C["3. ilreco on each grid and each slice:<br/>islands, peaks, profile fit of positions, energy sharing"]
   D["4. per shower: position in cm, depth in the block,<br/>time corrected as for the default showers, energy calibration"]
-  S["5. stitching: each glass shower joins the nearest crystal shower<br/>closer than 8.94 cm and 10 ns; no border flag after joining"]
+  S["5. stitching: crystal and glass showers closer than 8.94 cm and 10 ns<br/>that pass the energy-sharing test are linked; linked showers become one"]
   K["6. showers of fewer than 2 blocks are dropped"]
   O["7. DIlrecoShower list, then<br/>DECALShower:ILRECO and DFCALShower:ILRECO"]
   A --> B --> C --> D --> S --> K --> O`;
 
 export const config = `flowchart LR
   P["-PILRECO:... options<br/>on the command line"] -->|"replace the table's values"| C
-  T["CCDB /ECAL/ilreco/config<br/>file names, stitching, radius"] --> C["Configure()<br/>first run of the job"]
+  T["CCDB /ECAL/ilreco/config<br/>file names, stitching, radius"] --> C["Configure()<br/>every new run of the job"]
   T --> R["CCDB resource entries<br/>/ECAL/ilreco/profile_pwo_v1.dat ...<br/>URL, path, md5"]
   R --> RM["JANA resource manager<br/>fetches into JANA_RESOURCE_DIR"]
   RM --> C
@@ -100,16 +100,16 @@ Hall D internal. Do not share outside the collaboration. Real data of the GlueX 
 ILRECO runs in halld_recon as one optional plugin, `ilreco`. It reconstructs the crystal insert (ECAL) and the lead glass (FCAL) in one pass and hands the result over as ordinary `DECALShower` and `DFCALShower` objects under the tag `ILRECO`. Every later step of halld_recon (track matching, neutral showers, the RF bunch, REST, analysis) reads them unchanged.
 
 :::note[In short]
-- **Code:** 14 new files in `src/plugins/Utilities/ilreco` and 4 lines in two build files of `JeffersonLab/halld_recon`; nothing else changes. Open for review as [pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295) (branch `ilreco`, from master `3999b4275`).
-- **Settings and files:** one new CCDB folder, `/ECAL/ilreco`, with four one-row tables, and three resource files (12.6 MB) in `ECAL/ilreco/` of the resources area. Both have been in place since 20 December 2026. No existing table changes.
+- **Code:** 14 new files in `src/plugins/Utilities/ilreco` and 4 lines in two build files of `JeffersonLab/halld_recon`; nothing else changes. Merged on 21 December 2026 as [pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295). An update of the joining at the crystal-glass border is open for review as [pull request 1300](https://github.com/JeffersonLab/halld_recon/pull/1300) (commit `9c6b09363`). This page describes the plugin with that update; where master still differs, the text says so.
+- **Settings and files:** one new CCDB folder, `/ECAL/ilreco`, with four one-row tables, and three resource files (12.6 MB) in `ECAL/ilreco/` of the resources area. Both have been in place since 20 December 2026; a fourth file, the calibration for real data, was added on 23 December. No existing table changes.
 - **Use:** read the lists by tag in analysis code, or switch the whole job to them with `DEFTAG`. A job that does not load the plugin is unchanged.
 - **Validated** on run 132404 of the 2025-01 run period:
   - The plugin gave the same showers as the previous standalone plugin implementation, to 17 digits (15 186 showers), before the joining rule changed on 20 December.
   - Time slices keep 94.5% (crystals) and 95.0% (glass) of the in-time photon energy.
   - The π⁰ → γγ peak is unchanged.
   - A full reconstruction with `DEFTAG` completes, and its analysis output does not depend on the RF bunch differences it causes.
-  - Stitching joins every close crystal-glass pair, and `DNeutralShower` no longer joins ILRECO's joined showers a second time (27 pairs before, 0 now).
-- **Open:** a crystal piece beside a joined shower stays separate (102 pairs, [Stitching](#stitching)).
+  - `DNeutralShower` no longer joins ILRECO's joined showers a second time (27 pairs before, 0 now).
+- **Changed by pull request 1300:** two photons on opposite sides of the border stay two showers, pieces of one photon are joined completely, and each part of a joined shower uses its own energy scale. Measurements: [Joining and separation](../ilreco-joining/).
 :::
 
 <details>
@@ -162,13 +162,13 @@ Three factories make the lists. `DIlrecoShower_factory` does all the reconstruct
 | file | lines | content |
 |---|---|---|
 | `ilreco_plugin.cc` | 21 | `InitPlugin`: registers the three factories |
-| `IlrecoFactories.h`, `.cc` | 117, 449 | the three factories: parameters, configuration, time slices, clustering, stitching, conversion |
+| `IlrecoFactories.h`, `.cc` | 155, 529 | the three factories: parameters, configuration, time slices, clustering, stitching, conversion |
 | `DIlrecoShower.h` | 43 | the plugin's own shower: detector, E, x, y, z, t, errors, block count, joined flag, hits with shares |
 | `DShowerHitShares.h` | 35 | per shower, the energy taken from each block (detector, row, column, GeV) |
-| `IlrecoGrid.h`, `.cc` | 42, 85 | one calorimeter grid: calls the ilreco library, and gives the profile share used to split a block between showers |
+| `IlrecoGrid.h`, `.cc` | 42, 101 | one calorimeter grid: calls the ilreco library, and gives the profile share used to split a block between showers |
 | `ilreco.h`, `ilreco_c.inc` | 139, 1628 | the ilreco library, release [v1.0.0](https://github.com/emcal/ilreco/releases/tag/v1.0.0), unchanged |
 | `ilreco_pwo.c`, `ilreco_lg.c` | 5, 18 | compile the library once per material (crystal and glass seed scaling) |
-| `ILRECO_LICENSE`, `README.md`, `SConscript` | 21, 171, 11 | licence of the library, the plugin's documentation, SCons build |
+| `ILRECO_LICENSE`, `README.md`, `SConscript` | 21, 301, 10 | licence of the library, the plugin's documentation, SCons build |
 
 Multithreading: each factory instance (one per thread) holds its own two grids and ilreco workspaces; nothing is shared between threads except the read-only settings. Memory: JANA 2.4 does not delete associated objects of objects a factory deletes, so the plugin's shower types free their cluster and `DShowerHitShares` themselves (without it, memory grew with every event).
 
@@ -179,10 +179,10 @@ Multithreading: each factory instance (one per thread) holds its own two grids a
 *The steps of `DIlrecoShower_factory::Process`. The numbers are the defaults; each is a parameter ([below](#jana-parameters)).*
 
 1. **Hits.** Every pulse above 10 MeV in an existing block that the run's bad-block tables do not exclude.
-2. **Time slices.** No RF bunch time is read. That keeps `DEFTAG` free of a loop: `DEventRFBunch` matches tracks to showers, so a shower factory that asked for the bunch would ask for itself. The choice of bunch is left to the analysis's photon timing cut, as for the island showers. Why slices, with measurements: [ILRECO in halld_recon: pulses, time slices and the bunch](../ilreco-timing/).
+2. **Time slices.** No RF bunch time is read. That keeps `DEFTAG` free of a loop: `DEventRFBunch` matches tracks to showers, so a shower factory that asked for the bunch would ask for itself. The choice of bunch is left to the analysis's photon timing cut, as for the island showers. Why slices, with measurements: [RF time](../ilreco-timing/).
 3. **Clustering.** ilreco on each grid and each slice, with that grid's shower profile.
 4. **Per shower.** Position from cell units to cm; depth z = face + a + b ln E; time: the energy-weighted hit time with the same corrections as the default showers (light path from the shower depth to the back of the block, and for the glass an energy polynomial), from `ECAL/ecal_parms`, `FCAL/fcal_parms` and `FCAL/shower_timing_correction`; energy: ILRECO's raw energy times the calibration scale of its grid.
-5. **Stitching.** Every glass shower goes to the nearest crystal shower closer than 8.94 cm on the glass face (positions projected along the line from the target) and within 10 ns; a crystal shower is joined with all glass showers that go to it. The joined energy is the sum of the block energies both showers take, calibrated once with the grid holding more energy (setting 2; setting 1 adds the two calibrated energies). Position and time are energy-weighted. The joined shower goes to the list of the grid holding most of its energy. No ILRECO shower then carries `isNearBorder`, the flag `DNeutralShower` reads to join a crystal and a glass shower, so `DNeutralShower` joins none a second time; with stitching off (setting 0) the flag is set by position, as the default factories set it.
+5. **Stitching.** A crystal shower and a glass shower are linked when they are closer than 8.94 cm on the glass face (positions projected along the line from the target), within 10 ns, and the smaller one holds no more energy than one photon would leave at that distance. Showers connected by links become one. The joined energy is the sum of the block energies, crystal blocks times the crystal scale and glass blocks times the glass scale (setting 2; setting 1 adds the two calibrated energies). Master still joins each glass shower to its nearest crystal shower without the energy test and applies one scale to the sum. Details and measurements: [Joining and separation](../ilreco-joining/). Position and time are energy-weighted. The joined shower goes to the list of the grid holding most of its energy. No ILRECO shower then carries `isNearBorder`, the flag `DNeutralShower` reads to join a crystal and a glass shower, so `DNeutralShower` joins none a second time; with stitching off (setting 0) the flag is set by position, as the default factories set it.
 6. **Block minimum.** Showers of fewer than two blocks are dropped, as the default showers need two blocks. Single-block showers are mostly pile-up; under `DEFTAG` they outvoted the event's bunch in `DEventRFBunch`.
 7. **Output.** The `DIlrecoShower` list; the two conversion factories make the standard objects from it.
 
@@ -190,11 +190,11 @@ Multithreading: each factory instance (one per thread) holds its own two grids a
 
 <Mermaid code={config} />
 
-*Where the plugin's settings come from. Command-line options replace the table's values; the existing tables are read as the default showers read them.*
+*Where the plugin's settings come from. Master reads them once per job, at the first run.  Command-line options replace the table's values; the existing tables are read as the default showers read them.*
 
 ### Calibration database (CCDB)
 
-New folder `/ECAL/ilreco`, four tables of one row each, every column a `string`. Loaded in the collaboration database on 20 December 2026: run range all runs (`0-`), variation `default`; `/ECAL/ilreco/config` is assignment 839392. The calibrators may narrow the run range to the runs with the crystal insert.
+New folder `/ECAL/ilreco`, five tables of one row each, every column a `string`. Loaded in the collaboration database on 20 December 2026: run range all runs (`0-`), variation `default`; `/ECAL/ilreco/config` is assignment 839392. On 23 December the calibration for real data was added: the resource entry (assignment 839909), `config` rows naming it for runs 132194-132467 (839911) and 133526-133606 (839912), and a `config` row for variation `mc` that keeps the simulation file (839910). It belongs to the crystal and glass gains loaded the same day; all other runs keep `calib_sim_v1`.
 
 | table | columns | row |
 |---|---|---|
@@ -202,8 +202,9 @@ New folder `/ECAL/ilreco`, four tables of one row each, every column a `string`.
 | `/ECAL/ilreco/profile_pwo_v1.dat` | `URL_base` `path` `md5` | `https://halldweb.jlab.org/resources` `ECAL/ilreco/profile_pwo_v1.dat` `3d450a5d71e791970522f683acc2a36e` |
 | `/ECAL/ilreco/profile_lg_v1.dat` | `URL_base` `path` `md5` | `https://halldweb.jlab.org/resources` `ECAL/ilreco/profile_lg_v1.dat` `a1bd44efb821251173745f5197d22ebf` |
 | `/ECAL/ilreco/calib_sim_v1.txt` | `URL_base` `path` `md5` | `https://halldweb.jlab.org/resources` `ECAL/ilreco/calib_sim_v1.txt` `4505ceb752cc653d73ec5fdf2f4ebecc` |
+| `/ECAL/ilreco/calib_data_pk1_v1.txt` | `URL_base` `path` `md5` | `https://halldweb.jlab.org/resources` `ECAL/ilreco/calib_data_pk1_v1.txt` `13753346e6c8e3b20607fbfc33b59dac` |
 
-- `config` columns: the names of the three resource tables (`calib` may be `none`: raw ilreco energies); `stitching`: `0` two separate grids, `1` join and add the two calibrated energies, `2` join with the energy from the block energies of both showers, calibrated once (in use); `merge_radius` in cm. A missing value gives `stitching` 1 and `merge_radius` 8.94.
+- `config` columns: the names of the three resource tables (`calib` may be `none`: raw ilreco energies); `stitching`: `0` two separate grids, `1` join and add the two calibrated energies, `2` join with the energy from the block energies of both showers (in use); `merge_radius` in cm. A missing value gives `stitching` 1 and `merge_radius` 8.94.
 - A job that loads the plugin for a run without `/ECAL/ilreco/config`, and without `-PILRECO:PROFILE_DIR` and `-PILRECO:CALIB`, stops with an error that names the table. Jobs that do not load the plugin read none of these tables.
 - Read without change: `/ECAL/bad_block` and `/FCAL/block_quality` (blocks left out), `ECAL/ecal_parms`, `FCAL/fcal_parms`, `FCAL/shower_timing_correction` (time corrections), the ECAL and FCAL geometry.
 
@@ -252,6 +253,13 @@ All optional, `-PILRECO:<name>=<value>`; a parameter on the command line replace
 | `SLICE_SEED_E` | 0.030 | GeV: a pulse above this starts a time slice |
 | `TIME_WINDOW` | 10 | ns: a slice takes, per block, the pulse nearest its seed within this |
 | `STITCH_DT` | 10 | ns: a crystal and a glass shower join only if their times differ by at most this |
+| `STITCH_MATCH` | 2 | 2: linked groups; 1: each glass shower to its nearest crystal shower (master); 0: one glass shower per crystal shower |
+| `JOIN_SPLIT` | 1 | 1: energy-sharing test before joining; 0: distance and time only (master) |
+| `JOIN_D0`, `JOIN_LAMBDA`, `JOIN_TOL` | 3.625, 1.8, 2 | cm, cm, factor of the energy-sharing test |
+| `STITCH_CALIB` | 1 | 1: crystal and glass parts each with their own scale; 0: one scale for the sum (master) |
+| `FLAG_JOINED`, `FLAG_POSITION` | 0, 1 | which showers carry `isNearBorder`: joined ones; by position (1: only without stitching, 2: also showers left alone) |
+| `SPLIT_CRYSTAL`, `SPLIT_GLASS` | -1, -1 | two-photon split of each cluster peak, accepted when χ² per degree of freedom improves by more than this; negative: off |
+| `ZCAL` | 573 | cm: distance to the calorimeter in the split's mass cut; no effect with the split off |
 | `TIME_CORRECTION` | 1 | 1: shower times corrected as the default showers' are; 0: energy-weighted hit time |
 | `MIN_BLOCKS` | 2 | showers with fewer blocks, after stitching, are dropped; 1 keeps single-block showers (for use by tag) |
 | `MIN_SHOWER_E` | 0 | GeV: showers below this, after stitching and calibration, are dropped (the default showers drop below 50 MeV) |
@@ -316,6 +324,8 @@ Does the remaining bunch difference change the analysis? Two `DEFTAG` jobs on th
 
 ### Stitching
 
+These are the measurements of pull request 1295, the rule in master. The update in pull request 1300 is measured on [Joining and separation](../ilreco-joining/).
+
 A photon near the crystal–glass border leaves energy in both grids, and ILRECO reconstructs the two grids separately. Stitching must join the pieces of one photon and leave two photons apart. Measured on 18 704 events of the first block, with stitching (setting 2) and without (setting 0).
 
 ![Three panels. Top: distance between separate crystal and glass showers without stitching, 795 pairs closer than 8.94 cm. Middle: with stitching, 0 pairs of two separate showers closer than 8.94 cm, 121 pairs where one shower is already joined. Bottom: two-photon mass of 1201 pairs with at least one joined shower, peak 130.9 ± 1.0 MeV, width 7.8 ± 1.0 MeV, about 137 π⁰.](../../../assets/give-back-ilreco/V2-stitching.png)
@@ -335,7 +345,7 @@ A photon near the crystal–glass border leaves energy in both grids, and ILRECO
 | π⁰ window 100–170 MeV, pairs with a joined shower | 440, median 131.0 MeV | 436, median 131.0 MeV |
 
 - **Why the flag mattered.** halld_recon's `DNeutralShower` adds a crystal and a glass shower into one photon when both carry `isNearBorder` and lie within 8.94 cm. ILRECO had set the flag on showers it had already joined, so two joined showers lying close were joined again (27 pairs; in the clear cases one photon in two pieces). With stitching off, ILRECO now flags 3316 crystal and 6392 glass showers by position and leaves the showers themselves unchanged (18 699 of 18 699 events), so `DNeutralShower` joins as for the default showers.
-- **Still open: a crystal piece beside a joined shower.** 121 pairs of a joined shower and a piece of the other grid lie within 8.94 cm (middle panel, orange below 8.94 cm). In 102 of them the piece is a separate crystal shower; the pair masses are 2–9 MeV, so these are pieces of one photon. Joining them needs a joined shower to take a second crystal piece too.
+- **A crystal piece beside a joined shower** (solved in pull request 1300 by joining linked groups). 121 pairs of a joined shower and a piece of the other grid lie within 8.94 cm (middle panel, orange below 8.94 cm). In 102 of them the piece is a separate crystal shower; the pair masses are 2–9 MeV, so these are pieces of one photon. Joining them needs a joined shower to take a second crystal piece too.
 
 ### Calibration database route
 
@@ -352,10 +362,11 @@ A photon near the crystal–glass border leaves energy in both grids, and ILRECO
 <details>
 <summary>For experts: sources</summary>
 
-- Code: [pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295), branch `ilreco`, commit `f6494831d` on master `3999b4275`; the plugin's `README.md`.
+- Code: [pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295) (merged) and [pull request 1300](https://github.com/JeffersonLab/halld_recon/pull/1300) (open, commit `9c6b09363`); the plugin's `README.md`.
 - The previous standalone plugin: `ilreco_ai`, branch `ilreco_ai`, commit `ed1e50e3e` (local to the program).
 - Scripts in the program's `space-ecal/ilreco-branch/scripts/`: comparison `02`–`04`; time slices `14`, `16`, `17`; full chain `18`, `20`, `22`; analysis with `DEFTAG` `26`, `27` with the printer and replay plugin `test/bunch_check`; figures of the analysis test and stitching `28`; CCDB route `25`. Stitching numbers: `checks/stitch_*.py`.
 - Records: `space-ecal/ilreco-branch/decisions.md` (IL-D-16 to IL-D-19, IL-D-user-6 to IL-D-user-9).
-- Why time slices, with all measurements: [ILRECO in halld_recon: pulses, time slices and the bunch](../ilreco-timing/).
+- Why time slices, with all measurements: [RF time](../ilreco-timing/).
+- Joining at the border, with all measurements: [Joining and separation](../ilreco-joining/).
 
 </details>

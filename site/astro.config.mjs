@@ -38,7 +38,8 @@ export default defineConfig({
           label: 'ILRECO',
           items: [
             { label: 'Profile-based island clustering', slug: 'ilreco' },
-            { label: 'In halld_recon: pulses, time slices, bunch', slug: 'internal/ilreco-timing' },
+            { label: 'RF time', slug: 'internal/ilreco-timing' },
+            { label: 'Joining and separation', slug: 'internal/ilreco-joining' },
             { label: 'Implementation', slug: 'internal/give-back-ilreco' },
           ],
         },

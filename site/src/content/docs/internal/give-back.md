@@ -37,7 +37,7 @@ Updated 23 December 2026 by the forward calorimeter (ECAL) program. The ILRECO s
 <caption>The give-back, 23 December 2026</caption>
 <thead><tr><th>Piece</th><th>Where it goes</th><th>State</th></tr></thead>
 <tbody>
-<tr><td>ILRECO plugin <code>ilreco</code></td><td>halld_recon, <code>src/plugins/Utilities/ilreco/</code></td><td>merged 21 December (pull request 1295, approved)</td></tr>
+<tr><td>ILRECO plugin <code>ilreco</code></td><td>halld_recon, <code>src/plugins/Utilities/ilreco/</code></td><td>merged 21 December (pull request 1295, approved); update of the joining at the crystal-glass border open as <a href="https://github.com/JeffersonLab/halld_recon/pull/1300">pull request 1300</a></td></tr>
 <tr><td>ILRECO settings and file entries, four tables</td><td>CCDB <code>/ECAL/ilreco/</code>, runs <code>0-</code>, <code>default</code></td><td>loaded 20 December</td></tr>
 <tr><td>ILRECO shower profiles and energy calibration from simulation, three files</td><td>resources <code>ECAL/ilreco/</code></td><td>placed 20 December</td></tr>
 <tr><td>ilreco library, release v1.0.0</td><td><a href="https://github.com/emcal/ilreco">emcal/ilreco</a></td><td>released; the plugin includes it unchanged</td></tr>
@@ -58,7 +58,7 @@ Updated 23 December 2026 by the forward calorimeter (ECAL) program. The ILRECO s
 hd_root -PPLUGINS=ilreco -PDEFTAG:DECALShower=ILRECO -PDEFTAG:DFCALShower=ILRECO ...
 ```
 
-Classes, steps per event, parameters, build and tests: [HallD Recon Implementation Details](../give-back-ilreco/).
+Classes, steps per event, parameters, build and tests: [HallD Recon Implementation Details](../give-back-ilreco/). Joining at the crystal-glass border: [Joining and separation](../ilreco-joining/).
 
 **Build.** The plugin builds with SCons. Master's CMake could not be configured in the program's build image; with the target-based CMake of pull request 1294 the plugin builds from one line, `halld_add_plugin(ilreco)`.
 
