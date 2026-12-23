@@ -14,12 +14,14 @@ tableOfContents:
 <dl>
 <dt>What was done</dt>
 <dd>The program's calibration of the forward calorimeter (crystal block gains, lead-glass block gains, the crystal energy level) was rebuilt as a pipeline of scripted stages with checks between them, and run for the 2025-01 run period on the collaboration's live database (snapshot of 17 December 2026). Earlier passes had used a database copy pinned to August. The output, package 1, is a folder of constants in the collaboration's file formats.</dd>
+<dt>In the database since 23 December 2026</dt>
+<dd>After the collaboration's green light, package 1 was loaded into the collaboration's calibration database for five run ranges: 132194-132333, 132334-132359, 132360-132397, 132398-132467 and 133526-133606. They hold 273 of the 1662 physics runs of 2025-01; the other runs keep their earlier constants. The entries, and what to know when using them: <a href="../give-back/#calibration-database-constants-for-2025-01">Give-back</a>. The calibration of the whole run period is in progress.</dd>
 <dt>Same as the hand-made package</dt>
 <dd>On 13 held-out runs that no fit saw, package 1 and the hand-made package of the previous phase are equal within limits fixed before the measurement: crystal Compton relative width 2.106% → 2.105% (limit 0.05 point), crystal and glass π⁰ width over position within 0.005 point (limit 0.07 point). Package 1's glass energy scale sits 0.11-0.18% higher, close to the limit of its guard.</dd>
 <dt>Far better than the database as it stands</dt>
 <dd>On the 96 runs the gains were fitted on (in sample), package 1 narrows the crystal Compton distribution from 3.10% to 2.14% and the crystal π⁰ peak from 2.96% to 2.42% of its position. The narrowing comes from the block gains; the one-factor level step moves the scale but not the widths.</dd>
 <dt>What is missing</dt>
-<dd>No held-out measurement against the database as it stands exists on today's reconstruction. The pipeline still needs hand-written job lines for several stages, and nobody outside the program has run it on a second period. The effect of each accepted change has not been measured by removing it from package 1. Nothing is loaded into the collaboration's database. The phase was closed with these gaps listed (22 December); they carry over to the next phase.</dd>
+<dd>No held-out measurement against the database as it stands exists on today's reconstruction. The scripts that write the job lines were added after this run and checked against it, with no farm job run from them yet; nobody outside the program has run the pipeline on a second period. The effect of each accepted change has not been measured by removing it from package 1. No run has been reconstructed from the main database since the load. The phase was closed with these gaps listed (22 December); they carry over to the next phase.</dd>
 </dl>
 
 </div>
@@ -33,7 +35,7 @@ The methods, the per-block fits and the comparison plots in detail are on the [C
 <caption>Names used on this page</caption>
 <thead><tr><th>Name</th><th>What it is</th></tr></thead>
 <tbody>
-<tr><td><b>the database as it stands</b></td><td>the collaboration's live calibration database, no program constants</td></tr>
+<tr><td><b>the database as it stands</b></td><td>the collaboration's calibration database as of 17 December 2026, before package 1 was loaded; no program constants</td></tr>
 <tr><td><b>the hand-made package, today's pass</b></td><td>the previous phase's package, built step by step by hand, applied on the reconstruction made with the live database</td></tr>
 <tr><td><b>the hand-made package, August pass</b></td><td>the same package on the older reconstruction made with the August database copy (other glass energy curve, older reconstruction code)</td></tr>
 <tr><td><b>package 1</b></td><td>the pipeline's output</td></tr>
@@ -166,7 +168,7 @@ The term narrows the crystal Compton peak by 0.128 ± 0.004 point, as in the pre
 
 ## ILRECO calibration file
 
-The program's island reconstruction (ILRECO) needs its own energy curve. It was fitted against the default reconstruction on the same events, with a glass threshold of 0.50 GeV (the default reconstruction has no usable glass π⁰ below about 0.25 GeV). The file is valid only with package 1's gains. Its closure test met four of five checks; for events with one photon in each detector the two reconstructions differ by +0.38%, and by +1.19% at the edge between crystals and glass. In simulation the default reconstruction reads 2.0 ± 0.7% low at that edge and ILRECO is within 0.2 ± 0.4%, so the file was handed to the ILRECO work as a candidate, with the edge noted.
+The program's island reconstruction (ILRECO) needs its own energy curve. It was fitted against the default reconstruction on the same events, with a glass threshold of 0.50 GeV (the default reconstruction has no usable glass π⁰ below about 0.25 GeV). The file is valid only with package 1's gains. Its closure test met four of five checks; for events with one photon in each detector the two reconstructions differ by +0.38%, and by +1.19% at the edge between crystals and glass. In simulation the default reconstruction reads 2.0 ± 0.7% low at that edge and ILRECO is within 0.2 ± 0.4%, so the file was handed to the ILRECO work as a candidate, with the edge noted. It was not loaded with package 1: it was fitted with a newer version of the ILRECO plugin than the one merged into halld_recon. Until it is loaded, ILRECO applies its simulation curve to package 1's gains.
 
 ## Limits and open items
 
@@ -175,7 +177,7 @@ The program's island reconstruction (ILRECO) needs its own energy curve. It was 
 - **Two crystal scales.** With the crystal π⁰ peak at the π⁰ mass (135.00 MeV), the crystal Compton median reads 0.988, 1.2% below 1. The level follows the π⁰ by design; the difference between the two reactions is measured, not explained.
 - **Fit shrink.** In an injection test the block fit recovered 0.967-0.970 of a known crystal scale: it shrinks deviations by about 3%. Package 1 does not correct for it.
 - **Effect of each change.** No accepted change (the live database pass, the level step, the π⁰ re-selection, the glass switch in the fit) was removed from package 1 and measured on its own.
-- **Pipeline.** Several stages still need hand-written job lines; values such as the gain-change run 133526, the run-range bounds and the 8 reconstruction chunks are still written in scripts; a second run period has not been run from the runbook by someone else.
+- **Pipeline.** In this run several stages used hand-written job lines, and the gain-change run 133526, the run-range bounds and the 8 reconstruction chunks were written in the scripts. Since 22 December one script sets a new period's folders and run numbers and another writes the job lines ([Calibration how-to](../calibration-guide/)); for 2025-01 they reproduce the fit lines and the ten gain files. No farm job has been run from them, and nobody has run a second run period yet.
 - **Coverage.** Package 1 covers five gain ranges, runs 132194-132467 and 133526-133606; run 132468 and runs from 133607 on are not covered.
 - **Not read.** The η → γγ check listed for the score was not measured.
 
@@ -190,7 +192,7 @@ All paths are in the program's repository (halld-goes-brrr). Record codes: EC-U 
 - **Held-out score:** rule `space-ecal/phase15-pipeline/expectation-81.md` (EC-U-456), scorer `scripts/ecal/1327_p15_score_a.py` (md5 b41626c9), noise `sa/sigma0.yaml` (56a2e767), result `sa/score.yaml` (c61350d6), mean of the deciding lines in units of their limit M = −0.009; figures `scripts/ecal/1329_p15_s9_figs.py`; record `space-ecal/internal/decisions/S9-package1/`.
 - **Fit-run rows:** expectation-83 (L0, control K), -84 (A, glass switch off and on), -85 (share term for package 1 and L2c); reader `scripts/ecal/1336_p15_l0_read.py` (joint fit of a pair, paired run bootstrap); figures `1337_p15_l0_figs.py` (with version names), `1338_p15_report_rows.py`; numbers `/data/halld-goes-brrr/ecal/phase15/{l0,a,l2c}/read/`.
 - **Closure:** expectation-78 (runs 132284, 132361, 132426, 133548; first 8000 events per skim file).
-- **Package:** `space-ecal/internal/phase15-pipeline/pk/package/` (README, MANIFEST.sha256 md5 21b2715c, load commands). Re-selection setting rs1kh (EC-D-472); blocks without a point keep the gain in force (EC-D-449).
+- **Package:** `space-ecal/internal/phase15-pipeline/pk/package/` (README, MANIFEST.sha256 md5 21b2715c). Loaded 23 December 2026, 1:59 a.m. US Eastern, assignments 839895-839908; script, log and the values before the load: `space-ecal/phase15-pipeline/load/`. Re-selection setting rs1kh (EC-D-472); blocks without a point keep the gain in force (EC-D-449).
 - **ILRECO:** expectation-82, EC-D-480 (glass threshold), EC-D-481 (candidate with the edge note); file `calib_data_pk1_v1.txt`.
 - **Fit shrink:** expectation-58, EC-D-458. **Event count of the pass:** expectation-51 (125 465 565 events planned, 110 runs).
 - **Cost:** about 4 870 core-hours for the phase (reconstruction pass 4 573), program total 25 561 of 30 000 (22 December).
