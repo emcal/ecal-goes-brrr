@@ -19,15 +19,15 @@ export const decide = `flowchart TB
 Some figures on this page come from 2025-01 GlueX runs (132404, and 132284, 132361, 132426, 133548). Do not share outside the GlueX collaboration.
 :::
 
-23 December 2026. This page covers [pull request 1300](https://github.com/JeffersonLab/halld_recon/pull/1300) of halld_recon (commit `9c6b09363`), open for review. It changes the plugin that came in with pull request 1295, merged on 21 December.
+This page covers [pull request 1300](https://github.com/JeffersonLab/halld_recon/pull/1300) of halld_recon (commit `9c6b09363`), merged on 23 December and now the default behaviour of the plugin in master. It changes the plugin that came in with pull request 1295, merged on 21 December.
 
 :::note[In short]
 - **The problem.** The forward calorimeter is a square of lead-tungstate crystals (ECAL) inside lead glass (FCAL). A photon that lands at the border leaves energy in both, and two photons can land on either side of it. The reconstruction must join the first case and separate the second.
-- **Two photons are now separated.** Pairs 6 cm apart on opposite sides of the line are told apart in 76% of cases, against 12% for the merged version and 11% for the default reconstruction ([figure](#how-often-two-photons-are-told-apart)).
-- **One photon stays one shower.** On the glass side of the line, 0.7% of single photons get an extra shower, against 6.6% (merged) and 2.6% (default) ([figure](#single-photons)).
-- **Physics samples.** In simulated η → 3π⁰, 76.0% of the photons at the line are found right, against 74.5% (merged) and 71.7% (default) ([figure](#physics-samples)).
+- **Two photons are now separated.** Pairs 6 cm apart on opposite sides of the line are told apart in 76% of cases, against 12% for the earlier version and 11% for the default reconstruction ([figure](#how-often-two-photons-are-told-apart)).
+- **One photon stays one shower.** On the glass side of the line, 0.7% of single photons get an extra shower, against 6.6% (earlier) and 2.6% (default) ([figure](#single-photons)).
+- **Physics samples.** In simulated η → 3π⁰, 76.0% of the photons at the line are found right, against 74.5% (earlier) and 71.7% (default) ([figure](#physics-samples)).
 - **Still worse than the default:** two photons deep in the glass. The default tells them apart from 5.3 cm, ILRECO from 6.9 cm ([figure](#deep-in-the-glass)).
-- **Real data:** the π⁰ yield and peak are the same in both ILRECO versions ([figure](#two-photon-mass-peaks)), and the new version leaves no more pieces beside π⁰ photons than the merged one ([figure](#separate-showers-at-the-line)). The gain in separation itself is measured in simulation, where the true photons are known.
+- **Real data:** the π⁰ yield and peak are the same in both ILRECO versions ([figure](#two-photon-mass-peaks)), and the new version leaves no more pieces beside π⁰ photons than the earlier one ([figure](#separate-showers-at-the-line)). The gain in separation itself is measured in simulation, where the true photons are known.
 :::
 
 <details>
@@ -36,8 +36,8 @@ Some figures on this page come from 2025-01 GlueX runs (132404, and 132284, 1323
 - **Shower:** the reconstructed photon in a calorimeter: energy, position and time, built from neighbouring blocks.
 - **The line:** the border between the crystals and the glass, a square 83.6 cm wide around the beam. "Crystal side" and "glass side" are the zones next to it.
 - **Default reconstruction:** the standard island showers of halld_recon after `DNeutralShower`, the step that joins crystal and glass showers.
-- **ILRECO merged (PR 1295):** the plugin as it is in the master branch today.
-- **ILRECO new (PR 1300):** the plugin with the changes described here.
+- **ILRECO earlier (PR 1295):** the plugin as it was in the master branch from 21 to 23 December.
+- **ILRECO new (PR 1300):** the plugin with the changes described here, in the master branch since 23 December.
 - **Told apart:** each of the two photons has its own shower, with position and energy within the scoring tolerances.
 - **Found right:** the same for a photon of a physics sample: one shower for one photon.
 - **Extra shower:** a second shower near a single photon, a piece broken off.
@@ -50,9 +50,9 @@ Some figures on this page come from 2025-01 GlueX runs (132404, and 132284, 1323
 
 ILRECO reconstructs the crystals and the glass separately and then decides which showers belong together. The figure shows two simulated events at the line (green). Coloured squares are blocks with energy, crosses are the true photons, circles are the reconstructed showers.
 
-![Four event displays. Top: one 8 GeV photon at the line, two showers of 7.45 and 0.35 GeV in the merged version, one of 7.77 GeV in the new version. Bottom: two 1.5 GeV photons 6 cm apart, one shower of 2.86 GeV in the merged version, two of 1.65 and 1.63 GeV in the new version.](../../../assets/ilreco-joining/JOIN-0-events.png)
+![Four event displays. Top: one 8 GeV photon at the line, two showers of 7.45 and 0.35 GeV in the earlier version, one of 7.77 GeV in the new version. Bottom: two 1.5 GeV photons 6 cm apart, one shower of 2.86 GeV in the earlier version, two of 1.65 and 1.63 GeV in the new version.](../../../assets/ilreco-joining/JOIN-0-events.png)
 
-*Top: one photon of 8 GeV. The merged version leaves a 0.35 GeV piece in the crystals. Bottom: two photons of 1.5 GeV, 6 cm apart. The merged version makes one shower of 2.86 GeV out of them. The events were picked to show the two faults; how often they happen is measured below.*
+*Top: one photon of 8 GeV. The earlier version leaves a 0.35 GeV piece in the crystals. Bottom: two photons of 1.5 GeV, 6 cm apart. The earlier version makes one shower of 2.86 GeV out of them. The events were picked to show the two faults; how often they happen is measured below.*
 
 ## What the pull request changes
 
@@ -62,7 +62,7 @@ ILRECO reconstructs the crystals and the glass separately and then decides which
 
 The three changes repair different faults. The next figure adds them one at a time.
 
-![Three panels of bars for the merged version, plus linked groups, plus the energy-sharing test, plus own scales. Extra showers on the glass side: 6.64, 0.51, 0.74, 0.74%. Pairs 6 cm apart told apart: 11.8, 0.4, 75.7, 75.7%. Energy width on the crystal side: 5.39, 5.39, 5.40, 3.97%.](../../../assets/ilreco-joining/JOIN-1-three-changes.png)
+![Three panels of bars for the earlier version, plus linked groups, plus the energy-sharing test, plus own scales. Extra showers on the glass side: 6.64, 0.51, 0.74, 0.74%. Pairs 6 cm apart told apart: 11.8, 0.4, 75.7, 75.7%. Energy width on the crystal side: 5.39, 5.39, 5.40, 3.97%.](../../../assets/ilreco-joining/JOIN-1-three-changes.png)
 
 *Linked groups alone remove the extra showers (6.6 → 0.5%) but join almost every photon pair (0.4% told apart). The energy-sharing test brings the pairs back (75.7%) and costs 0.2 points of extra showers. The two scales narrow the energy (5.4 → 4.0%). The three are needed together.*
 
@@ -84,7 +84,7 @@ of the energy of both, with `JOIN_D0` 3.625 cm, `JOIN_LAMBDA` 1.8 cm and `JOIN_T
 
 *At 2, the value in use, 0.9% of one-photon pairs stay in two pieces. At 1 it is 4.7%. The two halves of the simulation (solid, dashed) give the same curves.*
 
-The time cut is unchanged from the merged version: 10 ns.
+The time cut is unchanged from the earlier version: 10 ns.
 
 ![Histogram of crystal time minus glass time for 3946 real pairs closer than 8.94 cm, logarithmic. 2953 are within 10 ns.](../../../assets/ilreco-joining/JOIN-20-time.png)
 
@@ -92,7 +92,7 @@ The time cut is unchanged from the merged version: 10 ns.
 
 ### Linked groups
 
-The merged version joins each glass shower to its nearest crystal shower. A second crystal piece of the same photon then stays separate. Now showers connected by links, directly or through another shower, become one.
+The earlier version joins each glass shower to its nearest crystal shower. A second crystal piece of the same photon then stays separate. Now showers connected by links, directly or through another shower, become one.
 
 Joining through a third shower could collect too much. It does not: the groups are small and light.
 
@@ -102,9 +102,9 @@ Joining through a third shower could collect too much. It does not: the groups a
 
 The setting was compared with five others on real data. The step `DNeutralShower` was reproduced in a script for this. The first panel counts pieces left beside a joined photon. The other two count two kinds of wrong join made by the later step `DNeutralShower`: showers of different times, and a joined shower joined again.
 
-![Three panels of bars for six joining settings. Linked groups leave 9 pieces per 100 joined photons, the merged rule 14, and cause no join over 10 ns and no second join.](../../../assets/ilreco-joining/JOIN-21-settings-data.png)
+![Three panels of bars for six joining settings. Linked groups leave 9 pieces per 100 joined photons, the earlier rule 14, and cause no join over 10 ns and no second join.](../../../assets/ilreco-joining/JOIN-21-settings-data.png)
 
-*Linked groups leave 9 pieces per 100 joined photons (merged rule: 14) and give 0 in both other panels. The last setting leaves 7, but joins 20 pairs with times more than 10 ns apart and 151 showers a second time. Run 132404, 37 301 events. The energy-sharing test did not exist yet, so "linked groups" here is one of the three changes, not the final version.*
+*Linked groups leave 9 pieces per 100 joined photons (earlier rule: 14) and give 0 in both other panels. The last setting leaves 7, but joins 20 pairs with times more than 10 ns apart and 151 showers a second time. Run 132404, 37 301 events. The energy-sharing test did not exist yet, so "linked groups" here is one of the three changes, not the final version.*
 
 ![Fitted pi0 peak of all photon pairs for the six settings: 130.3 to 131.0 MeV, each with an error of 0.4 MeV and about 2100 pi0.](../../../assets/ilreco-joining/JOIN-22-settings-pi0.png)
 
@@ -112,15 +112,15 @@ The setting was compared with five others on real data. The step `DNeutralShower
 
 ### Energy of a joined shower
 
-The two detectors need different energy scales. The merged version adds the hit energies and multiplies the sum by the scale of the detector that holds more. The new version multiplies the crystal hits by the crystal scale and the glass hits by the glass scale.
+The two detectors need different energy scales. The earlier version adds the hit energies and multiplies the sum by the scale of the detector that holds more. The new version multiplies the crystal hits by the crystal scale and the glass hits by the glass scale.
 
 ![Energy scales against energy for two calibration files. Simulation file: crystals 1.02, glass 0.86 at 9 GeV, 18% apart. Real-data file: the two curves agree within 2.3% above 2.5 GeV.](../../../assets/ilreco-joining/JOIN-16-two-scales.png)
 
 *In the simulation file the scales are 18% apart at 9 GeV. In the real-data file of the new gains they agree within 2.3% above 2.5 GeV. The change therefore matters most in simulation and in runs that use the simulation file.*
 
-![Measured over true energy against the crystal share of the shower. Merged version: 0.93 just below one half, 1.06 just above. New version: no step.](../../../assets/ilreco-joining/JOIN-17-energy-jump.png)
+![Measured over true energy against the crystal share of the shower. Earlier version: 0.93 just below one half, 1.06 just above. New version: no step.](../../../assets/ilreco-joining/JOIN-17-energy-jump.png)
 
-*Simulated single photons of 8, 12 and 16 GeV at the line. Grey: showers; points: median, bars: central 68%. The merged version steps by 13% where the larger share changes detector. The new version has no step. Showers with under a third of their energy in the crystals still read low and spread widely in both versions.*
+*Simulated single photons of 8, 12 and 16 GeV at the line. Grey: showers; points: median, bars: central 68%. The earlier version steps by 13% where the larger share changes detector. The new version has no step. Showers with under a third of their energy in the crystals still read low and spread widely in both versions.*
 
 ## Two photons at the line
 
@@ -128,7 +128,7 @@ The simulation places two photons of random energies at a known distance and cou
 
 ### How often two photons are told apart
 
-![Stacked outcome per distance for pairs across the line, three methods. At 6 cm: default 10.9% told apart, merged 11.8%, new 75.8%. At 8 cm: 55.5, 46.2, 93.7%. From 10 cm all are above 93%.](../../../assets/ilreco-joining/JOIN-4-cross-pairs.png)
+![Stacked outcome per distance for pairs across the line, three methods. At 6 cm: default 10.9% told apart, earlier 11.8%, new 75.8%. At 8 cm: 55.5, 46.2, 93.7%. From 10 cm all are above 93%.](../../../assets/ilreco-joining/JOIN-4-cross-pairs.png)
 
 *Pairs with one photon on each side of the line, about 4200 per distance. At 5 cm the new version tells half of them apart; the other two need about 8 cm. At 3 cm and below no method does.*
 
@@ -140,9 +140,9 @@ The simulation places two photons of random energies at a known distance and cou
 
 One photon is held at a fixed position and the second is moved away from it. The figure gives the distance at which half of the pairs are told apart. Lower is better.
 
-![Half-distance against the position of the first photon. Near the line the new version is lowest: 5.2 cm on the crystal side and 6.6 cm on the glass side, merged 6.5 and 7.9, default 7.2 and 7.2. Deep in both detectors the default is lower.](../../../assets/ilreco-joining/JOIN-6-half-distance.png)
+![Half-distance against the position of the first photon. Near the line the new version is lowest: 5.2 cm on the crystal side and 6.6 cm on the glass side, earlier 6.5 and 7.9, default 7.2 and 7.2. Deep in both detectors the default is lower.](../../../assets/ilreco-joining/JOIN-6-half-distance.png)
 
-*Crystal side: 5.2 cm (merged 6.5, default 7.2). Glass side: 6.6 cm (7.9, 7.2). Away from the line the two ILRECO versions agree, and the default separates closer pairs: 2.7 against 3.6 cm deep in the crystals, 5.3 against 6.9 cm deep in the glass.*
+*Crystal side: 5.2 cm (earlier 6.5, default 7.2). Glass side: 6.6 cm (7.9, 7.2). Away from the line the two ILRECO versions agree, and the default separates closer pairs: 2.7 against 3.6 cm deep in the crystals, 5.3 against 6.9 cm deep in the glass.*
 
 ![Share told apart against the position of the second photon for six positions of the first photon.](../../../assets/ilreco-joining/JOIN-8-curves.png)
 
@@ -154,7 +154,7 @@ One photon is held at a fixed position and the second is moved away from it. The
 
 ### A third shower beside two photons
 
-![Pairs more than 10 cm apart with a third shower: default 5.8, 3.0, 3.5, 3.8% in four regions; merged 0.2, 0.1, 0.6, 0.2%; new 0.1, 0.1, 0.1, 0.2%.](../../../assets/ilreco-joining/JOIN-9-third-shower.png)
+![Pairs more than 10 cm apart with a third shower: default 5.8, 3.0, 3.5, 3.8% in four regions; earlier 0.2, 0.1, 0.6, 0.2%; new 0.1, 0.1, 0.1, 0.2%.](../../../assets/ilreco-joining/JOIN-9-third-shower.png)
 
 *When the photons are well apart, a third shower is a broken-off piece. The new version has one in 0.1-0.2% of pairs, the default in 3.0-5.8%.*
 
@@ -164,15 +164,15 @@ A joining rule that separates pairs could break single photons. Simulated single
 
 ![Five rows against energy for the crystal side and glass side of the line: photons found, extra showers, energy width, energy scale, position width.](../../../assets/ilreco-joining/JOIN-10-single-line.png)
 
-*At the line, averaged over energy. Extra showers on the glass side: 0.7% (merged 6.6, default 2.6). Energy width on the crystal side: 4.0% (5.4, 4.4); on the glass side 9.8% (10.1, 9.9). On the glass side above 12 GeV all three methods read low and wide in this simulation.*
+*At the line, averaged over energy. Extra showers on the glass side: 0.7% (earlier 6.6, default 2.6). Energy width on the crystal side: 4.0% (5.4, 4.4); on the glass side 9.8% (10.1, 9.9). On the glass side above 12 GeV all three methods read low and wide in this simulation.*
 
 ![The same five rows for photons next to the beam hole, inside the crystals and inside the glass, default and new version.](../../../assets/ilreco-joining/JOIN-11-single-away.png)
 
 *Away from the line, default and new version. ILRECO breaks fewer photons in all three regions. Next to the beam hole both methods have a wide energy spread (35-40% above 4 GeV).*
 
-Only the joining changed, so the merged and the new version should agree here. The next figure draws their difference.
+Only the joining changed, so the earlier and the new version should agree here. The next figure draws their difference.
 
-![New minus merged version for photons found, extra showers and energy width in three regions: all differences are zero or small, at most 0.30 points.](../../../assets/ilreco-joining/JOIN-33-single-away-difference.png)
+![New minus earlier version for photons found, extra showers and energy width in three regions: all differences are zero or small, at most 0.30 points.](../../../assets/ilreco-joining/JOIN-33-single-away-difference.png)
 
 *Largest differences: 0.05 points in photons found, 0.02 in energy width, 0.30 in extra showers (20 GeV, inside the glass). The bars are the error of one version alone; both read the same events.*
 
@@ -182,7 +182,7 @@ Pairs at chosen distances are a test case. These samples have the photon energie
 
 ![Photons found right for nine samples and three methods. eta to 3 pi0: 74.7, 78.1, 78.4%. At the line: 71.7, 74.5, 76.0%. Photon pairs at the line: 44.9, 50.4, 52.3%. Pairs in glass: 48.0, 45.8, 45.9%.](../../../assets/ilreco-joining/JOIN-12-physics-found.png)
 
-*The new version finds more photons right than the merged one at the line (η → 3π⁰: 74.5 → 76.0%, photon pairs: 50.4 → 52.3%, errors 0.5%) and lies within 0.5 points of it elsewhere. It is ahead of the default everywhere except for pairs in the glass (45.9 against 48.0%).*
+*The new version finds more photons right than the earlier one at the line (η → 3π⁰: 74.5 → 76.0%, photon pairs: 50.4 → 52.3%, errors 0.5%) and lies within 0.5 points of it elsewhere. It is ahead of the default everywhere except for pairs in the glass (45.9 against 48.0%).*
 
 ![Energy resolution of photons found right: eta to 3 pi0 at the line 7.44, 7.20, 6.65%; pi0 at the line 5.37, 5.69, 5.02%.](../../../assets/ilreco-joining/JOIN-13-physics-resolution.png)
 
@@ -206,29 +206,29 @@ The ILRECO lists also hold showers of other beam bunches, which an analysis remo
 
 ### Two-photon mass peaks
 
-![Two-photon mass spectra, three methods by three pairings, with fits. One photon in each detector: default 3233 ± 144 pi0 at 134.8 MeV, merged 3328 ± 154 at 134.6, new 3330 ± 158 at 134.6.](../../../assets/ilreco-joining/JOIN-24-real-pi0.png)
+![Two-photon mass spectra, three methods by three pairings, with fits. One photon in each detector: default 3233 ± 144 pi0 at 134.8 MeV, earlier 3328 ± 154 at 134.6, new 3330 ± 158 at 134.6.](../../../assets/ilreco-joining/JOIN-24-real-pi0.png)
 
-*Rows: method; columns: where the photons landed. Red: Gaussian plus quadratic background; dashed: the background. With one photon in each detector the new version finds 3330 ± 158 π⁰, the merged 3328 ± 154, the default 3233 ± 144; the peaks agree within 0.2 MeV. The improvement at the line is too small a part of these pairs to show here. The peak of two glass photons lies near 133 MeV in all three methods.*
+*Rows: method; columns: where the photons landed. Red: Gaussian plus quadratic background; dashed: the background. With one photon in each detector the new version finds 3330 ± 158 π⁰, the earlier 3328 ± 154, the default 3233 ± 144; the peaks agree within 0.2 MeV. The improvement at the line is too small a part of these pairs to show here. The peak of two glass photons lies near 133 MeV in all three methods.*
 
 ### Separate showers at the line
 
-![Distance between in-time crystal and glass showers. Below 9 cm: 354 pairs in the default, 1048 in the merged version, 2647 in the new version.](../../../assets/ilreco-joining/JOIN-25-real-distances.png)
+![Distance between in-time crystal and glass showers. Below 9 cm: 354 pairs in the default, 1048 in the earlier version, 2647 in the new version.](../../../assets/ilreco-joining/JOIN-25-real-distances.png)
 
-*The merged version joins almost everything below 8.94 cm (dashed), which leaves a step. In the new version the distribution continues down to about 5 cm: 2647 pairs stay separate below 9 cm, against 1048 (merged) and 354 (default). Real data do not say which of them are two photons.*
+*The earlier version joins almost everything below 8.94 cm (dashed), which leaves a step. In the new version the distribution continues down to about 5 cm: 2647 pairs stay separate below 9 cm, against 1048 (earlier) and 354 (default). Real data do not say which of them are two photons.*
 
 If the new version broke single photons, more showers would appear beside photons from π⁰ decays. The next figure counts the showers within 10 cm of a photon at the line (within 6 cm of it), for pairs of each mass.
 
-![Showers beside photons at the line against pair mass. In time, at the pi0 peak: 5.6 per 100 photons in the new version, 5.3 merged, 4.0 default. At another time: both ILRECO versions agree and lie above the default.](../../../assets/ilreco-joining/JOIN-32-real-neighbours.png)
+![Showers beside photons at the line against pair mass. In time, at the pi0 peak: 5.6 per 100 photons in the new version, 5.3 earlier, 4.0 default. At another time: both ILRECO versions agree and lie above the default.](../../../assets/ilreco-joining/JOIN-32-real-neighbours.png)
 
-*Top: at the π⁰ peak the new version has 5.6 ± 0.3 in-time showers per 100 photons and the merged one 5.3 ± 0.3: no sign of more broken photons. The default has 4.0 ± 0.3. At higher masses, where most pairs are chance combinations, the new version has more, as expected if it keeps more photons apart. Bottom: showers of other beam bunches. Both ILRECO versions keep them and agree with each other; the timing cut of an analysis removes them. The two spikes near 55 and 85 MeV are the same in both versions; their cause was not traced.*
+*Top: at the π⁰ peak the new version has 5.6 ± 0.3 in-time showers per 100 photons and the earlier one 5.3 ± 0.3: no sign of more broken photons. The default has 4.0 ± 0.3. At higher masses, where most pairs are chance combinations, the new version has more, as expected if it keeps more photons apart. Bottom: showers of other beam bunches. Both ILRECO versions keep them and agree with each other; the timing cut of an analysis removes them. The two spikes near 55 and 85 MeV are the same in both versions; their cause was not traced.*
 
-### The merged version with the new calibration file
+### The earlier version with the new calibration file
 
-Until pull request 1300 is merged, the plugin in master reads the same calibration file and applies it with its older rule.
+A build of master from before 23 December reads the same calibration file and applies it with the older rule. This figure shows what that changes.
 
-![Energy ratio merged over new for 15595 joined showers: median 1.0000, 0.6% differ by more than 2%.](../../../assets/ilreco-joining/JOIN-26-merged-with-data-file.png)
+![Energy ratio earlier over new for 15595 joined showers: median 1.0000, 0.6% differ by more than 2%.](../../../assets/ilreco-joining/JOIN-26-earlier-with-data-file.png)
 
-*15 595 showers joined from the same pieces in both versions. Their energies agree: the median ratio is 1.0000, and 0.6% differ by more than 2%, because the two scales in this file are nearly equal. The versions differ in what they join: the merged version makes 22 964 joined showers in this sample, the new one 17 814.*
+*15 595 showers joined from the same pieces in both versions. Their energies agree: the median ratio is 1.0000, and 0.6% differ by more than 2%, because the two scales in this file are nearly equal. The versions differ in what they join: the earlier version makes 22 964 joined showers in this sample, the new one 17 814.*
 
 ### Calibration
 
@@ -258,19 +258,19 @@ The ilreco library can also test whether one cluster peak is really two photons.
 
 ![Three scatter plots of shower energy: PR 1300 with old settings against PR 1295; default showers with and without the plugin; neutral showers with and without the plugin. No event differs in 19 998.](../../../assets/ilreco-joining/JOIN-28-equality.png)
 
-*Top: with the old settings the new plugin gives the merged version's showers. Middle and bottom: loading the plugin changes neither the default showers nor the neutral showers. In each comparison 0 of 19 998 real events differ (run 132404). The pull request quotes 19 962 events from an earlier run of the default-list test.*
+*Top: with the old settings the new plugin gives the earlier version's showers. Middle and bottom: loading the plugin changes neither the default showers nor the neutral showers. In each comparison 0 of 19 998 real events differ (run 132404). The pull request quotes 19 962 events from an earlier run of the default-list test.*
 
-One fault of the merged version is repaired on the way. It reads the settings once per job. A job over two runs with different calibration files then uses the first run's file for both.
+One fault of the earlier version is repaired on the way. It reads the settings once per job. A job over two runs with different calibration files then uses the first run's file for both.
 
 ![Shower energy in the second run of a two-run job over the energy in a job on that run alone. Settings read once per job: ratios from 0.97 to 1.15. Read at every new run: exactly 1.](../../../assets/ilreco-joining/JOIN-29-two-runs.png)
 
-*Runs 132404 and 132468 in one job, 500 events of the second. Read once per job: energies off by up to 15%. Read at every new run: unchanged. Until the pull request is merged, runs with different files need separate jobs.*
+*Runs 132404 and 132468 in one job, 500 events of the second. Read once per job: energies off by up to 15%. Read at every new run: unchanged. Builds from before 23 December need separate jobs for runs with different files.*
 
 ILRECO can replace the default showers in a whole job (`-PDEFTAG`). Two checks of that use were repeated.
 
 ![RF bunch of the event with ILRECO as the default showers against the default reconstruction: same in 2927 of 2997 events for both plugin versions.](../../../assets/ilreco-joining/JOIN-30-deftag-bunch.png)
 
-*The event's RF bunch equals the default reconstruction's in 2927 of 2997 events (97.7%), with the same counts as the merged version.*
+*The event's RF bunch equals the default reconstruction's in 2927 of 2997 events (97.7%), with the same counts as the earlier version.*
 
 ![Events with kept particle combinations for four reactions: none changed where the event bunch differs or agrees; the cross-check with a shifted bunch changes one event.](../../../assets/ilreco-joining/JOIN-31-deftag-analysis.png)
 
@@ -279,7 +279,7 @@ ILRECO can replace the default showers in a whole job (`-PDEFTAG`). Two checks o
 ## Limits
 
 - **Deep in the glass** the default separates closer pairs ([figure](#deep-in-the-glass)), and slightly closer ones deep in the crystals ([figure](#distance-needed-by-position)).
-- **Separation is measured in simulation.** Real data show the same π⁰ yield and no more pieces beside π⁰ photons than in the merged version. They do not show that the newly separated pairs are true photon pairs ([figure](#separate-showers-at-the-line)).
+- **Separation is measured in simulation.** Real data show the same π⁰ yield and no more pieces beside π⁰ photons than in the earlier version. They do not show that the newly separated pairs are true photon pairs ([figure](#separate-showers-at-the-line)).
 - **Showers of other beam bunches** stay in the ILRECO lists, in both versions. An analysis must apply its timing cut.
 - **Joining through a third shower:** in 38 of 4108 simulated joined showers two pieces are joined although their own pair fails the test. Their masses are low ([figure](#linked-groups)).
 - **Data calibration** covers runs 132194-132467 and 133526-133606 only. Other data runs use the simulation file. The file belongs to the gains loaded on the same day and must be fitted again when they change.
@@ -290,16 +290,16 @@ ILRECO can replace the default showers in a whole job (`-PDEFTAG`). Two checks o
 | item | state on 23 December 2026 |
 |---|---|
 | Plugin `ilreco`, pull request 1295 | merged on 21 December |
-| Joining and separation, pull request 1300 | open; all automatic checks passed; needs one approving review |
+| Joining and separation, pull request 1300 | merged on 23 December, 1:38 p.m. US Eastern; approved, all automatic checks passed |
 | Tables and calibration files | in the collaboration database and the resources area |
 | Build | SCons tested; CMake not tested (the new CMake build is [pull request 1294](https://github.com/JeffersonLab/halld_recon/pull/1294), open) |
 
 ## For experts
 
 <details>
-<summary>Settings and how to get the merged behaviour</summary>
+<summary>Settings and how to get the earlier behaviour</summary>
 
-| parameter (`-PILRECO:<name>=<value>`) | default | merged behaviour |
+| parameter (`-PILRECO:<name>=<value>`) | default | earlier behaviour |
 |---|---|---|
 | `STITCH_MATCH` | 2, linked groups | 1, each glass shower to its nearest crystal shower |
 | `JOIN_SPLIT` | 1, energy-sharing test on | 0 |
@@ -323,11 +323,11 @@ All other parameters: [Implementation](../give-back-ilreco/#jana-parameters).
 - **Pairs across the line** (JOIN-4, 5): two directions, distances 2-16 cm, 4061 to 4352 clean pairs per distance. Clean: no conversion before the calorimeter and both photons contained.
 - **Scan of positions** (JOIN-6 to 9, 18): 80 000 events, 58 557 clean pairs. Near-line values are averages of the positions within the zone.
 - **Single photons** (JOIN-10, 11, 18): 53 samples of 2000 photons, 6 regions, 0.5-20 GeV; averages give every energy the same weight.
-- **Energy step** (JOIN-17): single photons of 8, 12 and 16 GeV in the two zones at the line; showers with hits in both detectors, 11 588 (merged) and 11 571 (new).
-- **Differences away from the line** (JOIN-33): the same samples, new minus merged.
+- **Energy step** (JOIN-17): single photons of 8, 12 and 16 GeV in the two zones at the line; showers with hits in both detectors, 11 588 (earlier) and 11 571 (new).
+- **Differences away from the line** (JOIN-33): the same samples, new minus earlier.
 - **Physics samples** (JOIN-12 to 15): 84 000 events of single photons, photon pairs, π⁰ → γγ, η → γγ, η → 3π⁰ and η → π⁰γγ, scored with the program's ruler; averages are weighted by the number of photons.
-- **Real data** (JOIN-24 to 26, 32): run 132404, first 200 000 events of the first raw file, 199 998 in both jobs; merged and new plugin on the same build of master, constants from the collaboration database, `calib_data_pk1_v1`. The default is the neutral-shower list. Showers above 0.1 GeV.
-- **JOIN-26 and the pull request text:** the pull request quotes 7% of 824 joined showers off by more than 2%. That test matched showers by their list of blocks. Most of the 7% were joined from different pieces that overlap on the same blocks. Matched by the same pieces, as here, the same events give 0.7%.
+- **Real data** (JOIN-24 to 26, 32): run 132404, first 200 000 events of the first raw file, 199 998 in both jobs; earlier and new plugin on the same build of master, constants from the collaboration database, `calib_data_pk1_v1`. The default is the neutral-shower list. Showers above 0.1 GeV.
+- **JOIN-26 and the pull request text:** the pull request first quoted only that 7% of 824 joined showers are off by more than 2%; the text was corrected on 23 December. That test matched showers by their list of blocks. Most of the 7% were joined from different pieces that overlap on the same blocks. Matched by the same pieces, as here, the same events give 0.7%.
 - **π⁰ fits:** Gaussian plus quadratic background, 60-220 MeV; both photons at least 0.5 GeV, pair energy 2-12 GeV, angles from the target centre.
 - **Calibration test** (JOIN-27, top): runs 132284, 132361, 132426, 133548, 400 000 events each, events with exactly two photons. Two other selections of the same data give +0.16 and +0.36% (both in crystals), +0.05 and +0.14% (both in glass) and +0.44 and +0.53% (one in each).
 - **JOIN-27, bottom:** simulated π⁰ matched to the true photons, median of the reconstructed over the true mass; no fit and no background.

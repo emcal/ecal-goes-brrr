@@ -100,7 +100,7 @@ Hall D internal. Do not share outside the collaboration. Real data of the GlueX 
 ILRECO runs in halld_recon as one optional plugin, `ilreco`. It reconstructs the crystal insert (ECAL) and the lead glass (FCAL) in one pass and hands the result over as ordinary `DECALShower` and `DFCALShower` objects under the tag `ILRECO`. Every later step of halld_recon (track matching, neutral showers, the RF bunch, REST, analysis) reads them unchanged.
 
 :::note[In short]
-- **Code:** 14 new files in `src/plugins/Utilities/ilreco` and 4 lines in two build files of `JeffersonLab/halld_recon`; nothing else changes. Merged on 21 December 2026 as [pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295). An update of the joining at the crystal-glass border is open for review as [pull request 1300](https://github.com/JeffersonLab/halld_recon/pull/1300) (commit `9c6b09363`). This page describes the plugin with that update; where master still differs, the text says so.
+- **Code:** 14 new files in `src/plugins/Utilities/ilreco` and 4 lines in two build files of `JeffersonLab/halld_recon`; nothing else changes. Merged on 21 December 2026 as [pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295). An update of the joining at the crystal-glass border was merged on 23 December as [pull request 1300](https://github.com/JeffersonLab/halld_recon/pull/1300) (commit `9c6b09363`). This page describes the plugin with both.
 - **Settings and files:** one new CCDB folder, `/ECAL/ilreco`, with four one-row tables, and three resource files (12.6 MB) in `ECAL/ilreco/` of the resources area. Both have been in place since 20 December 2026; a fourth file, the calibration for real data, was added on 23 December. No existing table changes.
 - **Use:** read the lists by tag in analysis code, or switch the whole job to them with `DEFTAG`. A job that does not load the plugin is unchanged.
 - **Validated** on run 132404 of the 2025-01 run period:
@@ -190,7 +190,7 @@ Multithreading: each factory instance (one per thread) holds its own two grids a
 
 <Mermaid code={config} />
 
-*Where the plugin's settings come from. Master reads them once per job, at the first run.  Command-line options replace the table's values; the existing tables are read as the default showers read them.*
+*Where the plugin's settings come from. The plugin reads them at every new run; builds of master from before 23 December read them once per job, at the first run. Command-line options replace the table's values; the existing tables are read as the default showers read them.*
 
 ### Calibration database (CCDB)
 
@@ -253,10 +253,10 @@ All optional, `-PILRECO:<name>=<value>`; a parameter on the command line replace
 | `SLICE_SEED_E` | 0.030 | GeV: a pulse above this starts a time slice |
 | `TIME_WINDOW` | 10 | ns: a slice takes, per block, the pulse nearest its seed within this |
 | `STITCH_DT` | 10 | ns: a crystal and a glass shower join only if their times differ by at most this |
-| `STITCH_MATCH` | 2 | 2: linked groups; 1: each glass shower to its nearest crystal shower (master); 0: one glass shower per crystal shower |
-| `JOIN_SPLIT` | 1 | 1: energy-sharing test before joining; 0: distance and time only (master) |
+| `STITCH_MATCH` | 2 | 2: linked groups; 1: each glass shower to its nearest crystal shower (before 23 December); 0: one glass shower per crystal shower |
+| `JOIN_SPLIT` | 1 | 1: energy-sharing test before joining; 0: distance and time only (before 23 December) |
 | `JOIN_D0`, `JOIN_LAMBDA`, `JOIN_TOL` | 3.625, 1.8, 2 | cm, cm, factor of the energy-sharing test |
-| `STITCH_CALIB` | 1 | 1: crystal and glass parts each with their own scale; 0: one scale for the sum (master) |
+| `STITCH_CALIB` | 1 | 1: crystal and glass parts each with their own scale; 0: one scale for the sum (before 23 December) |
 | `FLAG_JOINED`, `FLAG_POSITION` | 0, 1 | which showers carry `isNearBorder`: joined ones; by position (1: only without stitching, 2: also showers left alone) |
 | `SPLIT_CRYSTAL`, `SPLIT_GLASS` | -1, -1 | two-photon split of each cluster peak, accepted when χ² per degree of freedom improves by more than this; negative: off |
 | `ZCAL` | 573 | cm: distance to the calorimeter in the split's mass cut; no effect with the split off |
@@ -324,7 +324,7 @@ Does the remaining bunch difference change the analysis? Two `DEFTAG` jobs on th
 
 ### Stitching
 
-These are the measurements of pull request 1295, the rule in master. The update in pull request 1300 is measured on [Joining and separation](../ilreco-joining/).
+These are the measurements of pull request 1295, the rule in master until 23 December. The present rule, from pull request 1300, is measured on [Joining and separation](../ilreco-joining/).
 
 A photon near the crystal–glass border leaves energy in both grids, and ILRECO reconstructs the two grids separately. Stitching must join the pieces of one photon and leave two photons apart. Measured on 18 704 events of the first block, with stitching (setting 2) and without (setting 0).
 
@@ -362,7 +362,7 @@ A photon near the crystal–glass border leaves energy in both grids, and ILRECO
 <details>
 <summary>For experts: sources</summary>
 
-- Code: [pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295) (merged) and [pull request 1300](https://github.com/JeffersonLab/halld_recon/pull/1300) (open, commit `9c6b09363`); the plugin's `README.md`.
+- Code: [pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295) (merged) and [pull request 1300](https://github.com/JeffersonLab/halld_recon/pull/1300) (merged, commit `9c6b09363`); the plugin's `README.md`.
 - The previous standalone plugin: `ilreco_ai`, branch `ilreco_ai`, commit `ed1e50e3e` (local to the program).
 - Scripts in the program's `space-ecal/ilreco-branch/scripts/`: comparison `02`–`04`; time slices `14`, `16`, `17`; full chain `18`, `20`, `22`; analysis with `DEFTAG` `26`, `27` with the printer and replay plugin `test/bunch_check`; figures of the analysis test and stitching `28`; CCDB route `25`. Stitching numbers: `checks/stitch_*.py`.
 - Records: `space-ecal/ilreco-branch/decisions.md` (IL-D-16 to IL-D-19, IL-D-user-6 to IL-D-user-9).

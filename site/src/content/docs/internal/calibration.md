@@ -422,7 +422,7 @@ The database holds one gain per block, so the two-point scale is collapsed at th
 - **Glass coverage.** 1300-1526 of the 2360 glass positions get a fitted value; the outer blocks see too few photons and keep their gain. Glass blocks under the insert (max(|x|, |y|) < 41.8 cm) have no data.
 - **Run coverage.** Of the 1662 production runs of 2025-01, the collaboration has reconstructed 209 (the skim); package 1 covers 208 of them (not run 132468, which has a gain set of its own in the database). The other 1453 runs have no reconstruction to fit or check.
 - **Nothing is calibrated per run.** One table holds for its run range; the per-run scales of the database stay as they are. Per-crystal Compton medians move from run to run by 0.43%, against 2.06% from crystal to crystal (earlier pass).
-- **ILRECO.** The energy curve of the program's island reconstruction (ILRECO) for package 1 is fitted and closed on four of five checks; at the edge between crystals and glass it differs from the default by +1.19%, where simulation shows the default 2.0 ± 0.7% low. It went to the ILRECO work as a candidate ([Calibration automation](../calibration-automation/#ilreco-calibration-file)).
+- **ILRECO.** The energy curve of the program's island reconstruction (ILRECO) for package 1 is fitted and closed on four of five checks; at the edge between crystals and glass it differs from the default by +1.19%, where simulation shows the default 2.0 ± 0.7% low. It was loaded on 23 December for runs 132194-132467 and 133526-133606 ([Calibration automation](../calibration-automation/#ilreco-calibration-file)).
 
 ![Run coverage of the 2025-01 run period by the constants](../../../assets/calibration/COV-1-coverage.png)
 

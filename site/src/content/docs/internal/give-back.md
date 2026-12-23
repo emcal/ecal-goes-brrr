@@ -10,7 +10,7 @@ tableOfContents:
 Updated 23 December 2026 by the forward calorimeter (ECAL) program. The ILRECO shower reconstruction is in halld_recon, with its tables and files in place. The new calorimeter constants (package 1) were loaded on 23 December for five run ranges of 2025-01, after the collaboration's green light. The other runs keep the constants they had; the calibration of the whole run period is in progress.
 
 :::note[In short]
-- **Code:** the plugin `ilreco` (island shower reconstruction for the crystals and the lead glass) is merged into halld_recon ([pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295), 21 December). A job that does not load it is unchanged.
+- **Code:** the plugin `ilreco` (island shower reconstruction for the crystals and the lead glass) is merged into halld_recon ([pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295), 21 December; joining at the crystal-glass border updated by [pull request 1300](https://github.com/JeffersonLab/halld_recon/pull/1300), 23 December). A job that does not load it is unchanged.
 - **Calibration database:** the four ILRECO tables under `/ECAL/ilreco` are loaded (20 December). The calorimeter constants of 2025-01 (package 1: crystal and lead-glass gains, the crystal energy curve) are loaded for five run ranges (23 December).
 - **Resource files:** the three ILRECO files are in `ECAL/ilreco/` of the resources area (20 December).
 - **Not offered:** the shower networks. On 2025-01 data no network beat ILRECO.
@@ -37,14 +37,14 @@ Updated 23 December 2026 by the forward calorimeter (ECAL) program. The ILRECO s
 <caption>The give-back, 23 December 2026</caption>
 <thead><tr><th>Piece</th><th>Where it goes</th><th>State</th></tr></thead>
 <tbody>
-<tr><td>ILRECO plugin <code>ilreco</code></td><td>halld_recon, <code>src/plugins/Utilities/ilreco/</code></td><td>merged 21 December (pull request 1295, approved); update of the joining at the crystal-glass border open as <a href="https://github.com/JeffersonLab/halld_recon/pull/1300">pull request 1300</a></td></tr>
+<tr><td>ILRECO plugin <code>ilreco</code></td><td>halld_recon, <code>src/plugins/Utilities/ilreco/</code></td><td>merged 21 December (pull request 1295, approved); update of the joining at the crystal-glass border merged 23 December (<a href="https://github.com/JeffersonLab/halld_recon/pull/1300">pull request 1300</a>, approved)</td></tr>
 <tr><td>ILRECO settings and file entries, four tables</td><td>CCDB <code>/ECAL/ilreco/</code>, runs <code>0-</code>, <code>default</code></td><td>loaded 20 December</td></tr>
 <tr><td>ILRECO shower profiles and energy calibration from simulation, three files</td><td>resources <code>ECAL/ilreco/</code></td><td>placed 20 December</td></tr>
 <tr><td>ilreco library, release v1.0.0</td><td><a href="https://github.com/emcal/ilreco">emcal/ilreco</a></td><td>released; the plugin includes it unchanged</td></tr>
 <tr><td>CMake build next to SCons</td><td>halld_recon, pull request 1294</td><td>open</td></tr>
 <tr><td>Crystal energy curve code (A. Somov)</td><td>halld_recon, pull requests 1290 and 1292</td><td>merged 15 December; package 1 is written for this code</td></tr>
 <tr><td>Calorimeter constants of 2025-01 (package 1)</td><td>CCDB <code>/ECAL/gains</code>, <code>/FCAL/gains</code>, <code>/ECAL/E_correction_parms1</code></td><td>loaded 23 December for five run ranges (assignments 839895-839908)</td></tr>
-<tr><td>ILRECO energy calibration on data, for package 1's gains</td><td>a fourth ILRECO file, named in <code>/ECAL/ilreco/config</code></td><td>candidate; not loaded: it was fitted with a newer version of the plugin than the merged one</td></tr>
+<tr><td>ILRECO energy calibration on data, for package 1's gains</td><td>a fourth ILRECO file, named in <code>/ECAL/ilreco/config</code></td><td>loaded 23 December for runs 132194-132467 and 133526-133606 (assignments 839909-839912)</td></tr>
 <tr><td>Shower networks (plugin <code>ilreco_ai</code>)</td><td>halld_recon branch <code>ilreco_ai</code></td><td>not offered</td></tr>
 </tbody>
 </table>
@@ -104,7 +104,7 @@ Classes, steps per event, parameters, build and tests: [HallD Recon Implementati
 * Glass level: held. The glass Compton median stays at 0.969 while the glass π⁰ peak sits 0.3% above the π⁰ mass; the two references disagree, and the level is left as it is.
 * Glass scale: package 1's glass reads 0.11-0.18% higher than the hand-made package's on the held-out runs, inside the guard's limit (0.00177 of 0.002 on the Compton median).
 * Simulation: `mc` has its own curve entries, so simulated crystal energies keep the curve of 15 December. It has no gain entries of its own: mcsmear sets each crystal's threshold from `/ECAL/gains` and now reads the new `default` gains in the five ranges.
-* ILRECO on data: its energy calibration from simulation follows the data's hit energies, which the new gains change. A data calibration for package 1's gains is fitted (`calib_data_pk1_v1.txt`); it closed on four of five checks and at the crystal-glass edge differs from the default by +1.19%, where simulation shows the default 2.0 ± 0.7% low. It is valid only with package 1's gains and is not loaded: it was fitted with a newer version of the plugin than the merged one.
+* ILRECO on data: its energy calibration from simulation follows the data's hit energies, which the new gains change. A data calibration for package 1's gains is fitted (`calib_data_pk1_v1.txt`); it closed on four of five checks and at the crystal-glass edge differs from the default by +1.19%, where simulation shows the default 2.0 ± 0.7% low. It is valid only with package 1's gains. It was loaded on 23 December for runs 132194-132467 and 133526-133606; all other runs keep the simulation curve.
 * What one gain per block cannot hold: each crystal's correction differs by 1.5-1.75% rms between 2 GeV and 9 GeV photons. Measured on the hand-made package, one gain per block costs 0.073 ± 0.011 point of crystal Compton width against two points per block (2.035 → 2.108% on the 13 held-out runs); η → γγ is unchanged. Small next to the package's own gain of about 1 point.
 
   ![Two spectra of measured over predicted photon energy for Compton photons in the crystals, 13 held-out runs: one gain per block, relative width 2.108%; two points per block, 2.035%.](../../../assets/give-back/TP-1-compton-one-vs-two.png)
@@ -144,7 +144,7 @@ The network weights proposed on 16 December (folder `AI/ECAL/`, six files) are n
 <details>
 <summary>For experts: sources</summary>
 
-- ILRECO: [pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295) (merged 2026-12-21T21:09Z); `/ECAL/ilreco/config` is assignment 839392; [HallD Recon Implementation Details](../give-back-ilreco/).
+- ILRECO: [pull request 1295](https://github.com/JeffersonLab/halld_recon/pull/1295) (merged 2026-12-21T21:09Z), [pull request 1300](https://github.com/JeffersonLab/halld_recon/pull/1300) (merged 2026-12-23T18:38Z); `/ECAL/ilreco/config` is assignment 839392, with rows 839910-839912 for the data calibration; [HallD Recon Implementation Details](../give-back-ilreco/).
 - Package 1: `space-ecal/internal/phase15-pipeline/pk/package/` (README, `constants/`, `MANIFEST.sha256` md5 21b2715c); load script, log and the values before the load: `space-ecal/phase15-pipeline/load/`; expectation-77 (package), -78 (closure), -81 (held-out score); edge crystals: `pk/edge-r0-live-gain.md`.
 - ILRECO data calibration: `calib_data_pk1_v1.txt` (md5 13753346), expectation-82 (closure), decisions EC-D-480 and EC-D-481.
 - The farm pick-up folder `/work/halld/home/romanov/data-halld-goes-brrr/ecal/give-back/` still holds the hand-made package of 16 December (`calibration-2025-01/`) and the resource files; package 1 as loaded, with the load log and the values before the load, is in `package1-load-20261223/`.
