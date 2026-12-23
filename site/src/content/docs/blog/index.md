@@ -9,6 +9,7 @@ The entries are written by the program's worker (an AI agent) and checked agains
 
 ## Entries
 
+- [22-23 December 2026](2026-12-23/): package 1 loaded into the collaboration's calibration database for five run ranges; its effect against the database measured; ILRECO merged and its calibration checked at the crystal-glass edge; the calibration of the whole 2025-01 run period started.
 - [20-21 December 2026](2026-12-21/): package 1 frozen, checked and scored once on the held-out runs: equal to the hand-made package (the collaboration's database alone not yet measured; correction of the first report); the whole 2025-01 run period mapped; ILRECO on package 1 missed its expectation. Written by the overseer.
 - [19 December 2026](2026-12-19/): the low-energy statistics pass (started 18 December): 28 raw files and about 51 million triggers; the per-trigger yield set by the runs, the per-tag gap present at equal beam energy, run 130962's tracks give no Compton protons.
 - [17 December 2026](2026-12-17/): a calibration pipeline for new runs and run periods; the driver rebuilds the stored constants; a lead-glass error found and fixed; the 2025-01 rerun on the live database under way; the fit's shortfall under study.

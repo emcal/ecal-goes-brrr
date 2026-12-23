@@ -19,7 +19,7 @@ tableOfContents:
 <dt>What they do</dt>
 <dd>Against the database as it stands, on the 96 fit runs, package 1 narrows the crystal Compton-scattering distribution from 3.10% to 2.14% (−31%), the crystal π⁰ peak from 2.94% to 2.40% of its position (−18%) and the glass π⁰ peak from 5.99% to 5.56% (−7%), and moves the crystal π⁰ peak from 138.35 MeV to the π⁰ mass. These runs were used in the fit; on 11 runs that no fit saw, the first block correction narrows the Compton-scattering energy distribution in the crystals from 3.15% to 2.31% (−27%), the π⁰ peak from 6.54 to 6.00 MeV (−8%) and the η peak, never used in any fit, from 21.48 to 19.78 MeV (−8%). Every one of the 13 comparison runs narrows. The pipeline that makes these constants automatically (package 1) gives the same result as the hand-made constants on 13 held-out runs: every measured line within its limit.</dd>
 <dt>What is open</dt>
-<dd>Package 1 against the database as it stands has not been measured on the held-out runs (that would be a second read of them; the user decides). How the pipeline was run, its limits and what it still lacks: [Calibration automation](../calibration-automation/). Nothing here is loaded into the collaboration's calibration database. Five glass blocks with a π⁰ peak 28-47 MeV low are not corrected (they are listed). Of the 1662 production runs of 2025-01, the collaboration has reconstructed 209; package 1 covers 208 of them.</dd>
+<dd>Package 1 against the database as it stands has not been measured on the held-out runs (that would be a second read of them; the user decides). How the pipeline was run, its limits and what it still lacks: [Calibration automation](../calibration-automation/). Package 1 was loaded into the collaboration's calibration database on 23 December 2026 for its five run ranges ([Give-back](../give-back/#calibration-database-constants-for-2025-01)); "the database as it stands" on this page means the database before that load. Five glass blocks with a π⁰ peak 28-47 MeV low are not corrected (they are listed). Of the 1662 production runs of 2025-01, the collaboration has reconstructed 209; package 1 covers 208 of them.</dd>
 </dl>
 
 </div>
@@ -35,10 +35,10 @@ Every comparison on this page names which constants it compares. There are four,
 <caption>The constants compared on this page</caption>
 <thead><tr><th>Name on this page</th><th>What it is</th><th>Where it comes from</th></tr></thead>
 <tbody>
-<tr><td><b>the database as it stands</b></td><td>the collaboration's calibration database as of 17 December 2026 (calibration time 2026-12-17 00:00): block gains, per-run scales, the crystal curve entered on 15 December</td><td>the default: what a reconstruction of 2025-01 uses today</td></tr>
+<tr><td><b>the database as it stands</b></td><td>the collaboration's calibration database as of 17 December 2026 (calibration time 2026-12-17 00:00): block gains, per-run scales, the crystal curve entered on 15 December</td><td>the default before package 1 was loaded (23 December); runs outside package 1's ranges still use it</td></tr>
 <tr><td><b>the earlier pass</b></td><td>the gains with which the collaboration's skim (a pre-selected subset of 2025-01 events) was reconstructed</td><td>the "before" of the comparison runs (December 10); older than the database as it stands</td></tr>
 <tr><td><b>the hand-made package</b></td><td>gains and level factor built step by step by hand in Phase 14 (11-19 December), on the earlier database copies</td><td>the program's first full set</td></tr>
-<tr><td><b>package 1</b></td><td>the same steps run as one script pipeline on the database as it stands (Phase 15, 20 December)</td><td>the set offered for the database</td></tr>
+<tr><td><b>package 1</b></td><td>the same steps run as one script pipeline on the database as it stands (Phase 15, 20 December)</td><td>the set loaded into the database on 23 December</td></tr>
 </tbody>
 </table>
 </div>
@@ -416,7 +416,7 @@ The database holds one gain per block, so the two-point scale is collapsed at th
 
 ## 9. Limits and open items
 
-- **Not in the database.** None of these constants is loaded into the collaboration's calibration database.
+- **In the database for five run ranges only.** Package 1 was loaded on 23 December 2026 for 132194-132467 and 133526-133606; the other runs of 2025-01 keep the earlier constants, so the crystal scale steps by about 2.3% at the edges.
 - **Fit runs and held-out runs.** The direct comparison with the database as it stands is on the 96 fit runs, in sample; the same comparison on the 13 held-out runs would be a second read of them, which the user decides. The out-of-sample evidence is the earlier pass against the block correction on the comparison runs (same size of change) and package 1 equal to the hand-made package on the held-out runs.
 - **Far-off glass blocks.** Five glass blocks (3915, 4342, 4343; 3238 and 3503 in the late runs) keep their gain in force and stay 28-47 MeV low in their π⁰ peak.
 - **Glass coverage.** 1300-1526 of the 2360 glass positions get a fitted value; the outer blocks see too few photons and keep their gain. Glass blocks under the insert (max(|x|, |y|) < 41.8 cm) have no data.

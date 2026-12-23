@@ -1,6 +1,6 @@
 ---
 title: "Calibration: how to run it"
-description: "For a calibrator: how to make new ECAL crystal gains, FCAL lead-glass gains and the crystal energy curve for a GlueX run period (for example a 2026 run) with the program's scripts, by hand, step by step: where everything is, what to change, what each check must show, and where hand work is still needed."
+description: "For a calibrator: how to make new ECAL crystal gains, FCAL lead-glass gains and the crystal energy curve for a GlueX run period (for example a 2026 run) with the program's scripts, by hand, step by step: where everything is, what to change, what each check must show, and what is not covered yet."
 tableOfContents:
   maxHeadingLevel: 3
 ---
@@ -12,15 +12,15 @@ This page is for a calibrator who wants to calibrate a run period, for example o
 - what to change for a new period;
 - what to run, in which order;
 - what each check must show;
-- which stages still need farm commands written by hand.
+- what the program's scripts do not cover yet.
 
 Why the method works and what it gave for 2025-01: [Calibration](../calibration/). How the 2025-01 run went: [Calibration automation](../calibration-automation/).
 
 :::caution[State on 22 December 2026]
 The pipeline has run once, for 2025-01, operated by the program. Nobody outside the program has followed this page yet.
-- The scripts carry the program's own folders and several 2025-01 run numbers. Step 2 says how to change them.
-- Most farm stages after the reconstruction need task lines written by hand (step 11).
+- The setup and the task files were tested on 22 December, on 2025-01 and on a made-up 2026 period. No farm job was run from the kit.
 - Making a skim for a new period is not covered.
+- The scripts assume one change of the gain set inside the period (step 2).
 
 Plan for a few days of a person's time on top of the farm time.
 :::
@@ -48,8 +48,9 @@ The η → γγ peak is only a check and never enters a fit.
 - **Event data with a recoil proton and calorimeter photons.**
   - 2025-01 used a pre-selected skim made by a collaborator: a proton candidate and a calorimeter energy sum above 6 GeV, which keeps about 10% of the raw π⁰p events.
   - For a new period you need a similar skim. No procedure for making one is written here.
-- **One copy of the calibration database** (an sqlite file), frozen for the whole pass, and its sha256.
-- **On the workstation:** Python 3 with `uv` (the commands below use `uv run --with ...`), and a folder at the path `/data/halld-goes-brrr/ecal`. It can be a link to any folder; step 2 says why.
+- **One copy of the calibration database** (an sqlite file), frozen for the whole pass, with its sha256 in a file beside it (`<file>.sqlite.sha256`).
+- **On the workstation:** Python 3 with `uv` (the commands below use `uv run --with ...`) and a copy of the same database file.
+- **About 1 GB on `/work`** for the copied software, plus the reconstruction outputs.
 - **Farm time.** For 2025-01, about 4 870 core-hours in all:
   - the reconstruction pass, about 4 700 core-hours: 34 core-hours per million events, 110 runs;
   - everything after it, under 200.
@@ -63,16 +64,20 @@ The η → γγ peak is only a check and never enters a fit.
 <caption>Files and folders on the farm</caption>
 <thead><tr><th>What</th><th>Where</th></tr></thead>
 <tbody>
-<tr><td>The kit (readable by all farm users; <code>MD5SUMS</code> and a README inside)</td><td><code>$ECAL/give-back/calibration-kit/</code></td></tr>
+<tr><td>The kit (group <code>halld</code>; <code>MD5SUMS</code> and a README inside)</td><td><code>$ECAL/give-back/calibration-kit/</code></td></tr>
 <tr><td>Stage-by-stage commands with every option, as run for 2025-01</td><td><code>calibration-kit/runbook.md</code></td></tr>
 <tr><td>Period file of 2025-01, the template for a new period</td><td><code>calibration-kit/periods/2025-01.yaml</code></td></tr>
-<tr><td>A scripts folder in the layout the scripts check for: <code>scripts/ecal/</code> and <code>space-skim/parameters/</code>. The pipeline uses 664, 850, 851, 860, 862, 864, 1060, 1101-1104, 1127, 1172-1178, 1190-1198 and 1300-1337; the rest are earlier studies.</td><td><code>calibration-kit/tag/</code></td></tr>
+<tr><td>A scripts folder in the layout the scripts check for: <code>scripts/ecal/</code> and <code>space-skim/parameters/</code>. The pipeline uses 664, 850, 851, 860, 862, 864, 1060-1062, 1070, 1101-1104, 1172-1178, 1190-1198 and 1300-1339; the rest are earlier studies.</td><td><code>calibration-kit/tag/</code></td></tr>
+<tr><td>Setup script: puts your folders and your period's run numbers into the scripts</td><td><code>1338_p15_setup_period.py</code> in <code>calibration-kit/tag/scripts/ecal/</code></td></tr>
+<tr><td>Task writer: farm task files, submit files and the workstation chain, from the period file</td><td><code>1339_p15_write_tasks.py</code>, same folder</td></tr>
+<tr><td>Identity curve, identity table and placeholder tables the task lines name</td><td><code>calibration-kit/inputs-kit/</code></td></tr>
+<tr><td>Task lines and build script as they ran for 2025-01</td><td><code>calibration-kit/examples-2025-01/</code></td></tr>
 <tr><td>Run guard that refuses nothing: the kit's <code>blind_guard.py</code>. The program's own guard is kept as <code>blind_guard_program.py</code>.</td><td><code>calibration-kit/tag/scripts/ecal/</code></td></tr>
 <tr><td>Run list holding <code>0</code>, for the scripts' <code>BLIND=</code> lines</td><td><code>calibration-kit/blind-runs-none.txt</code></td></tr>
 <tr><td>Check every job script passes before it is submitted</td><td><code>calibration-kit/check_job.sh</code></td></tr>
 <tr><td>Finished output of 2025-01, to compare yours with</td><td><code>calibration-kit/package-1-example/</code></td></tr>
 <tr><td>Container images: <code>halld-full.sif</code> for reconstruction, <code>ecal-train.sif</code> for the analysis lines (group <code>halld</code>)</td><td><code>$ECAL/image/</code></td></tr>
-<tr><td>Reconstruction plugins built for <code>halld-full.sif</code></td><td><code>$ECAL/build/plugins-tiefix/</code></td></tr>
+<tr><td>The halld_recon build used, and its reconstruction plugin</td><td><code>$ECAL/src/r590-fix14sn/</code>, <code>$ECAL/build/plugins-tiefix/r590-fix14sn/</code></td></tr>
 <tr><td>Python helpers the analysis lines import</td><td><code>$ECAL/pylib/</code></td></tr>
 <tr><td>Skim tables of 2025-01, one line per run: <code>&lt;evio file&gt; p8-&lt;run&gt;</code></td><td><code>$ECAL/internal/p8-wide-{a,b,c,d}.table</code></td></tr>
 <tr><td>Event counts of 2025-01, one file per run: <code>p8-&lt;run&gt;.count</code></td><td><code>$ECAL/data/p8w-count/counts/</code></td></tr>
@@ -92,7 +97,7 @@ The η → γγ peak is only a check and never enters a fit.
 <tr><td>S0 inputs</td><td>period file: runs, run ranges, database snapshot, calibration time</td><td>workstation</td><td>driver <code>check</code> passes</td></tr>
 <tr><td>S1 reconstruction</td><td>the collaboration's reconstruction of every fit and held-out run on the frozen database; records of photons, Compton events and π⁰ pairs</td><td>farm, about 4 700 core-hours</td><td>canary runs: cost, memory, events written, π⁰ peak per detector</td></tr>
 <tr><td>S2 extract</td><td>per fit run: photons with their blocks, Compton rows, π⁰ pairs</td><td>farm</td><td>one file per fit run</td></tr>
-<tr><td>S4 block tables</td><td>per block and run range: the median ratio of measured to expected energy at two energies, fitted in 10 passes, then one gain per block</td><td>farm, then workstation</td><td>recovery test: the fit recovers a known block deviation within 1-2 sd of 1.0</td></tr>
+<tr><td>S4 block tables</td><td>per block and run range: the median ratio of measured to expected energy at two energies, fitted in 10 passes, then one gain per block</td><td>farm, then workstation</td><td>recovery test: the share of a block's true deviation that the fit recovers is within 1-2 sd of 1.0</td></tr>
 <tr><td>S3 crystal level</td><td>one factor on the crystal curve that puts the crystal π⁰ peak at 134.977 MeV</td><td>workstation</td><td>peak at the π⁰ mass</td></tr>
 <tr><td>S5 glass gains</td><td>glass tables with ring and square patterns over the face removed; glass level held</td><td>workstation</td><td>pattern removed in the maps</td></tr>
 <tr><td>S7 package</td><td>files in the collaboration's formats, README, checksums</td><td>workstation and farm</td><td>sanity counts</td></tr>
@@ -108,77 +113,53 @@ S3 comes after S4, because the level is set on the crystal π⁰ peak of the fit
 
 ### 1. Make your folder and copy the kit
 
-On the farm:
+On the farm login node, in `bash`:
 
 ```bash
+ECAL=/work/halld/home/romanov/data-halld-goes-brrr/ecal
 MY=/work/halld/home/$USER/calib-2026/ecal
-mkdir -p $MY/{inputs,internal,data,phase14,logs}
-cp -a /work/halld/home/romanov/data-halld-goes-brrr/ecal/give-back/calibration-kit $MY/kit
-cd $MY/kit && md5sum -c --quiet MD5SUMS                      # no output: every file intact
-ln -s /work/halld/home/romanov/data-halld-goes-brrr/ecal/{image,build,pylib} $MY/
+mkdir -p $MY/{inputs,internal,data,phase8,phase14,logs,jobs,src,build/plugins-tiefix} /farm_out/$USER/halld-goes-brrr/ecal
+cp -a $ECAL/give-back/calibration-kit $MY/kit
+cd $MY/kit && md5sum -c --quiet MD5SUMS        # no output: every file intact
+ln -s $ECAL/image $MY/image
+cp -a $ECAL/src/r590-fix14sn $MY/src/
+cp -a $ECAL/build/plugins-tiefix/r590-fix14sn $MY/build/plugins-tiefix/
+cp -a $ECAL/pylib $MY/
 cp $MY/kit/blind-runs-none.txt $MY/
+cp -a $MY/kit/inputs-kit $MY/inputs/kit
 ```
 
-Copy the kit to your workstation too. The workstation steps (S3, S5, S7 and the score) read summaries pulled back from the farm; real event files stay on the farm.
+- **Copy the software, do not link it.** The jobs see your folder inside a container as `/data/halld-goes-brrr/ecal`, and a link to the program's folder leads nowhere there. Only the images are read from outside the container, so only they can be a link.
+- **The log folder must exist.** Slurm drops a job without a message when its `/farm_out` folder is missing.
+- **Database.** Put your snapshot under `$MY/inputs/`, for example `$MY/inputs/ccdb/ccdb-2026.sqlite`, and write its checksum: `sha256sum ccdb-2026.sqlite > ccdb-2026.sqlite.sha256`.
 
-### 2. Point the scripts at your folders
+Copy the kit to your workstation too. The workstation steps read summaries pulled back from the farm; real event files stay on the farm.
 
-The scripts carry the program's folders as literal paths. Change them in your copy of `kit/tag` on the farm:
+### 2. Choose the runs and write the period file
 
-```bash
-cd $MY/kit/tag/scripts/ecal
-grep -rl 'romanov/data-halld-goes-brrr/skim/parameters/blind-runs.txt' . | xargs sed -i "s#/w/work/halld/home/romanov/data-halld-goes-brrr/skim/parameters/blind-runs.txt#$MY/blind-runs-none.txt#g"
-grep -rl 'romanov/data-halld-goes-brrr/ecal' . | xargs sed -i "s#/w/work/halld/home/romanov/data-halld-goes-brrr/ecal#$MY#g; s#/work/halld/home/romanov/data-halld-goes-brrr/ecal#$MY#g"
-grep -rl '/farm_out/romanov/' . | xargs sed -i "s#/farm_out/romanov/#/farm_out/$USER/#g"
-```
-
-- **Do not change `/data/halld-goes-brrr/ecal`.** Inside the containers it is where your farm folder is mounted (`-B $MY:/data/halld-goes-brrr/ecal`). On the workstation the scripts write their summaries there, so make that path a folder or a link.
-- **Blind runs.** The program keeps 95 runs of 2025-01 unread for another study.
-  - The kit's `blind_guard.py` refuses no run, and the lists hold only `0`.
-  - The scripts stop on a missing or empty list, so keep those files in place.
-- **2025-01 run numbers in the code.** These are literal and must be changed to your period's values:
-  - the gain-change run `133526` (where the late gain set starts): in 1101, 1172, 1173, 1175, 1178, 1306, 1316, 1327 and 1330;
-  - the range bounds `132194`, `132333` and `132467`: in 1173, 1178 and 1306;
-  - the defaults of `1327_p15_score_a.py`: `--strata-bounds`, `--sizes`, `--level-ratio` and `--late-from`;
-  - the defaults of `1172_p14_handover_gains.py`: `--calibtime` and `--bound`;
-  - 8 chunks per run, in 1060 and 1062.
-
-  To find every 2025-01 run number in the scripts the pipeline uses:
-
-  ```bash
-  grep -nE '\b13[123][0-9]{3}\b' 664* 85[01]* 86[024]* 1060* 110[1-4]* 1127* 117[2-8]* 119[058]* 13[0-3][0-9]_p15*
-  ```
-
-Then copy the tag to a new, unused name. `ls -d $MY/inputs/<tag>` must fail first, because `cp -a` into an existing folder nests the copy.
-
-```bash
-cp -a $MY/kit/tag $MY/inputs/scripts-2026a
-```
-
-### 3. Choose the runs and write the period file
-
-Copy `periods/2025-01.yaml` to `periods/<period>.yaml` and fill it in.
+Copy `periods/2025-01.yaml` to `<period>.yaml` and fill it in.
 
 - **Production runs.** From the run database (RCDB): the runs of the period whose `daq_run` starts with `PHYSICS`. For 2025-01, 1662 of the period's 2793 runs.
-- **Run ranges (`ranges`, `tables.bounds`).**
-  - Start from the gain sets in the database snapshot. For each run, take the newest assignment in `default` whose run range covers it:
+- **Four run ranges, named `r0`, `r1`, `r2` and `late`.** The scripts know these four names only.
+  - `late` starts at the run where the gain set changes (`gain_change`). `r0`, `r1` and `r2` split the fit runs before it into three groups with equal numbers of runs.
+  - Find the gain sets in the snapshot; for each run, the newest assignment in `default` that covers it is in force:
 
     ```bash
     ccdb -c sqlite:///<snapshot>.sqlite vers /ECAL/gains
     ccdb -c sqlite:///<snapshot>.sqlite vers /FCAL/gains
     ```
 
-  - Then split a long gain set into parts with similar event counts, so the gains can follow drifts inside it.
-  - Each range needs enough fit runs to give a block 200 π⁰ entries and 50 Compton entries.
-  - For 2025-01 there was one gain change (run 133526, `gain_change`), and the early gain set was split into three parts of equal event count, so four ranges with 22-25 fit runs each.
+  - A period without a gain change can use any run as `gain_change`, for example the first run of its last quarter. This case has not been tried.
+  - A smaller change inside a range is handled later: the package is split wherever the gains in force change. For 2025-01, four ranges gave five sets of gains.
+  - Each range needs enough fit runs to give a block 200 π⁰ entries and 50 Compton entries. For 2025-01, 22-25 fit runs per range.
 - **Fit runs and held-out runs.**
-  - Pick the held-out runs by a rule written down before you look at any number, for example every run whose number ends in 7.
+  - Pick the held-out runs by a rule written down before you look at any number, for example every run whose number ends in 7. Each range needs at least one.
   - Held-out runs never enter a fit and are scored once.
   - 2025-01 used 97 fit runs and 13 held-out runs.
 - **Canary runs.** Three fit runs spread over the period, reconstructed first to measure cost and memory. For 2025-01: 132284, 132426, 133548.
-- **Glass curve.** On the login node, `1307_p15_glass_curve.py --db <sqlite> --calibtime "<time>" --run <run>` prints the curve in force (C, D, E0). Every later job refuses a database whose curve differs from these three numbers.
+- **Glass curve.** `1307_p15_glass_curve.py --db <sqlite> --calibtime "<time>" --run <run>` prints the curve in force (C, D, E0).
 - **Skim tables and event counts.**
-  - Write one line per run, `<evio file> p8-<run>`, into tables under `$MY/internal/`.
+  - Write one line per run, `<skim file> p8-<run>`, into tables under `$MY/internal/`. Name each skim file `<run>.<anything>`: the jobs read the run number from the first six characters.
   - Write one file per run, `p8-<run>.count`, holding `p8-<run> <events in that file>`. The launcher stops on a run without its count.
 
 <div class="tw">
@@ -187,44 +168,46 @@ Copy `periods/2025-01.yaml` to `periods/<period>.yaml` and fill it in.
 <thead><tr><th>Key</th><th>What it holds</th></tr></thead>
 <tbody>
 <tr><td><code>calibration.database</code>, <code>calibtime</code>, <code>glass_curve</code></td><td>the sqlite snapshot (path under your farm folder), the calibration time every job reads, the glass curve C D E0 from 1307</td></tr>
-<tr><td><code>reconstruction.tree</code>, <code>image</code>, <code>plugins_dir</code></td><td>the halld_recon build used. 2025-01: <code>r590-fix14sn</code>, which is 5.9.0 with the program's fixes and pull requests 1290 and 1292; image <code>halld-full.sif</code>; <code>build/plugins-tiefix</code></td></tr>
+<tr><td><code>reconstruction.tree</code>, <code>image</code>, <code>plugins_dir</code></td><td>keep: <code>r590-fix14sn</code>, which is halld_recon 5.9.0 with the program's fixes and pull requests 1290 and 1292; <code>halld-full.sif</code>; <code>build/plugins-tiefix</code></td></tr>
 <tr><td><code>reconstruction.campaign</code>, <code>records_dir</code></td><td>folder names for this pass's reconstruction outputs and records</td></tr>
-<tr><td><code>reconstruction.nproc</code>, <code>open_window</code></td><td>8 chunks per run; the reconstruction setting kept from the first pass</td></tr>
+<tr><td><code>reconstruction.nproc</code>, <code>open_window</code></td><td>keep: 8 chunks per run (the fit code requires 8), and the setting of the first pass</td></tr>
 <tr><td><code>skim.tables</code>, <code>skim.counts</code></td><td>the skim tables and the folder of <code>.count</code> files, both relative to your farm folder</td></tr>
-<tr><td><code>ranges</code>, <code>gain_change</code></td><td>first and last fit run of each range; the run where the database's gain set changes</td></tr>
-<tr><td><code>blind_list</code></td><td>not read by the kit's guard; leave it</td></tr>
+<tr><td><code>ranges</code>, <code>tables.parts</code></td><td>first and last fit run of each range; the same numbers in both</td></tr>
+<tr><td><code>tables.bounds</code></td><td>the runs each table applies to; <code>late</code> starts at <code>gain_change</code> and runs to the end of its gain set</td></tr>
+<tr><td><code>gain_change</code></td><td>the first run of the last gain set</td></tr>
 <tr><td><code>canary</code>, <code>fit_runs</code>, <code>heldout_runs</code></td><td>the run lists</td></tr>
-<tr><td><code>tables.parts</code></td><td>the fit runs that make each range's table</td></tr>
-<tr><td><code>tables.bounds</code></td><td>the runs each table applies to; the last range runs to the end of its gain set</td></tr>
-<tr><td><code>tables.collapse_eref</code>, <code>level_target_MeV</code>, <code>glass_variant</code></td><td><code>mid</code>; 134.977; <code>CSL</code>. Keep them.</td></tr>
-<tr><td><code>package.not_covered</code>, <code>last</code>, <code>curve_ranges</code>, <code>unmeasured_from</code></td><td>runs left out of the package; the last run of the late gain set; the run ranges of the crystal curve entries; where blocks without a point take their gain (the database)</td></tr>
+<tr><td><code>tables.collapse_eref</code>, <code>level_target_MeV</code>, <code>glass_variant</code></td><td>keep: <code>mid</code>; 134.977; <code>CSL</code></td></tr>
+<tr><td><code>package.not_covered</code>, <code>last</code>, <code>curve_ranges</code></td><td>sets of gains left out of the package (step 8 prints the names; start with <code>[]</code>); the last run of the package; the run ranges of the crystal curve entries</td></tr>
+<tr><td><code>blind_list</code>, <code>package.unmeasured_from</code></td><td>not read; leave them</td></tr>
 </tbody>
 </table>
 </div>
 
-Check the file:
+### 3. Set up the scripts for your period
+
+The program's scripts carry its own folders and the 2025-01 run numbers, and they refuse any other run. `1338` replaces both in your copy. On the login node:
 
 ```bash
-uv run --with pyyaml python kit/tag/scripts/ecal/1300_p15_driver.py check --config periods/<period>.yaml
+cp -a $MY/kit/tag $MY/inputs/scripts-2026a
+python3 $MY/kit/tag/scripts/ecal/1338_p15_setup_period.py --config <period>.yaml --my $MY --tag $MY/inputs/scripts-2026a
+python3 $MY/inputs/scripts-2026a/scripts/ecal/1300_p15_driver.py check --config <period>.yaml
 ```
 
-The check confirms that:
-- the fit and held-out lists do not overlap;
-- no run is in the blind list;
-- the canary runs are fit runs;
-- every run sits in exactly one range.
+- **`1338` stops and writes nothing** when the ranges do not fit step 2, or when a script does not look as expected.
+- It then lists the 2025-01 run numbers that remain. They are defaults that the written commands override, and examples in comments.
+- **`1300 check`** confirms that the fit and held-out lists do not overlap, that the canary runs are fit runs, and that every run sits in exactly one range.
+- **After a change of the period file,** copy the tag again under a new name and set that one up. Jobs may still be reading the old one.
+- **Blind runs.** The program keeps 95 runs of 2025-01 unread for another study. The kit's guard refuses no run and its lists hold only `0`. The scripts stop on a missing list, so leave those files in place.
+
+Set up the workstation copy the same way, with the same `--my` value and `--tag <kit>/tag`.
 
 ### 4. Reconstruct the canary runs (S1)
 
-On the workstation, write the S1 inputs:
+On the login node:
 
 ```bash
-uv run --with pyyaml python kit/tag/scripts/ecal/1300_p15_driver.py s1 --config periods/<period>.yaml --set canary --scripts-tag scripts-2026a --out work/
-```
-
-This writes `s1-canary.runs` and `s1-canary.env`. The env file names the scripts as `/data/halld-goes-brrr/ecal/inputs/scripts-2026a/scripts/ecal`, which is the in-container path of the tag from step 2. Copy the two files to the farm, then run on the login node:
-
-```bash
+cd $MY/jobs
+python3 $MY/inputs/scripts-2026a/scripts/ecal/1300_p15_driver.py s1 --config <period>.yaml --set canary --scripts-tag scripts-2026a --out .
 bash $MY/inputs/scripts-2026a/scripts/ecal/1301_p15_s1.sh s1-canary.env s1-canary.runs reco --dry   # checks only: prints the sbatch line
 bash $MY/inputs/scripts-2026a/scripts/ecal/1301_p15_s1.sh s1-canary.env s1-canary.runs reco         # reconstruction array: 8 CPUs, 24000M (28000M late runs), 10 h
 bash $MY/inputs/scripts-2026a/scripts/ecal/1301_p15_s1.sh s1-canary.env s1-canary.runs records      # when every run shows DONE: records, five runs per task
@@ -247,100 +230,89 @@ Then size the whole pass against your budget.
 
 ### 5. Reconstruct the other runs (S1)
 
-Repeat step 4 with `--set rest`.
-- **With the feeder.** For 2025-01, `1308_p15_s1_feeder.py round` ran every 10 minutes from a local loop. It submits batches within the farm's request limits, puts the held-out runs first, stops at a core-hour limit you set, and stops the loop on a failed, killed or slow task.
-- **By hand.** Submitting `1301 ... reco` yourself in batches gives none of these: watch the jobs and the core-hours yourself.
+Repeat step 4 with `--set rest`. Split the run list into batches, one `.runs` file each, and give every batch its own `SET` name in a copy of the env file. Watch the jobs and the core-hours yourself.
+
+For 2025-01 a feeder script (`1308_p15_s1_feeder.py`) submitted the batches. It is written around that period's runs and budget, so do not use it as it is.
 
 **Failures:**
 - A chunk killed for memory makes its task `FAILED`. Rerun only those chunks with `ONLY_CHUNKS="c03 c05"`.
 - A whole job killed for memory: rerun it at 36000M.
 
-### 6. Extract the fit runs (S2)
+### 6. Extract, fit and test (S2, S4)
 
-For each fit run:
-
-```
-1060_brc_fit.py extract --run <run> --skim <records dir> --out <dir>
-```
-
-- Write these lines into a task file under `$MY`.
-- Pack several runs into each array task, so that no task runs shorter than about 10 minutes.
-- Submit through `1104_p15_line_submit.sh`. It first parses every task line inside the image, then refuses an array task expected to run under 600 s:
+Write the task files, then submit them one step at a time:
 
 ```bash
-SV=scripts-2026a TASKS=<tasks file under $MY> OUTN=<output folder under $MY/phase14> LINE_SECONDS=<seconds of the shortest line> \
-  PACK=<pack file under $MY> SCRIPT=1060_brc_fit.py \
-  bash $MY/inputs/scripts-2026a/scripts/ecal/1104_p15_line_submit.sh --array=0-<n> -J ecal-extract --cpus-per-task=12 --mem=<M> --time=<h>
+cd $MY
+python3 inputs/scripts-2026a/scripts/ecal/1339_p15_write_tasks.py fit --config <period>.yaml --tag scripts-2026a --out jobs/cal-<period>
+bash jobs/cal-<period>/submit-fit.sh extract      # when every fit run has its records
+bash jobs/cal-<period>/submit-fit.sh fit          # when every extract is written
 ```
 
-The task lines are written by hand: take the 2025-01 lines from `runbook.md` and change runs and paths.
+- `<period>` in the folder name is the `period` value of the period file.
+- **`extract`** writes, for each fit run, the photons with their blocks, the Compton rows and the π⁰ pairs. 97 runs took about 15 minutes.
+- **`fit`** submits two jobs:
+  - the block tables of the four ranges and the crystal π⁰ histograms (42 minutes for 2025-01);
+  - the recovery test (about 10 minutes).
+- Before each submit, every task line is parsed inside the image, and a task expected to run under 10 minutes is refused.
 
-### 7. Fit the block tables (S4)
-
-One farm task for the period, with one line per run range, through `1104`:
-
-```
-1101_p14_calib.py refit --extract <S2 dir> --nonlin <factor file> --part <range> --part-bounds <first> <last> \
-    --glass-curve <C D E0> --reselect 1 --reselect-keep-first --reselect-hold --out <dir>
-```
-
-- **Factor file.** It comes from `1302_p15_crystal_curve.py factor`. On a database whose crystal curve you keep, it is the identity.
-- **What the fit does:**
-  - 10 passes of per-block medians at two energy points;
-  - one re-selection of the π⁰ pairs on corrected energies;
-  - a block that loses its π⁰ point only through the re-selection keeps its first point and is held fixed.
-- **Floors:** 200 π⁰ entries and 50 Compton entries per block. Blocks below the floors keep the gain in force.
-- **Then** `1172_p14_handover_gains.py --collapse <tables> --eref mid --out <dir>` turns each block's two points into one gain.
+**What the fit does:**
+- 10 passes of per-block medians at two energy points;
+- one re-selection of the π⁰ pairs on corrected energies;
+- a block that loses its π⁰ point only through the re-selection keeps its first point and is held fixed;
+- blocks below 200 π⁰ or 50 Compton entries keep the gain in force.
 
 **Check:**
-- Run `1312_p15_recovery.py` on the extracts, with the halves balanced by `--split compton` (options `--nonlin`, `--part`, `--part-bounds`, `--curve`; see `--help`).
-- The fit must recover a known block deviation within 1-2 sd of 1.0. The program measured 0.995 ± 0.011 on the August database copy.
+- The recovery test fits odd-numbered runs and scores even-numbered runs. It measures the share of each block's true deviation that the fit recovers, which must be within 1-2 sd of 1.0. The program measured 0.995 ± 0.011 on the August database copy.
 - The fit's `converged` flag reads false on real data. It reports a step size and gates nothing.
 
-### 8. Set the crystal level (S3)
+### 7. Pull the fit to the workstation
 
-1. `1101 nlhist` on the S4 tables makes the crystal π⁰ histograms. Run it as a line in the same farm task as step 7.
-2. On the workstation, `1302_p15_crystal_curve.py level` sets one factor so that the crystal π⁰ peak sits at 134.977 MeV.
+Copy `$MY/phase14/cal-<period>-fit/` (folders `tables/` and `hist/`) to the workstation, for example with `rsync -a`.
 
-For 2025-01 the factor was 0.976498, from a peak of 138.23 MeV on 4.0 million pairs. The level moves positions only: it changed the crystal widths by +0.001 ± 0.001 point. Redo it after any change of the tables.
+### 8. Level, gains, glass and package (S3-S7)
 
-### 9. Make the glass gains (S5) and the package (S7)
+On the workstation, one command writes the chain and one runs it:
 
-1. Run `1190`, then `1198`, then `1195` with variant `CSL`. Together they remove the ring and square-band patterns from the glass tables and hold the glass level. Their options are in each script's `--help`, and their 2025-01 command lines are in the runbook (the driver's `g3w` stage, steps W4a-c).
-2. `1178_p14_handover_package.py` writes the gains in the collaboration's formats, the README and `MANIFEST.sha256`.
-3. `1302_p15_crystal_curve.py entry` writes the crystal curve file.
-4. `1304_p15_unmeasured_gains.py` (farm; `--gains`, `--table`, `--db`, `--calibtime`, `--run`) gives blocks without a measurement the gain in force.
-5. `1311_p15_package_sanity.py --package <dir> --ranges <file> --out <yaml>` counts unfitted blocks, gains outside 0.5-2 and blocks against the detector configuration.
+```bash
+uv run --with pyyaml python <kit>/tag/scripts/ecal/1339_p15_write_tasks.py chain --config <period>.yaml --db <snapshot>.sqlite --factor <kit>/inputs-kit/identity-curve.txt --from-farm <pulled fit folder> --out package-work
+bash package-work/s3-s7.sh
+```
 
-Compare your sanity counts with `package-1-example/`. Write the package's md5 down before any scoring job: the score holds only for that exact package.
+It takes a few minutes and stops at the first step that fails, with the end of that step's log. In order:
 
-### 10. Closure and score (S8, S9)
+1. **Crystal level.** One factor on the crystal curve in force puts the crystal π⁰ peak at 134.977 MeV. For 2025-01: 0.976498, from a peak of 138.23 MeV on 4.0 million pairs.
+2. **One gain per block** from the two energy points, for every set of gains in force. The chain prints the names of these sets. Put the ones you do not want in `package.not_covered`, then write and run the chain again into a new folder.
+3. **Glass gains.** Ring and square-band patterns are removed and the glass level is held.
+4. **Package.** The gains and the crystal curve in the collaboration's formats, `ccdb-add-commands.sh` and `MANIFEST.sha256`. A README is yours to write.
+5. **Counts.** `sanity.yaml` holds the unfitted blocks and the gains outside 0.5-2. Compare it with the 2025-01 package in `package-1-example/`.
+6. **`on-db/`,** the package as tables for the closure and the score.
 
-**Closure:**
-1. `1176_p14_db_patch_handover.py` (with `--run`, `--gains` and `--calibtime` given) loads the package into a copy of the database.
-2. `1175_p14_handover_c2.slurm.sh` reconstructs a few fit runs per range from that copy.
-3. `1177_p14_handover_c2_pair.py` compares the result shower by shower with the tables applied directly.
+Write down the MANIFEST md5 printed at the end. The score holds only for that exact package.
 
-The standard: the core of the per-shower residual at 0.000%, and the tail of showers more than 1 MeV off stated. For 2025-01 the median residual was within 0.016%, the spread under 0.22%, and 98.9-99.4% of showers matched.
+### 9. Closure (S8)
 
-**Score:**
+Copy `package-work/on-db/` to `$MY/phase14/cal-<period>-package/on-db/`. Then on the login node:
+
+```bash
+cd $MY
+python3 inputs/scripts-2026a/scripts/ecal/1339_p15_write_tasks.py score --config <period>.yaml --tag scripts-2026a --ranges phase14/cal-<period>-package/on-db/ranges.txt --level <level from step 8> --farm $MY --out jobs/cal-<period>
+bash jobs/cal-<period>/submit-score.sh closure
+```
+
+The job takes one fit run per set of gains, loads the package into a copy of the database, reconstructs 8000 events, and compares them shower by shower with the tables applied directly. Read `phase14/cal-<period>-closure/c2-<run>.yaml`.
+
+The standard: the core of the per-shower residual at 0.000%, and the tail of showers more than 1 MeV off stated. For 2025-01 the median residual was within 0.016%, the spread under 0.22%, and 98.9-99.4% of showers matched. Do not score a package that has not closed.
+
+### 10. Score (S9)
+
 1. **Rules first.** Write down which lines decide and each line's limit before any job. For 2025-01:
    - deciding lines: the crystal Compton width, and the crystal and glass π⁰ width over position;
    - limits: 0.05 and 0.07 point.
-2. **Tables.** `1306_p15_package_on_db.py` turns the constants in use and the new package into tables for the same reconstruction.
-3. **Measure.** Run `1101 measure` for both, as two jobs: one on the fit runs and one on the held-out runs.
-4. **Noise.** `1327_p15_score_a.py sigma0 --l1 <in use, fit runs> --l2p <new, fit runs> --runs <fit runs> --out <dir>` computes the noise from 400 sets of fit runs the size of the held-out set. Set `--sizes`, `--strata-bounds`, `--late-from` and `--level-ratio` for your period.
-5. **Score.** `1327_p15_score_a.py score --l1 <in use, held-out> --l2p <new, held-out> --sigma0 <file> --sigma0-md5 <md5> --out <dir>` compares them.
-6. **Read the result once.** Do not refit after reading it.
-
-### 11. Where you will write commands by hand
-
-The driver checks the period file you write, and writes the S1 run list and env file. The following stages have no driver step yet:
-
-- **Farm task lines:** S2 extract, S4 refit and nlhist, closure, and the score's measure jobs.
-- **The workstation chain S3-S7.** The driver's `g3w` stage composes it from a replay file of stored 2025-01 inputs, so on new inputs every path is written by hand.
-
-In each case, copy the 2025-01 line from `runbook.md` and change runs and paths. Every task file goes through `1104_p15_line_submit.sh`, which runs the line check `1103_p15_line_preflight.sh` first.
+2. **Fit runs.** `bash jobs/cal-<period>/submit-score.sh measure-fit` measures the constants in force and the new ones on the fit runs.
+3. **Noise.** Pull `phase14/cal-<period>-score/` to the workstation and run the first command of `score-workstation.txt`. It draws 400 sets of fit runs the size of the held-out set.
+4. **Held-out runs.** `submit-score.sh measure-heldout`, then the second command of `score-workstation.txt`.
+5. **Read the result once.** Do not refit after reading it.
 
 ## Loading the result
 
@@ -351,18 +323,20 @@ The package's `ccdb-add-commands.sh` holds one `ccdb add` per table and run rang
 3. Reconstruct one run from the test variation and compare it with the closure.
 4. Only then load into `default`.
 
+For 2025-01 (loaded 23 December 2026) the program used a script in place of steps 1-4: it saves the values in force, adds the entries, reads each one back and checks runs outside the ranges. It was run on a copy of the database first. It is written for package 1's ranges: `$ECAL/give-back/package1-load-20261223/load_package1.sh`.
+
 Things to know before loading:
 - **A stale line.** Package 1's file also tells the reconstruction to set `ECAL:ENERGY_CORRECTION_TYPE=2`. That line is a leftover of an earlier package: the 2025-01 closure ran with the default correction type. Do not copy it into your package.
-- **The crystal curve.** It is a single entry for the whole period today. Loading the new curve on some run ranges only leaves a scale step at their edges: for 2025-01, about 2.3%.
-- **Simulation.** `mc` has no entries of its own in these tables, so simulation at the period's run numbers falls back to the new `default`. mcsmear also takes each crystal's threshold from `/ECAL/gains`.
+- **The crystal curve.** The database's default is a single entry for all runs. Loading a new curve on some run ranges only leaves a scale step at their edges: for 2025-01, about 2.3%.
+- **Simulation.** Where `mc` has no entry of its own, simulation at the period's run numbers falls back to the new `default`. For 2025-01 the curve in force before the load was first copied into `mc` for the same run ranges, so simulation kept it. mcsmear also takes each crystal's threshold from `/ECAL/gains`.
 - **ILRECO.** If ILRECO is used, its energy calibration on data follows the new gains. Refit it with `864_p8_energy_refit.py` and check it with 1333; the runbook has the commands.
 
 ## Farm rules that matter
 
 - Account `halld`. Run every job script through `check_job.sh` before `sbatch`.
 - No array task shorter than about 10 minutes. Pack short steps together; `1104` refuses shorter ones.
-- Copy the database sqlite to node scratch in each task: about 1 400 jobs reading one file on `/work` ran 10 times slower.
-- The login shell is tcsh. Run scripts with `bash` explicitly.
+- The jobs copy the database file to node scratch. Keep that in anything you add: about 1 400 jobs reading one file on `/work` ran 10 times slower.
+- The login shell is tcsh. Start `bash` before you paste the commands of this page.
 - Logs go to `/farm_out`, never to `/work`.
 - A new scripts tag must have a new name.
 - Some nodes ran tasks 10-200 times slower in December 2026. `1301_p15_s1.sh` and `1104_p15_line_submit.sh` exclude them by name. If a task runs late, compare its times with its siblings'.
@@ -370,11 +344,14 @@ Things to know before loading:
 <details>
 <summary>For experts: sources</summary>
 
-- Kit: `$ECAL/give-back/calibration-kit/`, copied 2026-12-22 from the program's workstation: `scripts/ecal/` as of that date, `space-ecal/phase15-pipeline/runbook.md` version 1, `periods/2025-01.yaml`, and package 1 (MANIFEST md5 21b2715c). It was tested on 22 December:
-  - the driver's `check` and `s1` ran from the kit layout;
-  - a copy with the step 2 changes passed `1301_p15_s1.sh ... reco --dry` on the login node: table, run guard, tag layout and imports, with nothing submitted.
+- Kit: `$ECAL/give-back/calibration-kit/`, second build of 2026-12-22 (882 files), made by `1340_p15_build_kit.sh` from `scripts/ecal/` as of that date, `runbook.md` version 1, `periods/2025-01.yaml` and package 1 (MANIFEST md5 21b2715c).
+- Tests of 22 December, with no job submitted:
+  - for 2025-01, `1339` writes the same fit, recovery and held-out lines for the new constants as the jobs that ran, apart from folder names;
+  - for 2025-01, the workstation chain gives the ten gain files of package 1 byte for byte, and the same four curve numbers;
+  - for a made-up period with every run number shifted by 10 000, steps 1-4 passed on the login node up to `reco --dry`, and the fit, recovery and held-out lines passed the parse check.
+- Not tested: a reconstruction or fit job from a kit copy, the closure and score jobs as `1339` writes them, and a period without a gain change.
+- For 2025-01 the score compared package 1 with an earlier hand-made package. `1339` compares with the constants in force in the database.
 - The run these instructions describe: expectation-53 (pipeline), -75 (level), -77 (package), -78 (closure) and -81 (score); decisions EC-D-449, EC-D-454, EC-D-457 and EC-D-472.
-- What the driver lacks: the end of `runbook.md` ("What the driver still lacks").
 
 </details>
 
