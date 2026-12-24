@@ -67,6 +67,7 @@ export default defineConfig({
           items: [
             { label: 'Calibration', slug: 'internal/calibration' },
             { label: 'Calibration explorer', slug: 'internal/calibration-explorer' },
+            { label: 'Run groups of 2025-01', slug: 'internal/calib-wiki-groups' },
             { label: 'Calibration automation', slug: 'internal/calibration-automation' },
             { label: 'Give-back: files, CCDB, code', slug: 'internal/give-back' },
             { label: 'Crystal energy corrections (ECAL)', slug: 'internal/energy-ecal' },
