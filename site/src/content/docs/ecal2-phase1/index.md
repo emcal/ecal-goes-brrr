@@ -49,11 +49,11 @@ tableOfContents:
 <div><b>5. Measures</b>peak width, peak position, mesons found, by detector region and photon energy</div>
 </div>
 
-**Energy curve.** A network's energy is multiplied by a curve (one factor per energy, nine points per detector), tuned on the 93 tuning runs so that the network's π⁰ peak sits on the π⁰ mass in every energy bin, and judged on other runs. Network designs: [Networks](../../networks/).
+**Energy curve.** A network's energy is multiplied by a curve (one factor per energy, nine points per detector), tuned on the 93 tuning runs so that the network's π⁰ peak sits on the π⁰ mass in every energy bin, and judged on other runs. Network designs: [Networks](../networks/).
 
 ## Default calibration
 
-The default calibration is the collaboration's database before the load of 23 December 2026. It was measured for the collaboration's reconstruction only, by the calibration program on the 96 calibration fit runs, same events for both calibrations ([blog, 22-23 December](../../blog/2026-12-23/)). These runs fitted the gains, so the comparison is in sample; it comes from another measurement chain than the tables below. ILRECO and the networks were not measured on the default calibration, and the 13 comparison runs were not read with it.
+The default calibration is the collaboration's database before the load of 23 December 2026. It was measured for the collaboration's reconstruction only, by the calibration program on the 96 calibration fit runs, same events for both calibrations ([blog, 22-23 December](../blog/2026-12-23/)). These runs fitted the gains, so the comparison is in sample; it comes from another measurement chain than the tables below. ILRECO and the networks were not measured on the default calibration, and the 13 comparison runs were not read with it.
 
 <table>
 <thead><tr><th>Collaboration's reconstruction, 96 fit runs</th><th>Default calibration</th><th>Calibration of 24 December</th></tr></thead>

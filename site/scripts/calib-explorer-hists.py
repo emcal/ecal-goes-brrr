@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Per-block fit distributions for the calibration explorer (site/src/content/docs/internal/calibration-explorer.mdx).
+"""Per-block fit distributions for the calibration explorer (site/src/content/docs/calibration-explorer.mdx).
 
 Reads the pipeline's blockhist-<range>.npz (scripts/ecal/1101_p14_calib.py blockhist: the entries the block-table fit used,
 before and after the fitted table) and writes site/public/calib-explorer/hist-<range>.json, one entry per block of

@@ -3,7 +3,7 @@ title: About this site
 description: What the repository holds, how the site is built and published, where the kit's files come from, and the licence.
 ---
 
-The repository [emcal/ecal-goes-brrr](https://github.com/emcal/ecal-goes-brrr) holds the reconstruction kit of the GlueX forward calorimeter and this website. The whole site is Hall D internal: do not share it outside the collaboration. Every page opens with a bar saying so (it can be closed, and comes back after 30 days); real-data figures keep their own internal label. Publishing it on GitHub Pages, with this bar, was agreed with the spokesperson.
+The repository [emcal/ecal-goes-brrr](https://github.com/emcal/ecal-goes-brrr) holds the reconstruction kit of the GlueX forward calorimeter and this website. Every page opens with the bar "Hall D internal. Do not share outside the GlueX collaboration." (it can be closed, and comes back after 30 days). Publishing it on GitHub Pages, with this bar, was agreed with the spokesperson.
 
 ## The repository
 

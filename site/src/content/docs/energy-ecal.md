@@ -86,18 +86,18 @@ tableOfContents:
 <h3>The corrections as functions</h3>
 <p>The upper panel shows how much each correction adds to the summed hit energy, against that energy. The lower panel shows SomovNew over the September Somov form for the same cluster. Above 0.3 GeV the two agree within 0.1%; the update is a low-energy change.</p>
 
-![crystal energy corrections as functions of the summed hit energy; SomovNew over Somov](../../../assets/energy-ecal/SN-1-forms.png)
+![crystal energy corrections as functions of the summed hit energy; SomovNew over Somov](../../assets/energy-ecal/SN-1-forms.png)
 
 <p class="figcap">Formulas only, no data. Log energy axis from 0.05 to 12 GeV. The 11 October entry of the live database gives E = 1.0157 E<sub>c</sub> + 0.0401/√E<sub>c</sub> + 0.0304/E<sub>c</sub>: its last term grows at low energy, so a 0.12 GeV cluster becomes 0.49 GeV and a 0.05 GeV cluster 0.84 GeV. SomovNew no longer reads that table.</p>
 
 <h3>π⁰ and Compton photons above 0.75 GeV: SomovNew equals the September Somov form</h3>
 <p>The same 97 fit runs and the same selection as the 11 December comparison (one proton, exactly two photons in the crystals, each photon at least 0.25 GeV), with each correction applied to the stored showers. Left: one photon in the energy bin, the other at 1.0-1.5 GeV; right: both photons in the same bin. A right correction puts the peak at 134.98 MeV in every bin.</p>
 
-![pi0 peak of crystal pairs against photon energy for four corrections](../../../assets/energy-ecal/SN-2-pi0-by-energy.png)
+![pi0 peak of crystal pairs against photon energy for four corrections](../../assets/energy-ecal/SN-2-pi0-by-energy.png)
 
 <p class="figcap">π⁰ peak position of crystal pairs (fit of the 100-170 MeV spectrum) against the photon energy, without block tables. About 2 100 pairs in the 1.0-1.5 GeV bin to 300 000 at 6 GeV; statistical errors are mostly smaller than the markers. No bin below 0.75 GeV has 1 000 pairs in this selection.</p>
 
-![Compton response in the crystals for four corrections](../../../assets/energy-ecal/SN-3-compton.png)
+![Compton response in the crystals for four corrections](../../assets/energy-ecal/SN-3-compton.png)
 
 <p class="figcap">Compton scattering (γp → γp) in the crystals: measured over predicted photon energy (median) against the predicted energy, beam photons of at least 8 GeV, accidental beam photons subtracted; about 341 000 weighted crystal photons.</p>
 
@@ -116,13 +116,13 @@ tableOfContents:
 <p>SomovNew differs from the September form only below about 0.2 GeV (+0.9% at 0.2 GeV, +3.8% at 0.15, +14% at 0.10), and the stored selection above keeps crystal photons above 0.25 GeV only. So the collaboration's reconstruction was run itself on 10 fit runs (132284, 132347, 132356, 132388, 132404, 132434, 132460, 133548, 133566, 133594; first 30 000 events of each run's pre-selected skim, 300 000 events in all), twice per event: once with the build in use (default form, 17 August entry) and once with pull requests 1290 and 1292 and the new database entry, with the shower threshold set to zero so that every cluster is kept. Every correction was then applied to the same clusters with the usual 50 MeV threshold. Selection: crystal showers in time with the beam bunch (within 2 ns of each run's peak), not matched to a track, events with 2-8 such showers for the π⁰ pairs.</p>
 <p><b>Check first:</b> for every crystal shower found in both passes (774 011), the new build's energy equals SomovNew applied to the old build's summed hit energy within 1.2×10⁻⁷, so both builds read the constants intended. With the fix, no shower comes from a cluster of 50 MeV or less; the one shower within 10⁻⁶ of 1 GeV in 300 000 events is a 0.97 GeV cluster of the old build that SomovNew puts at 1 GeV by chance. The first merged version would have made 1157 such 1 GeV photons (3.9 per 1000 events).</p>
 
-![crystal shower energy spectrum for four corrections and the ratio to the 17 August default](../../../assets/energy-ecal/SN-5-shower-spectrum.png)
+![crystal shower energy spectrum for four corrections and the ratio to the 17 August default](../../assets/energy-ecal/SN-5-shower-spectrum.png)
 
 <p class="figcap">Left: crystal showers per GeV per 1000 events against the shower energy, for each correction applied to the same clusters (log axes). Right: showers in each energy bin relative to the 17 August default; SomovNew values printed below 0.5 GeV. 10 fit runs, 300 000 events; in-time, track-unmatched crystal showers above 50 MeV.</p>
 
 <p class="reading">SomovNew keeps 44.8 crystal showers of 0.05-0.15 GeV per 1000 events, against 34.2 with the 17 August default (+31%) and 41.0 with the September form; above 0.3 GeV the three agree within 2%. All crystal showers: 953.8 against 933.5 per 1000 events (+2.2%). The size depends on the time window, since soft showers are timed less precisely: with ±3 ns instead of ±2 ns around the peak, the low-energy showers go from 38.6 to 53.1 per 1000 events (+38%), all showers +2.7%. (±2 ns is used above because the neighbouring beam bunches, 4 ns apart, begin 2 ns from the peak.) The live database's default entry of 11 October puts no crystal shower below 0.35 GeV at all: every low-energy cluster becomes a 0.35-1 GeV photon (SomovNew no longer reads that entry).</p>
 
-![crystal pi0 peak in the three cells with at least 1000 pairs, four corrections](../../../assets/energy-ecal/SN-6-pi0-cells.png)
+![crystal pi0 peak in the three cells with at least 1000 pairs, four corrections](../../assets/energy-ecal/SN-6-pi0-cells.png)
 
 <p class="figcap">Crystal π⁰ peak (fit of the 100-170 MeV spectrum, statistical errors) in the only three cells of lower and higher photon energy that hold at least 1000 pairs; all have the lower photon above 0.5 GeV. Same events and clusters for every correction.</p>
 
@@ -138,19 +138,19 @@ tableOfContents:
 <h3>Which energy correction makes the crystal π⁰ flat?</h3>
 <p>The collaboration's code holds two crystal energy corrections: the Default one (in use), fitted to data, and an alternative form switched off by default, called the Somov correction here, whose shape comes from the GEANT simulation with a 6-count readout threshold. Both turn the summed shower energy E<sub>c</sub> into the photon energy: Default p₁E<sub>c</sub> + p₂/√E<sub>c</sub> + p₃/E<sub>c</sub>, Somov p₁E<sub>c</sub> + p₂√E<sub>c</sub> + p₃/E<sub>c</sub>. The first two figures compare them on the 97 fit runs; each point is a fitted peak or a median.</p>
 
-![pi0 peak of crystal pairs against photon energy for Default and Somov corrections](../../../assets/energy-ecal/CAL14-2-pi0-crystals.png)
+![pi0 peak of crystal pairs against photon energy for Default and Somov corrections](../../assets/energy-ecal/CAL14-2-pi0-crystals.png)
 
 <p class="figcap">π⁰ peak of crystal pairs against the photon energy, Default (blue circles) and Somov (orange squares), with and without the block tables. 97 fit runs, events with one proton and exactly two photons in the crystals; about 2 000 pairs per bin at 1.2 GeV to 237 000 at 4.9 GeV; statistical errors, often smaller than the markers.</p>
 
 <p class="reading">With the Somov correction and the block tables the π⁰ is flat (138.1-138.4 MeV for photons of 1.2-4.9 GeV); with the Default correction it climbs from 133.9 to 137.6 MeV. The rise was an energy-scale effect, and the flat level sat 2.3% high before the common factor.</p>
 
-![Compton response in the crystals against energy](../../../assets/energy-ecal/CAL14-1-compton-crystals.png)
+![Compton response in the crystals against energy](../../assets/energy-ecal/CAL14-1-compton-crystals.png)
 
 <p class="figcap">Compton scattering in the crystals: measured over predicted photon energy (median) against the predicted energy, beam photons of at least 8 GeV, accidental beam photons subtracted (out-of-time weight −1/6), about 341 000 weighted crystal photons. Right panel, orange: tables refitted on Somov energies.</p>
 
 <p class="reading">The Somov correction lowers the crystal Compton response by 0.6-1.2% at 8-11 GeV; the response still falls about 1% across that range.</p>
 
-![data-driven correction against the Somov shape](../../../assets/energy-ecal/CAL14-3-forms.png)
+![data-driven correction against the Somov shape](../../assets/energy-ecal/CAL14-3-forms.png)
 
 <p class="figcap">A correction fitted freely to the fit runs' π⁰ and Compton points (71 observations, χ²/observation 4.8) against the Somov shape. No uncertainty band (no run bootstrap); the point at 0.35 GeV rests on few pairs.</p>
 
@@ -159,14 +159,14 @@ tableOfContents:
 <h3>Does it hold on runs that entered no Phase 14 fit?</h3>
 <p>The candidate is the Somov correction times 0.977881 (the factor that puts the fit runs' π⁰ at its mass), with the block tables refitted on the new energies. It was read once on the 13 held-out runs, all photon energies, with the collaboration's reconstruction.</p>
 
-![held-out runs: new crystal calibration against the old one](../../../assets/energy-ecal/CAL14-23-form-compare.png)
+![held-out runs: new crystal calibration against the old one](../../assets/energy-ecal/CAL14-23-form-compare.png)
 
 <p class="figcap">13 held-out runs. Top: Compton photons in the crystals, measured over predicted energy in three beam-energy bins. Bottom: π⁰ peak of crystal pairs against the lower photon's energy. Blue, labelled "Default (in use)": the old calibration; grey, "candidate": the new one, now in use. Errors: run bootstrap (20 resamples).</p>
 
 <p class="reading">The π⁰ is flat at 134.9-135.0 MeV within 0.15 MeV (old: 135.7-137.0); the crystal Compton reads 0.991-0.984 (old: 1.022-1.018). π⁰ and Compton disagree on the level by about 1%: a factor set by Compton (1/1.0099) would leave the π⁰ 1.0% high.</p>
 <p>The narrower Compton width with the new curve (2.052% → 2.035%) is compression: a correction scales relative widths by its local slope, and the Somov/Default slope ratio (0.983-0.985 at 8-11 GeV) matches the measured width ratio (0.983-0.986). There is no resolution gain from the curve itself. On the same photons per bin, the π⁰ width divided by its peak moves by −0.32% to +0.10% across bins.</p>
 
-![eta peak of crystal-crystal pairs, old and new calibration](../../../assets/energy-ecal/CAL14-25-eta-crystals.png)
+![eta peak of crystal-crystal pairs, old and new calibration](../../assets/energy-ecal/CAL14-25-eta-crystals.png)
 
 <p class="figcap">η → γγ with both photons in the crystals, 13 held-out runs, 2 271 pairs in 400-700 MeV; the η was never used in any fit.</p>
 
@@ -176,37 +176,37 @@ tableOfContents:
 <h3>Does the crystal response depend on how the shower spreads over its blocks?</h3>
 <p>The largest-block share is the fraction of a shower's energy in its most energetic block; it is high when the photon hits a block's centre and low near a corner. On data the crystal Compton response falls about 1.4-1.6% as the share rises from 0.46 to 0.74. A correction k(share, E), fitted on the fit runs' Compton photons, takes that trend back.</p>
 
-![crystal Compton peak with and without the share term](../../../assets/energy-ecal/CAL14-27-compton-peak-share.png)
+![crystal Compton peak with and without the share term](../../assets/energy-ecal/CAL14-27-compton-peak-share.png)
 
 <p class="figcap">Crystal Compton ratio, 13 held-out runs, collaboration's reconstruction, with and without the share term; 53 098 and 53 096 photons.</p>
 
 <p class="reading">The peak gets narrower and stays in place (median 0.9876 → 0.9883): width 2.035% → 1.907%, −0.128 point with a paired run-bootstrap error of 0.008.</p>
 
-![Compton width of four methods with and without the share term](../../../assets/energy-ecal/CAL14-28-compton-width-methods-share.png)
+![Compton width of four methods with and without the share term](../../assets/energy-ecal/CAL14-28-compton-width-methods-share.png)
 
 <p class="figcap">Crystal Compton relative width for four reconstruction methods: the collaboration's reconstruction, its second clustering algorithm (ILRECO), and the stitched network before and after tuning on simulation mixed with real hits.</p>
 
 <p class="reading">All four methods gain 0.10-0.13 point and end within 0.007 point of each other (1.900-1.907%); their ranking does not change.</p>
 
-![pi0 width change with the share term](../../../assets/energy-ecal/CAL14-29-pi0-cost-share.png)
+![pi0 width change with the share term](../../assets/energy-ecal/CAL14-29-pi0-cost-share.png)
 
 <p class="figcap">π⁰ peak and width with and without the share term, by the lower photon's energy, 13 held-out runs.</p>
 
 <p class="reading">Low-energy pairs get narrower; pairs with a photon above 1.5 GeV get about 1% wider, where the term is extrapolated beyond its Compton fit. Over all pairs the π⁰ width grows 0.5%; positions move by 0.06-0.11 MeV.</p>
 
-![share trend in data and simulation](../../../assets/energy-ecal/CAL14-30-share-trend-data-sim.png)
+![share trend in data and simulation](../../assets/energy-ecal/CAL14-30-share-trend-data-sim.png)
 
 <p class="figcap">Response against largest-block share in data and in simulation (pure, and mixed with real random-trigger hits).</p>
 
 <p class="reading">Data and simulation disagree in sign: over shares 0.5-0.8 data fall 1.2% and simulation rises 0.6%, and adding real random-trigger hits to simulation changes nothing. The cause is open; this is a finding for simulation tuning.</p>
 
-![share term on the peeling networks](../../../assets/energy-ecal/CAL14-31-peeling-share.png)
+![share term on the peeling networks](../../assets/energy-ecal/CAL14-31-peeling-share.png)
 
 <p class="figcap">The share term applied to the peeling networks (trained on simulation) and their copies fine-tuned on real showers (wave A).</p>
 
 <p class="reading">The term narrows the simulation-trained networks by 0.22 point, about twice the collaboration's reconstruction (0.12), and their real-data copies by 0.04-0.06 point less. About half to all of wave A's crystal Compton gain is reproduced by this hand-made term, so if wave B runs (it is paused until the calibration is validated), its gain will be measured with it in front, on both sides of every comparison.</p>
 
-![Compton peaks of all methods with the share term](../../../assets/energy-ecal/CAL14-32-compton-peaks-methods-share.png)
+![Compton peaks of all methods with the share term](../../assets/energy-ecal/CAL14-32-compton-peaks-methods-share.png)
 
 <p class="figcap">Crystal Compton peaks of every method with and without the share term, 11 early held-out runs.</p>
 
@@ -222,19 +222,19 @@ tableOfContents:
 <details><summary>For experts: figures not shown above, and sources</summary>
 <h3>Figures not shown above</h3>
 
-![crystal response against largest-block share](../../../assets/energy-ecal/CAL14-4-largest-share.png)
+![crystal response against largest-block share](../../assets/energy-ecal/CAL14-4-largest-share.png)
 
 <p class="figcap">Crystal Compton response against the largest-block share in three bands of predicted energy (6-8, 8-9.5, 9.5-11.6 GeV), 97 fit runs, old calibration. The share is tied to where the photon hits the block, so this cannot tell a per-hit nonlinearity from a position effect.</p>
 
-![fitted formula against Somov on held-out runs](../../../assets/energy-ecal/CAL14-14-form-compare.png)
+![fitted formula against Somov on held-out runs](../../assets/energy-ecal/CAL14-14-form-compare.png)
 
 <p class="figcap">An earlier candidate (the Somov form plus a quadratic term fitted to Compton) on the 13 held-out runs: Compton at 0.999 in every beam bin, but the π⁰ bends down from 135.7 to 134.5 MeV and the Compton width grows 0.02-0.04 point. It failed its pass line.</p>
 
-![Somov times a common factor on held-out runs](../../../assets/energy-ecal/CAL14-21-form-compare.png)
+![Somov times a common factor on held-out runs](../../assets/energy-ecal/CAL14-21-form-compare.png)
 
 <p class="figcap">The Somov form times a common factor on the held-out runs, first version. The factor (0.978083) had been set on the held-out runs themselves, which the run split forbids; it was replaced by the fit-run factor 0.977881, which lowers every energy by 0.02%. Kept for the record.</p>
 
-![same photons per bin](../../../assets/energy-ecal/CAL14-22-form-compare.png)
+![same photons per bin](../../assets/energy-ecal/CAL14-22-form-compare.png)
 
 <p class="figcap">The candidate with pairs binned by the lower photon's old (Default) energy, so both versions hold the same photons per bin: the scale-free π⁰ width moves by −0.32% to +0.10%, and in MeV every bin is narrower.</p>
 

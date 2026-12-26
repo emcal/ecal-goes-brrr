@@ -5,7 +5,7 @@ description: The five best photon-finding networks trained again from scratch wi
 
 The five best photon-finding networks of the program are trained again from scratch, two copies each, on large graphics cards (A800). The training data and the network designs are the stored ones. Only the stopping rule changes: no fixed length, training goes on until the loss stops improving.
 
-*Note, 18 December:* the readings below are of 9 December. The tuned copies became the parents of the real-data fine-tuning; see [Fine-tuning on real Compton photons](../internal/phase13-wave-a/).
+*Note, 18 December:* the readings below are of 9 December. The tuned copies became the parents of the real-data fine-tuning; see [Fine-tuning on real Compton photons](../phase13-wave-a/).
 
 **Reading of 9 December 2026, 19:25 UTC.** Four of ten copies had stopped. The stitched network's seed 11 ends 0.9% below its old copy's best loss (0.0998 against 0.1008): its loss has been flat for the 10 passes after its best pass (44), through two more step-size cuts. Its seed 12 stopped 2.5% above. The other networks are within 0-2% of their old copies, some still training.
 

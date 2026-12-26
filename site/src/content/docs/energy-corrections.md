@@ -149,7 +149,7 @@ Reading: the Somov correction moves the π⁰ at 1.22 GeV up by 4 MeV and the Co
 
 If the energy scale were right at every energy, the π⁰ peak would sit at the same mass whatever the photons' energy. The figure bins pairs by the energy of each photon (both photons in the same bin) and fits the peak in each bin. Left: without block tables; right: with them. The horizontal line is the π⁰ mass.
 
-![CAL14-2: pi0 peak position against photon energy in the crystals; Somov flat near 138 MeV with tables, Default rising from 133.9 to 137.6 MeV](../../../assets/energy-corrections/CAL14-2-pi0-crystals.png)
+![CAL14-2: pi0 peak position against photon energy in the crystals; Somov flat near 138 MeV with tables, Default rising from 133.9 to 137.6 MeV](../../assets/energy-corrections/CAL14-2-pi0-crystals.png)
 
 <p class="figcap"><b>CAL14-2 (version 2).</b> Real data: 97 runs of the 2025-01 run period, events with one proton and exactly two photons, both in the crystals. Each point is a fitted peak position with its statistical error (often smaller than the marker); pairs per bin go from about 2 000 at 1.22 GeV to about 237 000 at 4.90 GeV. Blue circles: Default; orange squares: Somov. Limit: the pair mass also depends on the opening angle; this figure cannot separate a position bias from an energy bias, only show that the Somov energies remove the trend.</p>
 
@@ -159,7 +159,7 @@ Reading: with the Somov correction and the tables the peak stays within 138.1–
 
 Each point is the median of measured / predicted energy for crystal photons in a 0.4 GeV bin of predicted energy. A correct scale gives 1 at every energy (black line).
 
-![CAL14-1: crystal Compton measured over predicted energy, 8 to 11.2 GeV; Somov about 1% lower than Default; with tables both fall by about 1% across the range](../../../assets/energy-corrections/CAL14-1-compton-crystals.png)
+![CAL14-1: crystal Compton measured over predicted energy, 8 to 11.2 GeV; Somov about 1% lower than Default; with tables both fall by about 1% across the range](../../assets/energy-corrections/CAL14-1-compton-crystals.png)
 
 <p class="figcap"><b>CAL14-1 (version 2).</b> Real data: the same 97 runs; γp → γp with beam photons of at least 8 GeV, accidental beam photons subtracted (out-of-time weight −1/6); about 341 000 weighted crystal photons. Errors are statistical (±0.0001–0.0003). Right panel, orange: tables refitted on Somov energies. Limit: the crystal region only (the crystal-glass boundary and the inner edge are separate regions); the glass is in the table above.</p>
 
@@ -169,7 +169,7 @@ Reading: the Somov correction brings the crystal Compton from about 1.02 down to
 
 We also fitted, from these same runs, the factor the Default energies need so that Compton gives 1 and the π⁰ gives its mass, as a smooth curve in ln *E* with 8 knots from 0.35 to 11.5 GeV. Top: the two correction functions. Bottom: our fitted factor divided by 0.976 (black dots), and the ratio Somov / Default for the same summed energy (orange line). If the Somov shape were exactly right, the dots would lie on the line.
 
-![CAL14-3: the two correction functions and the data-driven factor compared with Somov over Default; agreement 0.7 to 5 GeV, data above Somov at high energy](../../../assets/energy-corrections/CAL14-3-forms.png)
+![CAL14-3: the two correction functions and the data-driven factor compared with Somov over Default; agreement 0.7 to 5 GeV, data above Somov at high energy](../../assets/energy-corrections/CAL14-3-forms.png)
 
 <p class="figcap"><b>CAL14-3 (version 2).</b> Real data, same 97 runs. The fit used 71 observations (Compton bins, and π⁰ bins with both photons at 0.5–3 GeV) with χ²/observation 4.8; Compton errors floored at 0.001, π⁰ at 0.2 MeV. Limits: no uncertainty band (the run bootstrap was not run); the point at 0.35 GeV rests on few pairs; the common factor 0.976 is fitted, not predicted.</p>
 
@@ -179,7 +179,7 @@ Reading: from 0.7 to 5 GeV the data follow the Somov shape within 0.4%. At 7.5, 
 
 Both corrections depend only on the summed energy of the shower. If that were the whole story, photons of the same energy would read the same however the energy is shared among the blocks. The figure sorts Compton photons by the largest block's share of the shower energy (a shower centred on one block has a large share; one hitting a block edge has a small share) at fixed predicted energy.
 
-![CAL14-4: response against the largest block's share; crystals fall 3 percent and glass 6 percent from low to high share](../../../assets/energy-corrections/CAL14-4-largest-share.png)
+![CAL14-4: response against the largest block's share; crystals fall 3 percent and glass 6 percent from low to high share](../../assets/energy-corrections/CAL14-4-largest-share.png)
 
 <p class="figcap"><b>CAL14-4.</b> Real data, same 97 runs, Default correction with tables. Three bands of predicted energy (6–8, 8–9.5, 9.5–11.6 GeV); points with fewer than about 500 photons are noisy. Errors statistical. Limit: the share is tied to where the photon hits the block, so this figure cannot tell a per-hit nonlinearity from a position effect; simulation with the readout threshold is needed to separate them.</p>
 

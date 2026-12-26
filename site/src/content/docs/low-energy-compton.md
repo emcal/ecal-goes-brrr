@@ -117,7 +117,7 @@ tableOfContents:
 
 <figure>
 
-![single photons per 100 000 triggers and in-time tagged beam photons per trigger, run by run](../../../assets/low-energy-compton/LE-5-per-run-per-trigger.png)
+![single photons per 100 000 triggers and in-time tagged beam photons per trigger, run by run](../../assets/low-energy-compton/LE-5-per-run-per-trigger.png)
 
 <figcaption>LE-5. Real data, the 28 raw files of the pass (10 runs). Top: single photons per 100 000 triggers after accidental subtraction, regular runs at 8-11.7 GeV (blue) and low photon-peak runs at 2.5-6 GeV (orange; 130962 hatched, purple); the in-time count is in brackets; the dashed line is the regular sum. Bottom: in-time tagged beam photons per trigger in the same beam range. Error bars: 1 sd from the summed squared weights. Limits: the beam current, radiator and trigger of each run were read for 133206 and 133189 only, so the tag rate is a reading of the spread and has not been shown to be its cause. Numbers: <code>LE-5-per-run-per-trigger.csv</code>.</figcaption>
 </figure>
@@ -130,7 +130,7 @@ tableOfContents:
 
 <figure>
 
-![single photons per 10 000 tags in the shared 8-11.7 GeV window, per run and per group](../../../assets/low-energy-compton/LE-6-same-window-per-tag.png)
+![single photons per 10 000 tags in the shared 8-11.7 GeV window, per run and per group](../../assets/low-energy-compton/LE-6-same-window-per-tag.png)
 
 <figcaption>LE-6. Real data, the 28 raw files. Single photons per 10 000 in-time tags, counting only tags of 8-11.7 GeV on both sides, per run and per group; diamonds are the sums, the in-time count is in brackets, the dashed line is the regular sum. Error bars: 1 sd. Limits: the tag count is not accidental-subtracted (the summaries do not store tags outside the event's bunch), so the denominator holds chance tags whose share grows with beam current. Numbers: <code>LE-6-same-window-per-tag.csv</code>.</figcaption>
 </figure>
@@ -142,7 +142,7 @@ tableOfContents:
 
 <figure>
 
-![single photons per 10 000 tags against tagged beam photon energy, for the four low runs, run 130962 and the regular runs](../../../assets/low-energy-compton/LE-7-per-beam-bin.png)
+![single photons per 10 000 tags against tagged beam photon energy, for the four low runs, run 130962 and the regular runs](../../assets/low-energy-compton/LE-7-per-beam-bin.png)
 
 <figcaption>LE-7. Real data, the 28 raw files. Single photons per 10 000 in-time tags in five bins of tagged beam photon energy, one panel per group of runs, with the same axes; horizontal bars are the bin widths, the in-time count is in brackets. The regular runs record no tag below 7 GeV, so their 6-8 GeV point holds 7-8 GeV tags only. Error bars: 1 sd. Limits: the acceptance and the chance-tag rate change across the tagger's energy range, so the ratio inside a run is provisional. Numbers: <code>LE-7-per-beam-bin.csv</code>.</figcaption>
 </figure>
@@ -155,7 +155,7 @@ tableOfContents:
 
 <figure>
 
-![where single photons are lost in the full selection: the four low runs against run 130962](../../../assets/low-energy-compton/LE-8-steps-130962.png)
+![where single photons are lost in the full selection: the four low runs against run 130962](../../assets/low-energy-compton/LE-8-steps-130962.png)
 
 <figcaption>LE-8. Real data, beam 2.5-6 GeV. Top: the four low runs together (1 150 ± 58 single photons, 3 072 in time). Bottom: run 130962 (412.5 ± 45.9, 1 863 in time). Each bar is the share of the single photons that fail first at that step; the bars of a panel add up to 100%; the in-time count is in brackets. Error bars: the counting error of that step alone, divided by the panel's total. Limits: the angle window was set for 8 GeV beams; the per-run shares of the four low runs are in the CSV (133201 has only 37 in-time single photons). Numbers: <code>LE-8-steps-130962.csv</code>.</figcaption>
 </figure>
@@ -227,7 +227,7 @@ tableOfContents:
 <h2>Which beam energies exist with the calorimeter?</h2>
 <p>The beam energy of every run was read from two sources: the run database (RCDB) and the accelerator's beam-energy record (EPICS). The figure counts runs by electron beam energy.</p>
 
-![runs by electron beam energy: 3.8 GeV or 11.6-11.7 GeV only](../../../assets/low-energy-compton/CAL14-12-epics-per-run.png)
+![runs by electron beam energy: 3.8 GeV or 11.6-11.7 GeV only](../../assets/low-energy-compton/CAL14-12-epics-per-run.png)
 
 <p class="reading">All 2880 calorimeter runs with beam triggers and more than a million triggers ran at 3.8 GeV (523 runs, March 2026) or at 11.6-11.7 GeV. None ran near 6 GeV. The 7.33 GeV the machine delivered since August 2026 never reached the Hall D target: there are no physics runs with a target, and the beam current stayed at noise level.</p>
 <p>The electron energy is only the upper end of the photon spectrum. The tagger measures photons down to about a quarter of it, so the 11.6 GeV runs also contain photons of 3-7.5 GeV. The program's skim (a calorimeter energy sum above 6 GeV) removed most of those events.</p>
@@ -235,21 +235,21 @@ tableOfContents:
 <h2>Where do Compton photons land? Measured on the 2025-01 runs</h2>
 <p>For each Compton photon of the 97 fit runs (2025-01, runs that the calibration was fitted on) we take its distance from the beam line and its expected energy E′. If the inner edge comes from the proton's momentum floor, it should move outward as E′ falls, along a curve of constant |t|. If it came from the detector's shape, it would stay put.</p>
 
-![inner edge of Compton photons against expected photon energy, with the constant-momentum-transfer curve](../../../assets/low-energy-compton/LE-1-compton-inner-edge.png)
+![inner edge of Compton photons against expected photon energy, with the constant-momentum-transfer curve](../../assets/low-energy-compton/LE-1-compton-inner-edge.png)
 
 <p class="reading">The edge moves from 15 cm at 11-12 GeV to 23 cm at 7-8 GeV and follows |t| = 0.08 GeV². At the 1st percentile |t| is 0.08 GeV² in every bin, at the 5th percentile 0.10 GeV². That is the floor used below.</p>
 
 <h2>Which blocks could a 3.8 GeV beam reach?</h2>
 <p>With that floor, two-body kinematics gives the inner edge at any beam energy. The map shows the calorimeter face. Green blocks already have a Compton point; orange blocks can be reached at a 3.8 GeV beam.</p>
 
-![calorimeter face map: blocks with a Compton point today and blocks reachable at 3.8 GeV](../../../assets/low-energy-compton/LE-2-face-map-3p8GeV.png)
+![calorimeter face map: blocks with a Compton point today and blocks reachable at 3.8 GeV](../../assets/low-energy-compton/LE-2-face-map-3p8GeV.png)
 
 <p class="reading">At 3.8 GeV the photons start at 43 cm: the 296 crystal blocks in the corners of the square insert (block centres 43-58 cm from the beam) and the lead glass. One of the 296 has a Compton point today.</p>
 
 <h2>Which beam photons reach the crystals?</h2>
 <p>The inner edge falls as the beam photon energy rises. The crystals end at 42 cm on the sides and 58 cm at the corners.</p>
 
-![inner edge of Compton photons against beam photon energy, with detector edges](../../../assets/low-energy-compton/LE-3-inner-edge-vs-beam.png)
+![inner edge of Compton photons against beam photon energy, with detector edges](../../assets/low-energy-compton/LE-3-inner-edge-vs-beam.png)
 
 <p class="reading">Beam photons above 2.84 GeV reach the crystal corners, so the crystal test is narrow: photons of 2.8-3.8 GeV in the corners. The March 2026 runs had their photon peak at 1.1-1.4 GeV, which sends Compton photons beyond 100 cm, to the outer glass.</p>
 
@@ -303,7 +303,7 @@ tableOfContents:
 <p>The question: on a production raw file the full selection keeps only 18% of the simple count. Is the proton badly reconstructed, or does the loss come from somewhere else?</p>
 <p>Each event of the simple count was followed through the full selection, step by step, on the stored records of run 132281 (beam 8-11.7 GeV). First, the photon alone gives the momentum transfer |t|, from its angle and the beam energy. Below 0.08 GeV² the proton is too slow to leave the target, so no selection with a detected proton can keep those events. Above the floor, each event is assigned to the first step it fails. A second, looser selection then asks for exactly one good proton but allows other tracks in the event. Each bar below is a disjoint part of the simple count.</p>
 
-![where the full Compton selection loses single-photon events on run 132281: four losses of similar size](../../../assets/low-energy-compton/LE-4-selection-cutflow-132281.png)
+![where the full Compton selection loses single-photon events on run 132281: four losses of similar size](../../assets/low-energy-compton/LE-4-selection-cutflow-132281.png)
 
 <p class="reading">No single step explains the 18%. About a quarter of the simple count (8.2 ± 5.0) sits below the momentum-transfer floor. Above it, a good proton is found in 17.3 of 23.5 events (74%). The windows remove 7.0 ± 3.7 of the events with a proton, and the one-track rule removes 4.7 ± 2.5 more that have a good proton and pass the windows. Each loss is under 2 standard deviations on its own (68 in-time events).</p>
 <p class="small"><i>Update, 19 December 2026:</i> on the five regular runs of the statistics pass (8 060 in-time single photons) the full selection keeps 16.9%. That count puts the track-count step first, so its shares are not the bars of this figure: below the floor 23.9%, no track or two or more tracks 32.6%, no good proton 10.2%, outside the windows 16.3%, passed 16.9% (shares of the 2 658 single photons). Each lies within 2 sd of this file's share.</p>

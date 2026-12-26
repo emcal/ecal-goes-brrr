@@ -5,10 +5,6 @@ tableOfContents:
   maxHeadingLevel: 3
 ---
 
-:::danger[Hall D internal]
-Hall D internal. Do not share outside the collaboration. Real data of the GlueX 2025-01 run period.
-:::
-
 <div class="report">
 
 <div class="answer">
@@ -45,7 +41,7 @@ In the figures, the gains and per-run scales stored in the collaboration's datab
 
 The groups are defined by temperature and most of their limits are power stops. After a stop the detector warms up again, and lead tungstate gives less light when warm.
 
-![Crystal frame and glass phototube housing temperature for every production run, with the wiki groups marked](../../../assets/calib-wiki-groups/CB-10.png)
+![Crystal frame and glass phototube housing temperature for every production run, with the wiki groups marked](../../assets/calib-wiki-groups/CB-10.png)
 
 <p class="figcap"><b>Inside most groups the temperature is steady; groups 10, 11 and 17–21 include a warm-up.</b> Mean temperature during each run, averaged over four sensors on the crystal frame (top) and two on the glass phototube housing (bottom). Numbers name the wiki group. Eight runs with a much colder frame lie below the axes, six of them in group 6. The sensors sit on the frame, so they follow the crystal temperature only indirectly.</p>
 
@@ -55,7 +51,7 @@ The groups are defined by temperature and most of their limits are power stops. 
 
 Each point is one run. A flat row of points inside a group means a single gain set would do by itself.
 
-![Crystal response per run in three panels, with the expectation from temperature](../../../assets/calib-wiki-groups/CB-8.png)
+![Crystal response per run in three panels, with the expectation from temperature](../../assets/calib-wiki-groups/CB-8.png)
 
 <p class="figcap"><b>Crystals drift by up to 4 % inside a group, mostly with temperature.</b> π⁰ peak from two photons in the crystals, the softer one at 1–5 GeV; 100 000 triggers per run, bars are fit errors. Red: −2 % per °C times the crystal frame temperature, placed at the mean of each group and not fitted. g: runs between wiki groups.</p>
 
@@ -66,7 +62,7 @@ Each point is one run. A flat row of points inside a group means a single gain s
 
 ### Lead glass
 
-![Glass response per run in three panels](../../../assets/calib-wiki-groups/CB-9.png)
+![Glass response per run in three panels](../../assets/calib-wiki-groups/CB-9.png)
 
 <p class="figcap"><b>The glass response falls by about 2 % between June and August.</b> π⁰ peak from two photons in the glass, the softer one at 0.5–3 GeV; same runs and notation as above.</p>
 
@@ -74,7 +70,7 @@ The mean peak is 135.3 MeV in May and June, 133.9 MeV in July and 132.8 ± 0.2 M
 
 ### What a scale per run does
 
-![Run-to-run scatter per group for crystals and glass, before and after the per-run scale](../../../assets/calib-wiki-groups/CB-11.png)
+![Run-to-run scatter per group for crystals and glass, before and after the per-run scale](../../assets/calib-wiki-groups/CB-11.png)
 
 <p class="figcap"><b>With the per-run scale already stored in the database, crystal scatter falls below 0.6 % in every group but 4 and 15.</b> Blue: detector response. Red: the same runs with the database's gains and per-run scales applied. Grey: the error of one run's fit, the smallest scatter that can be seen. Group 4 has no per-run crystal scale in the database.</p>
 
@@ -86,7 +82,7 @@ For runs without a stored value, the crystal scale can be measured from 100 000 
 
 For each boundary, the mean response of the runs after it is compared with the runs before it. With 80 such comparisons a few large differences appear by chance, so a "clear step" must hold after allowing for all 80.
 
-![Change of the crystal and glass response at the 20 tested boundaries](../../../assets/calib-wiki-groups/CB-12.png)
+![Change of the crystal and glass response at the 20 tested boundaries](../../assets/calib-wiki-groups/CB-12.png)
 
 <p class="figcap"><b>A clear step at 4 boundaries, a changed block pattern at 1; 4 are hints and 11 cannot be decided.</b> Difference of the group means, bars are one standard deviation. "gap" is a set of runs between two wiki groups; gaps with fewer than two runs read are skipped, so 4|6 compares groups 4 and 6.</p>
 
@@ -100,11 +96,11 @@ A per-run scale can carry such shifts. A changed block pattern is what makes sep
 
 ### Where the block pattern changed
 
-![Map of the crystal shift from group 12 to 13](../../../assets/calib-wiki-groups/CB-7.png)
+![Map of the crystal shift from group 12 to 13](../../assets/calib-wiki-groups/CB-7.png)
 
 <p class="figcap"><b>From group 12 to 13, regions of the crystals moved by −1.3 to +1.5 % against the average.</b> Each square is 5 × 5 crystals. 40 runs before and 37 after, from a pre-selected sample with far more π⁰ per run. Statistical error 0.02 %, systematic error 0.1 %; the chance of such a pattern from shuffled runs is below 0.001. The boundary run 132360 was not read (it is reserved for a blind test).</p>
 
-![Map of the crystal and glass shift from group 8 to 9](../../../assets/calib-wiki-groups/CB-6.png)
+![Map of the crystal and glass shift from group 8 to 9](../../assets/calib-wiki-groups/CB-6.png)
 
 <p class="figcap"><b>From group 8 to 9 the crystal pattern changed (chance 0.001), the glass pattern did not (chance 0.4).</b> 23 runs before and 27 after; error per square about 0.4 % (crystals) and 0.3 % (glass). The mass window is fixed, so the squares understate the shifts.</p>
 
@@ -178,8 +174,8 @@ An independent review, run by a second AI agent that wrote its own code, reprodu
 <details>
 <summary>For experts: data files and settings</summary>
 
-- [Response per run](../../calib-wiki-groups/response-per-run.csv): π⁰ peak with the gains and per-run scales divided out, fit error, crystal frame temperature.
-- [Scatter per group](../../calib-wiki-groups/scatter-per-group.csv), [steps at the boundaries](../../calib-wiki-groups/steps-at-boundaries.csv), [list of the 33 groups](../../calib-wiki-groups/groups.csv).
+- [Response per run](../calib-wiki-groups/response-per-run.csv): π⁰ peak with the gains and per-run scales divided out, fit error, crystal frame temperature.
+- [Scatter per group](../calib-wiki-groups/scatter-per-group.csv), [steps at the boundaries](../calib-wiki-groups/steps-at-boundaries.csv), [list of the 33 groups](../calib-wiki-groups/groups.csv).
 - Database: snapshot of 17 December 2026. Crystal scale: `/ECAL/digi_scales`; glass scale: `/FCAL/digi_scales`.
 - Pair selection: both photons in the crystals with the softer at 1–5 GeV, or both in the glass with the softer at 0.5–3 GeV. Block patterns: mean pair mass in 120–150 MeV.
 - Runs with a high-voltage change during the run are left out of the comparisons.

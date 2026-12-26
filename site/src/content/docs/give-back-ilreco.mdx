@@ -4,7 +4,7 @@ description: "How ILRECO is implemented in halld_recon: the plugin ilreco, its c
 tableOfContents:
   maxHeadingLevel: 3
 ---
-import Mermaid from '../../../components/Mermaid.astro';
+import Mermaid from '../../components/Mermaid.astro';
 
 export const place = `flowchart TB
   H1["DECALHit<br/>crystal block energies and times"]
@@ -93,10 +93,6 @@ export const config = `flowchart LR
   RM --> C
   X["existing tables, read only:<br/>ECAL/ecal_parms, FCAL/fcal_parms,<br/>FCAL/shower_timing_correction,<br/>/ECAL/bad_block, /FCAL/block_quality,<br/>ECAL and FCAL geometry"] --> B["BeginRun()<br/>every new run"]`;
 
-:::danger[Hall D internal]
-Hall D internal. Do not share outside the collaboration. Real data of the GlueX 2025-01 run period.
-:::
-
 ILRECO runs in halld_recon as one optional plugin, `ilreco`. It reconstructs the crystal insert (ECAL) and the lead glass (FCAL) in one pass and hands the result over as ordinary `DECALShower` and `DFCALShower` objects under the tag `ILRECO`. Every later step of halld_recon (track matching, neutral showers, the RF bunch, REST, analysis) reads them unchanged.
 
 :::note[In short]
@@ -119,7 +115,7 @@ ILRECO runs in halld_recon as one optional plugin, `ilreco`. It reconstructs the
 - **`DEFTAG`:** a JANA option, `-PDEFTAG:<type>=<tag>`, that makes every request for `<type>` without a tag receive the tagged list. Tracking uses it to swap track fitters.
 - **Shower:** the reconstructed photon (or electron) in a calorimeter: energy, position, time, built from the energies of neighbouring blocks.
 - **ECAL and FCAL:** the forward calorimeter of GlueX is lead glass (FCAL, 59 × 59 blocks) with an insert of lead-tungstate crystals near the beam (ECAL, 40 × 40).
-- **Island method (ILRECO):** touching blocks form an island; local maxima become peaks; block energies are shared between peaks with the shower profile, the mean share of a shower's energy a block receives at each offset; positions are fitted to the profile. From Ilya Larin's library [ilreco](https://github.com/emcal/ilreco) (MIT licence), first written for the PrimEx HyCal calorimeter; the method itself is on the [ILRECO page](../../ilreco/).
+- **Island method (ILRECO):** touching blocks form an island; local maxima become peaks; block energies are shared between peaks with the shower profile, the mean share of a shower's energy a block receives at each offset; positions are fitted to the profile. From Ilya Larin's library [ilreco](https://github.com/emcal/ilreco) (MIT licence), first written for the PrimEx HyCal calorimeter; the method itself is on the [ILRECO page](../ilreco/).
 - **Time slice:** a block can record several pulses in one event, from different beam bunches. ILRECO's fit needs one energy per block, so the pulses are cut into groups close in time, each clustered on its own.
 - **Stitching:** joining a crystal shower and a glass shower of one photon at the crystal-glass border into one shower.
 - **RF bunch:** the beam bunch (4.008 ns apart) an event is assigned to, by `DEventRFBunch`.
@@ -129,7 +125,7 @@ ILRECO runs in halld_recon as one optional plugin, `ilreco`. It reconstructs the
 
 ## Where the plugin sits in halld_recon
 
-The default chain makes `DECALShower` from `DECALCluster` and `DFCALShower` from `DFCALCluster`, each detector on its own, and joins border showers late, in `DNeutralShower` ([Calorimeter objects in halld_recon](../../calorimeter-objects/) shows the whole chain). The plugin starts from the same calibrated hits and replaces clustering and shower making for both detectors together. Its output has the two standard types, so the steps after it need no change.
+The default chain makes `DECALShower` from `DECALCluster` and `DFCALShower` from `DFCALCluster`, each detector on its own, and joins border showers late, in `DNeutralShower` ([Calorimeter objects in halld_recon](../calorimeter-objects/) shows the whole chain). The plugin starts from the same calibrated hits and replaces clustering and shower making for both detectors together. Its output has the two standard types, so the steps after it need no change.
 
 <Mermaid code={place} />
 
@@ -235,7 +231,7 @@ In `$JANA_RESOURCE_DIR/ECAL/ilreco/` (`/group/halld/www/halldweb/html/resources`
 
 The calibration file is ILRECO's own energy response, the counterpart of the default showers' nonlinearity correction. It carries no detector calibration (gains, per-run scales, per-block corrections).
 
-![Two panels, crystals and lead glass: calibrated over raw ilreco energy against the raw energy for about 7000 showers each. Crystals: 1.21 below 0.2 GeV, falling to 1.02 at 8 GeV, median 1.087 above 0.5 GeV. Glass: 1.10 below 0.2 GeV, 0.98 at 0.7 GeV, 0.88 at 7 GeV, median 0.971 above 0.5 GeV.](../../../assets/give-back-ilreco/IL-2-energy-calibration.png)
+![Two panels, crystals and lead glass: calibrated over raw ilreco energy against the raw energy for about 7000 showers each. Crystals: 1.21 below 0.2 GeV, falling to 1.02 at 8 GeV, median 1.087 above 0.5 GeV. Glass: 1.10 below 0.2 GeV, 0.98 at 0.7 GeV, 0.88 at 7 GeV, median 0.971 above 0.5 GeV.](../../assets/give-back-ilreco/IL-2-energy-calibration.png)
 
 *The calibration file at work: calibrated over raw energy per shower. It raises crystal energies at every energy, by 21% below 0.2 GeV and by 2% at 8 GeV. It raises glass energies by up to 10% below 0.6 GeV and lowers them above, by 12% at 7 GeV. Positions do not depend on it, except for joined showers, whose position is energy-weighted. `calib = none` switches it off.*
 
@@ -278,7 +274,7 @@ All tests use run 132404, a development run of the 2025-01 run period (the held-
 
 The program's studies used a standalone plugin that held ILRECO together with the shower networks. The halld_recon plugin is its ILRECO part, cut out without the networks and the per-block corrections. The test: does the cut-out code give the same showers? This comparison was made before time slices, which change the choice of hits by design. Where time slices hand ILRECO the same hits, the showers are still identical to 17 digits (32 of 32 events).
 
-![Two scatter plots, crystals and lead glass: shower energy from the halld_recon plugin against the previous standalone plugin for 15 186 showers of 3000 events; every point lies on the line of equal energies, and the largest difference of every printed quantity is 0.](../../../assets/give-back-ilreco/IL-1-same-showers.png)
+![Two scatter plots, crystals and lead glass: shower energy from the halld_recon plugin against the previous standalone plugin for 15 186 showers of 3000 events; every point lies on the line of equal energies, and the largest difference of every printed quantity is 0.](../../assets/give-back-ilreco/IL-1-same-showers.png)
 
 *Shower energy of the halld_recon plugin against the previous standalone plugin, 15 186 showers of 3000 events. Every printed quantity agrees to 17 digits.*
 
@@ -296,11 +292,11 @@ These comparisons were made before the change of the joining rule on 20 December
 
 Time slices replaced the first version's choice of hits (per block, the pulse nearest the RF bunch time), which needed the bunch time. Measured on two blocks of 20 000 events against that first version, under a stand-in for the analysis's photon timing cut (shower time within 2.5 ns of the bunch plus a constant offset per detector).
 
-![Bars for crystals and lead glass, both blocks: the first version without and with the photon cut, time slices with single-block showers and with the default two-block minimum, with the photon cut. Time slices keep 99.4% and 99.3% of the in-time energy with single-block showers, 94.5% and 95.0% without them, the first version 94.6% and 97.7%; energy from other bunches 5.0% and 6.7%, 4.3% and 6.1%, against 4.2% and 6.0%.](../../../assets/ilreco-timing/F12-slices-plugin.png)
+![Bars for crystals and lead glass, both blocks: the first version without and with the photon cut, time slices with single-block showers and with the default two-block minimum, with the photon cut. Time slices keep 99.4% and 99.3% of the in-time energy with single-block showers, 94.5% and 95.0% without them, the first version 94.6% and 97.7%; energy from other bunches 5.0% and 6.7%, 4.3% and 6.1%, against 4.2% and 6.0%.](../../assets/ilreco-timing/F12-slices-plugin.png)
 
 *Share of the in-time photon energy kept, and energy from other bunches. With the two-block minimum, time slices keep 94.5% (crystals) and 95.0% (glass), against 94.6% and 97.7% for the first version; most of the difference is single-block showers, which `MIN_BLOCKS=1` keeps (99.4%, 99.3%).*
 
-![Three panels of the two-photon mass, first block: the first version without cut 1222 ± 149 π⁰, with the photon cut 1054 ± 115, time slices with the photon cut 1096 ± 120; peaks 130.5, 130.9 and 130.9 MeV.](../../../assets/ilreco-timing/F11-pi0-slices-first-20000.png)
+![Three panels of the two-photon mass, first block: the first version without cut 1222 ± 149 π⁰, with the photon cut 1054 ± 115, time slices with the photon cut 1096 ± 120; peaks 130.5, 130.9 and 130.9 MeV.](../../assets/ilreco-timing/F11-pi0-slices-first-20000.png)
 
 *The π⁰ → γγ peak, first block of 20 000 events: time slices 1096 ± 120 π⁰ at 130.9 MeV, the first version 1054 ± 115 at 130.9 MeV. Second block: 1016 ± 92 at 130.7 MeV against 1040 ± 98 at 130.9 MeV ([figure](../ilreco-timing/#time-slices-in-the-plugin)).*
 
@@ -312,13 +308,13 @@ Showers per event: 2.3 crystal and 1.5 glass with time slices, 2.5 and 2.7 with 
 - **Full reconstruction:** with `DEFTAG` on 3000 events it runs to the end (28 s and 1.9 GB on 8 threads; default 28 s and 1.8 GB), and REST holds exactly the ILRECO lists (2731 of 2731 events). For the same photon, ILRECO and island shower times agree within 0.2 ns.
 - **RF bunch:** the event's bunch is the default reconstruction's in 2927 of 2997 events (97.7%). In 62 of the 69 events checked with the earlier build, no track is matched to any detector, so `DEventRFBunch` takes the bunch from a vote of calorimeter showers, and a different shower list votes differently.
 
-![Four rows of bars for the 2997 events: first version, with the time correction, with the two-block rule, with the stitching rule of 20 December. Same bunch: 2612, 2726, 2927, 2927. ±1 period with both jobs voting: 125, 12, 10, 10. Two or more periods with both voting: 122, 118, 33, 33. Differs with one job not voting: 138, 141, 27, 27.](../../../assets/give-back-ilreco/F13-bunch-deftag-4.png)
+![Four rows of bars for the 2997 events: first version, with the time correction, with the two-block rule, with the stitching rule of 20 December. Same bunch: 2612, 2726, 2927, 2927. ±1 period with both jobs voting: 125, 12, 10, 10. Two or more periods with both voting: 122, 118, 33, 33. Differs with one job not voting: 138, 141, 27, 27.](../../assets/give-back-ilreco/F13-bunch-deftag-4.png)
 
 *Event RF bunch with `DEFTAG` against the default reconstruction, for four versions of the plugin. The two-block rule brought the default's bunch to 2927 of 2997 events; the stitching rule of 20 December (bottom row, rerun with that build) leaves every count unchanged.*
 
 Does the remaining bunch difference change the analysis? Two `DEFTAG` jobs on the same 3000 events, identical except for the event bunch: the second gets the default reconstruction's bunch event by event (through `EVENTRFBUNCH:USE_TAG` and a small replay factory). Both run `ReactionFilter` for γp → π⁰X and γp → π⁰π⁰X (inclusive, no kinematic fit) and γp → π⁰p and γp → pπ⁺π⁻ (kinematic fit, ±1 bunch). Each kept particle combination is compared: particles, four-momenta, beam photon and the combination's bunch.
 
-![Three panels of bars, events with kept particle combinations per reaction. Event bunch differs (70 events): π⁰X 5 same, π⁰π⁰X 1 same, none changed. Event bunch the same (2928 events): 1066, 418, 1 and 47 same, none changed. Check with the event bunch moved by one beam period: 1071, 419 and 47 same, the one π⁰p event changed.](../../../assets/give-back-ilreco/V1-analysis-deftag.png)
+![Three panels of bars, events with kept particle combinations per reaction. Event bunch differs (70 events): π⁰X 5 same, π⁰π⁰X 1 same, none changed. Event bunch the same (2928 events): 1066, 418, 1 and 47 same, none changed. Check with the event bunch moved by one beam period: 1071, 419 and 47 same, the one π⁰p event changed.](../../assets/give-back-ilreco/V1-analysis-deftag.png)
 
 *Rerun with the build of 20 December (stitching rule), 2998 events. Where the event bunch differs, 65 of the 70 events keep no combination in either job, and the other 5 keep the same 15 combinations with the same combination bunch, also where the two event bunches are 108 ns apart. The analysis picks each combination's bunch from its particles' times; the event bunch is only its starting point. Bottom: moving the event bunch by one period (and by ten, not drawn) changes no inclusive or pπ⁺π⁻ combination, while the one γp → π⁰p event loses its 3 combinations, so the test does see a bunch change where one matters. Limits: one run, four reactions, analysis run inside the reconstruction job.*
 
@@ -328,7 +324,7 @@ These are the measurements of pull request 1295, the rule in master until 23 Dec
 
 A photon near the crystal–glass border leaves energy in both grids, and ILRECO reconstructs the two grids separately. Stitching must join the pieces of one photon and leave two photons apart. Measured on 18 704 events of the first block, with stitching (setting 2) and without (setting 0).
 
-![Three panels. Top: distance between separate crystal and glass showers without stitching, 795 pairs closer than 8.94 cm. Middle: with stitching, 0 pairs of two separate showers closer than 8.94 cm, 121 pairs where one shower is already joined. Bottom: two-photon mass of 1201 pairs with at least one joined shower, peak 130.9 ± 1.0 MeV, width 7.8 ± 1.0 MeV, about 137 π⁰.](../../../assets/give-back-ilreco/V2-stitching.png)
+![Three panels. Top: distance between separate crystal and glass showers without stitching, 795 pairs closer than 8.94 cm. Middle: with stitching, 0 pairs of two separate showers closer than 8.94 cm, 121 pairs where one shower is already joined. Bottom: two-photon mass of 1201 pairs with at least one joined shower, peak 130.9 ± 1.0 MeV, width 7.8 ± 1.0 MeV, about 137 π⁰.](../../assets/give-back-ilreco/V2-stitching.png)
 
 *Top two panels: distance on the glass face between in-time crystal and glass showers (both above 0.1 GeV, within 10 ns). Stitching joins all 795 close pairs. Bottom: joined showers give the π⁰ peak at 130.9 ± 1.0 MeV, as pairs without joined showers do (medians 130.4–131.9 MeV in the same window); the peak sits below 135 MeV for all ILRECO pairs on data, the scale of the calibration fitted on simulation.*
 

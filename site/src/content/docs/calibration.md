@@ -53,7 +53,7 @@ This chapter comes first because it shows why the calibration was made. How the 
 
 **How far blocks are off today.** Under the database as it stands, the block scales fitted on the 97 fit runs spread by 3.1-3.5% rms in the crystals and 6.1-6.7% in the glass; 677-767 crystals and 745-849 glass blocks per run range read more than 2% off. The statistical error of one block is 0.3% (crystals) and 0.6% (glass), so in the crystals the spread is the detector's, not the fit's; Figure CAL-2 in section 5 shows that two independent reactions see the same crystal pattern. In the glass, neighbouring blocks often carry offsets of opposite sign (for example +10.2% next to −31%) that largely cancel in a shower's energy, so the glass spread overstates what a photon sees; for the glass the measure that counts is the narrower π⁰ peak below.
 
-![Histograms of block offsets under the database as it stands, crystals and glass, four run ranges](../../../assets/calibration/CAL-1-offsets.png)
+![Histograms of block offsets under the database as it stands, crystals and glass, four run ranges](../../assets/calibration/CAL-1-offsets.png)
 
 <p class="figcap"><b>Under the database as it stands, blocks read off by 3.1-3.5% (crystals) and 6.1-6.7% (glass) rms.</b> Each histogram: (s − 1) at the middle energy for every block with a fitted point, one run range per column. Grey band: ± the median statistical error of one block. In the glass, offsets of opposite sign in neighbouring blocks cancel in part within a shower. The same numbers per block are in the calibration explorer.</p>
 
@@ -77,15 +77,15 @@ This chapter comes first because it shows why the calibration was made. How the 
 
 The crystal π⁰ peak of the database as it stands sits 2.5% high (138.35 MeV); package 1 puts it at 135.00 MeV through the level factor. The widths below are given as width over position, so the level change does not enter them.
 
-![pi0 mass spectra of the database as it stands and package 1 with fits, crystals and glass](../../../assets/calibration/L0-1-mass.png)
+![pi0 mass spectra of the database as it stands and package 1 with fits, crystals and glass](../../assets/calibration/L0-1-mass.png)
 
 <p class="figcap"><b>π⁰ → γγ: package 1 narrows the crystal peak by 18% and the glass peak by 7% (width over position) and moves the crystal peak to the π⁰ mass.</b> Pairs with both photons of 0.5-4 GeV in the crystals (top) or in the glass (bottom), events with one proton, 96 fit runs. Left: the database as it stands; right: package 1. Red: the fit (Gaussian peak and quadratic background), with position and width on each panel; dotted: the background; dashed: 134.977 MeV. The Gaussian lies slightly under the highest bins in both versions.</p>
 
-![Compton ratio distributions of the database as it stands and package 1, crystals and glass](../../../assets/calibration/L0-2-compton.png)
+![Compton ratio distributions of the database as it stands and package 1, crystals and glass](../../assets/calibration/L0-2-compton.png)
 
 <p class="figcap"><b>Compton scattering: the crystal distribution narrows from 3.10% to 2.14% and its peak rises by half on the same number of photons; the glass from 5.35% to 4.74%.</b> E/E_miss of single Compton photons, accidental beam photons subtracted, 96 fit runs. Red line: the median with its error; dotted: ratio 1. The crystal median moves from 1.010 to 0.988 with the level factor (set on the π⁰ peak); the glass median stays at 0.969.</p>
 
-![Bar charts of pi0 width over position per lower photon energy bin, crystals and glass](../../../assets/calibration/L0-3-bins.png)
+![Bar charts of pi0 width over position per lower photon energy bin, crystals and glass](../../assets/calibration/L0-3-bins.png)
 
 <p class="figcap"><b>The gain is there at every photon energy and grows with energy in the crystals: −11% at 0.5-0.75 GeV, −20% at 2-4 GeV.</b> π⁰ width over position per bin of the lower photon's energy, each bin fitted separately, 96 fit runs; the number above each pair is the change with package 1. Glass: −6% to −8% in every bin. A gain that grows with energy is what correcting block-to-block errors (a constant term of the resolution) should give.</p>
 
@@ -129,27 +129,27 @@ These numbers are from the first block correction (December 10; one table for al
 
 The η peak, which gave the fit no input, narrows as much as the π⁰: the correction measures the blocks, not the π⁰ mass. The two late comparison runs change the same way (Compton 3.25-3.32% → 2.38-2.42%, π⁰ −7.9%). Three other reconstruction methods tested at the time narrow by the same amounts.
 
-![Bar charts: Compton width and block scatter before and after for four methods](../../../assets/block-calibration/BRC-3.png)
+![Bar charts: Compton width and block scatter before and after for four methods](../../assets/block-calibration/BRC-3.png)
 
 <p class="figcap"><b>Compton scattering in the crystals: width −27% and block scatter 2.06% → 0.63%, every method alike.</b> Before (grey), after (blue); 42 791 net photons, 11 early comparison runs.</p>
 
-![Four histograms of E measured over E expected, before and after](../../../assets/block-calibration/R221-1-compton-spectra.png)
+![Four histograms of E measured over E expected, before and after](../../assets/block-calibration/R221-1-compton-spectra.png)
 
 <p class="figcap"><b>The distributions behind the widths: the peak narrows and both tails shrink.</b> E/E_miss of Compton photons in the crystals, before (grey) and after (blue), 42 791 net photons per method; leftmost column: the collaboration's reconstruction.</p>
 
-![Bar charts of pi0 and eta peak widths before and after on the same pairs](../../../assets/block-calibration/BRC-6.png)
+![Bar charts of pi0 and eta peak widths before and after on the same pairs](../../assets/block-calibration/BRC-6.png)
 
 <p class="figcap"><b>π⁰ → γγ −8.3% and η → γγ −7.9% on the same photon pairs.</b> 874 707 π⁰ pairs and 124 382 η pairs, events with one proton, 11 early comparison runs.</p>
 
-![pi0 and eta mass spectra before and after for four methods with fitted widths](../../../assets/block-calibration/R221-2-mass-spectra.png)
+![pi0 and eta mass spectra before and after for four methods with fitted widths](../../assets/block-calibration/R221-2-mass-spectra.png)
 
 <p class="figcap"><b>The mass spectra behind the π⁰ and η numbers, with their fits.</b> Upper row π⁰, lower row η; each column one reconstruction method (leftmost: the collaboration's); the same events before and after; fitted σ in the legends.</p>
 
-![Per-run changes of Compton width and pi0 width for 13 runs and four methods](../../../assets/block-calibration/R221-3-run-by-run.png)
+![Per-run changes of Compton width and pi0 width for 13 runs and four methods](../../assets/block-calibration/R221-3-run-by-run.png)
 
 <p class="figcap"><b>Every one of the 13 comparison runs narrows, in every method.</b> Paired change per run. Compton width, collaboration's reconstruction: −0.90 ± 0.05 point over the 11 early runs (run-to-run sd 0.16; without the outlier 132464, which has the fewest photons, −0.85 ± 0.016). π⁰ width −0.54 ± 0.015 MeV.</p>
 
-![Compton width by expected energy and pi0 crystal-pair width by lower photon energy, before and after](../../../assets/block-calibration/R221-4-energy.png)
+![Compton width by expected energy and pi0 crystal-pair width by lower photon energy, before and after](../../assets/block-calibration/R221-4-energy.png)
 
 <p class="figcap"><b>The gain grows with energy, as a constant term in the resolution should.</b> Compton 3.11 → 2.28% at 8-9 GeV and 3.16 → 2.30% at 10-11.6 GeV; π⁰ crystal pairs −5% at 0.25-0.5 GeV, −14% at 1-1.5 GeV, −18% at 4-6 GeV. Same pairs in all methods.</p>
 
@@ -232,7 +232,7 @@ This calibration produces the block gains g_b (both detectors) and a level facto
 
 **Why the gains have to be right to a few tenths of a percent.** A wrong gain shifts every photon whose shower touches the block by the block's share of the error. The toy calculation below adds a random error to every gain and recomputes two widths: a 1% random gain error widens the crystal Compton distribution by 0.12 percentage point, twice the smallest change the program's scoring rule counts.
 
-![Bar chart: increase of the crystal pi0 width and the Compton width for random gain errors of 0.5 to 3 percent](../../../assets/calibration/XR-T1.png)
+![Bar chart: increase of the crystal pi0 width and the Compton width for random gain errors of 0.5 to 3 percent](../../assets/calibration/XR-T1.png)
 
 <p class="figcap"><b>Gain errors of 1% already cost a visible part of the resolution (toy simulation).</b> 400 000 toy photons per bar; start values: crystal π⁰ width 2.95 MeV, crystal Compton relative width 2.11%. Assumed energy sharing: 70% in the largest block, 7.5% in each of four neighbours. Shows the order of magnitude only.</p>
 
@@ -274,19 +274,19 @@ All data are production runs of the 2025-01 run period (11.7 GeV beam, hydrogen 
 </table>
 </div>
 
-![Every run used, at its run number, with its number of pre-selected events; fit and held-out runs marked, run ranges labelled, gain changes drawn](../../../assets/calibration/XR-1.png)
+![Every run used, at its run number, with its number of pre-selected events; fit and held-out runs marked, run ranges labelled, gain changes drawn](../../assets/calibration/XR-1.png)
 
 <p class="figcap"><b>The 110 runs, their run ranges and the gain changes of the database.</b> Event counts are of the pre-selected sample. Between the two panels the sample has no runs.</p>
 
 One table per run range is used because the calibration signals move little from run to run inside a range: the per-run scatter below is 0.3-0.5%, against block offsets of several percent. The crystal Compton level drifts smoothly by up to about 1.4% inside a range; this calibration does not correct per run.
 
-![Per-run deviation of three signals from their run-range mean, for the 97 fit runs](../../../assets/calibration/XR-22.png)
+![Per-run deviation of three signals from their run-range mean, for the 97 fit runs](../../assets/calibration/XR-22.png)
 
 <p class="figcap"><b>The three calibration signals scatter from run to run by 0.33% (crystal π⁰), 0.47% (glass π⁰) and 0.48% (crystal Compton).</b> Deviation from the run-range mean, per fit run in run order; dotted lines separate the run ranges. The crystal Compton level drifts smoothly; the π⁰ peaks jump from run to run. Made on the previous pass with the database constants of that time; 97 fit runs, no held-out run.</p>
 
 The second range straddles the database's gain change at 132360. The fit measures one table for it and writes it into both gain sets; two tables split at 132360 were tried and dropped (decisions EC-D-431, EC-D-437).
 
-![For each block, the database gain valid from run 132360 divided by the gain valid before](../../../assets/calibration/XR-13.png)
+![For each block, the database gain valid from run 132360 divided by the gain valid before](../../assets/calibration/XR-13.png)
 
 <p class="figcap"><b>What changed at run 132360 in the database.</b> Gain from 132360 divided by the gain before, per block; upper panel crystals, lower panel glass rows. Stored constants only.</p>
 
@@ -326,7 +326,7 @@ Medians are used instead of means so that the non-Gaussian tails of the distribu
 
 The next figure shows the raw material for two glass blocks: the pair masses of the pairs in which a 1-3 GeV photon has its largest deposit in the block. A normally responding block has its peak inside the window; the second block sits 25-28 MeV low and keeps most of its pairs below the window's lower edge.
 
-![Two-photon mass for two single glass blocks, a normal one and block 4343](../../../assets/calibration/XR-6.png)
+![Two-photon mass for two single glass blocks, a normal one and block 4343](../../assets/calibration/XR-6.png)
 
 <p class="figcap"><b>The π⁰ peak of one block, before any table.</b> Upper panel: a normally responding glass block. Lower panel: glass block 4343 (two positions away). Shaded: the 110-160 MeV window inside which the fit counts entries. 97 fit runs.</p>
 
@@ -334,7 +334,7 @@ The [calibration explorer](../calibration-explorer/) shows the same distribution
 
 ### How many entries a block has
 
-![Number of pi0 entries per block in the 25 fit runs 132251-132331](../../../assets/calibration/XR-7.png)
+![Number of pi0 entries per block in the 25 fit runs 132251-132331](../../assets/calibration/XR-7.png)
 
 <p class="figcap"><b>Nearly all crystals have 600-800 π⁰ entries per run range; glass blocks range from a handful to more than 1400.</b> Dashed: the 200 entries a block needs for a π⁰ point. 25 fit runs 132251-132331; counts from the draft tables of this pass (one re-selection round).</p>
 
@@ -355,7 +355,7 @@ The [calibration explorer](../calibration-explorer/) shows the same distribution
 
 The first round selects pairs on uncorrected energies. A block far off has its pairs partly outside the 110-160 MeV window, so its first value is biased toward the window. The re-selection round fixes that; where the re-selected block falls under 200 entries, the first-round value is kept. The figure tests this on the 40 block-and-range readings concerned.
 
-![Peak positions of 40 block readings re-selected without and with the fallback](../../../assets/calibration/BS-kept-first.png)
+![Peak positions of 40 block readings re-selected without and with the fallback](../../assets/calibration/BS-kept-first.png)
 
 <p class="figcap"><b>With the keep-first fallback, all 40 readings land within 1 MeV of the normal blocks; without it, 10 of 40.</b> 40 block and run-range readings, 178-213 pairs each in 110-160 MeV. Red line: the level of normal blocks; shaded: the middle 68% of normal blocks.</p>
 
@@ -363,7 +363,7 @@ The first round selects pairs on uncorrected energies. A block far off has its p
 
 Five glass blocks have a real π⁰ peak 28-47 MeV below the π⁰ mass before any table: 3915, 4342 and 4343 in every run range (peak near 107 MeV), 3238 (near 95 MeV) and 3503 (near 88 MeV) in the late runs only. Their pairs lie mostly under the window, so the fit gives them no correct point. Package 1 keeps their gain in force and lists them; whether they stop the hand-over is a decision of the user.
 
-![pi0 mass of five far-off glass blocks in the four run ranges, before any table](../../../assets/calibration/FW-nl.png)
+![pi0 mass of five far-off glass blocks in the four run ranges, before any table](../../assets/calibration/FW-nl.png)
 
 <p class="figcap"><b>Five glass blocks peak 28-47 MeV low; 3238 and 3503 lost about 30% of their response at or after run 133526.</b> Rows: the blocks; columns: the four run ranges. Orange: the 110-160 MeV window; black line: 134.977 MeV. 97 fit runs, before any table.</p>
 
@@ -371,7 +371,7 @@ Five glass blocks have a real π⁰ peak 28-47 MeV below the π⁰ mass before a
 
 The strongest check of the block pattern uses the crystals that have both points. The π⁰ point (photons near 1.8 GeV) and the Compton point (photons near 9.5 GeV) come from different events, different reactions and different photon energies. If the offsets were noise or an artefact of one reaction, the two would not agree.
 
-![Scatter of the pi0 point against the Compton point per crystal in the four run ranges](../../../assets/calibration/CAL-2-two-points.png)
+![Scatter of the pi0 point against the Compton point per crystal in the four run ranges](../../assets/calibration/CAL-2-two-points.png)
 
 <p class="figcap"><b>The two reactions find the same crystals off: correlation 0.86-0.90 over 673-848 crystals per run range.</b> Each dot is one crystal with both points under the database as it stands; dashed: equal values; red: straight-line fit (slope 0.88-0.91). The rms difference, 1.6-1.9%, is larger than the combined statistical error of about 0.5%: part of a block's offset depends on energy, which is why the model keeps two points.</p>
 
@@ -382,13 +382,13 @@ The table carries the block pattern with a median of 1 per detector, so a separa
 <div class="formula">peak after the tables, 97 fit runs, 4 017 584 pairs:  138.2255 ± 0.0018 MeV
 level factor = 134.977 / 138.2255 = 0.976498       new parameters = 0.976498 × (p1, p2, p3, p4)</div>
 
-![The crystal curve as photon energy over cluster sum, as stored and times a level factor](../../../assets/calibration/XR-17.png)
+![The crystal curve as photon energy over cluster sum, as stored and times a level factor](../../assets/calibration/XR-17.png)
 
 <p class="figcap"><b>The curve adds 10% to a 1 GeV cluster sum and 3% to a 9 GeV sum; the level factor shifts it by one common number.</b> Upper: the curve as stored. Lower: times a level factor. Shaded: the energies the two reactions cover. The lower panel was drawn with the previous pass's factor 0.977881; package 1 uses 0.976498 (0.14% lower).</p>
 
 The shape is checked on pairs of two photons of nearly equal energy (where the π⁰ peak measures each photon's energy directly) and on Compton photons.
 
-![Crystal pi0 peak position for equal-energy pairs against energy, and Compton median](../../../assets/calibration/XR-23.png)
+![Crystal pi0 peak position for equal-energy pairs against energy, and Compton median](../../assets/calibration/XR-23.png)
 
 <p class="figcap"><b>Shape check of the crystal curve.</b> Upper: fitted crystal π⁰ peak position for pairs of two photons of nearly equal energy, against that energy, with the number of pairs per point. Lower: median E/E_miss of Compton photons in the crystals. Made on the previous pass with an earlier curve; the database as it stands already holds the corrected curve of 15 December.</p>
 
@@ -410,7 +410,7 @@ blocks without a point: the gain in force</div>
 
 The database holds one gain per block, so the two-point scale is collapsed at the middle energy. The package has one gain file per detector and gain set (five sets: 132194-132333, 132334-132359, 132360-132397, 132398-132467, 133526-133606), the crystal curve times 0.976498, and no per-run glass scales. Run 132468 and runs from 133607 on are not covered. 19 crystals of the first gain set (mostly the edge row) have 150-199 π⁰ entries, under the 200 floor, and keep the gain in force; their gain in package 1 is 0.86-0.90 of the hand-made package's, which fitted them (the low tail in the next figure).
 
-![Histograms of new gain over the hand-made package's gain, per gain set and detector](../../../assets/calibration/PK-1.png)
+![Histograms of new gain over the hand-made package's gain, per gain set and detector](../../assets/calibration/PK-1.png)
 
 <p class="figcap"><b>Package 1 against the hand-made package: the typical gain moves by less than 0.3%, the spread is 0.6-1.9%.</b> Every channel's gain in package 1 divided by its gain in the hand-made package, minus one; columns: gain sets, rows: detectors; logarithmic counts, values beyond ±10% piled at the edges. The crystals of the first gain set have a low tail (19 channels beyond 10%, mostly the edge row); four glass channels have gains between 2.0 and 2.9 in both packages.</p>
 
@@ -424,7 +424,7 @@ The database holds one gain per block, so the two-point scale is collapsed at th
 - **Nothing is calibrated per run.** One table holds for its run range; the per-run scales of the database stay as they are. Per-crystal Compton medians move from run to run by 0.43%, against 2.06% from crystal to crystal (earlier pass).
 - **ILRECO.** The energy curve of the program's island reconstruction (ILRECO) for package 1 is fitted and closed on four of five checks; at the edge between crystals and glass it differs from the default by +1.19%, where simulation shows the default 2.0 ± 0.7% low. It was loaded on 23 December for runs 132194-132467 and 133526-133606 ([Calibration automation](../calibration-automation/#ilreco-calibration-file)).
 
-![Run coverage of the 2025-01 run period by the constants](../../../assets/calibration/COV-1-coverage.png)
+![Run coverage of the 2025-01 run period by the constants](../../assets/calibration/COV-1-coverage.png)
 
 <p class="figcap"><b>Which runs the constants cover, by gain set.</b> Blue: reconstructed by the collaboration and covered by package 1. Red (run 132468, too small to see): reconstructed, not covered. Grey: no collaboration reconstruction yet; dark grey runs are marked good in the run conditions database, light grey are not. Triggers from the run conditions database as of 2026-12-11.</p>
 

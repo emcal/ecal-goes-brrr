@@ -4,17 +4,15 @@ description: "How the ILRECO plugin chooses one pulse per block and which hits i
 tableOfContents:
   maxHeadingLevel: 3
 ---
-import Diagram from '../../../components/Diagram.astro';
-import pulseRules from '../../../diagrams/ilreco-pulse-rules.svg?raw';
-import deftagLoop from '../../../diagrams/ilreco-deftag-loop.svg?raw';
-import loopOptions from '../../../diagrams/ilreco-loop-options.svg?raw';
-import stepOrder from '../../../diagrams/ilreco-step-order.svg?raw';
+import Diagram from '../../components/Diagram.astro';
+import pulseRules from '../../diagrams/ilreco-pulse-rules.svg?raw';
+import deftagLoop from '../../diagrams/ilreco-deftag-loop.svg?raw';
+import loopOptions from '../../diagrams/ilreco-loop-options.svg?raw';
+import stepOrder from '../../diagrams/ilreco-step-order.svg?raw';
 
-:::caution[Hall D internal: real data]
-The figures on this page come from run 132404, a development run of the 2025-01 run period. Do not share outside the GlueX collaboration.
-:::
+The figures on this page come from run 132404, a development run of the 2025-01 run period.
 
-Studied 20 December 2026 by the forward calorimeter (ECAL) program, on the branch `ilreco` of halld_recon (master `3999b4275` plus the ILRECO plugin, pull request 1295; see [HallD Recon Implementation Details](../give-back-ilreco/)). The method ILRECO itself is described on [ILRECO](../../ilreco/); how crystal and glass showers are joined is on [Joining and separation](../ilreco-joining/); this page covers the part that belongs to halld_recon: which hits ILRECO gets.
+Studied 20 December 2026 by the forward calorimeter (ECAL) program, on the branch `ilreco` of halld_recon (master `3999b4275` plus the ILRECO plugin, pull request 1295; see [HallD Recon Implementation Details](../give-back-ilreco/)). The method ILRECO itself is described on [ILRECO](../ilreco/); how crystal and glass showers are joined is on [Joining and separation](../ilreco-joining/); this page covers the part that belongs to halld_recon: which hits ILRECO gets.
 
 :::note[In short]
 - **The question.** A calorimeter block often records several pulses in one event: one from the event's beam bunch and others from photons of other bunches (pile-up). ILRECO's shower fit needs exactly one energy per block, so the plugin must choose a pulse per block and a time window before it clusters.
@@ -46,7 +44,7 @@ Studied 20 December 2026 by the forward calorimeter (ECAL) program, on the branc
 
 The first figure shows the time of every good pulse above 10 MeV, measured from the event's RF bunch plus the flight time. The peak at zero is the event's own bunch. The spikes every 4 ns are photons from other bunches. The grey band is the ±10 ns window.
 
-![Two panels, crystals and lead glass: pulse time relative to the event's RF bunch plus flight time, logarithmic counts, peak at zero and spikes every 4 ns from other bunches.](../../../assets/ilreco-timing/F1-pulse-times.png)
+![Two panels, crystals and lead glass: pulse time relative to the event's RF bunch plus flight time, logarithmic counts, peak at zero and spikes every 4 ns from other bunches.](../../assets/ilreco-timing/F1-pulse-times.png)
 
 31% of crystal pulses and 47% of glass pulses come with the event's bunch (within ±2 ns). The measured medians of the flight-time offsets, for pulses above 0.1 GeV, are 20.9 ns (crystals) and 21.5 ns (glass); the plugin uses 20.0 and 21.3 ns (`HIT_T_OFFSET_ECAL`, `HIT_T_OFFSET_FCAL`).
 
@@ -54,7 +52,7 @@ A rule for choosing the pulse only matters in blocks with two or more pulses. Th
 
 <Diagram svg={pulseRules} id="TIME-1">One block with two pulses, to scale in time. Today's rule (blue) needs the bunch time. The most-energetic rule (red), which is what DEFTAG gives today, needs nothing. Option A (green) needs only the other hits of the same detector. Here A agrees with today because the detector's strongest pulse came with the event's bunch.</Diagram>
 
-![Bar chart: share of multi-pulse blocks, 3.8% of crystal blocks and 13.7% of glass blocks; of those, the most-energetic rule takes another pulse than today in 37.1% and 6.2%, option A in 22.0% and 4.1%.](../../../assets/ilreco-timing/F2-pulse-choice.png)
+![Bar chart: share of multi-pulse blocks, 3.8% of crystal blocks and 13.7% of glass blocks; of those, the most-energetic rule takes another pulse than today in 37.1% and 6.2%, option A in 22.0% and 4.1%.](../../assets/ilreco-timing/F2-pulse-choice.png)
 
 Several pulses: 9 900 of 257 317 crystal blocks (3.8%) and 28 293 of 206 209 glass blocks (13.7%). In those blocks the most-energetic rule takes another pulse than today in 37.1% (crystals) and 6.2% (glass); option A in 22.0% and 4.1%.
 
@@ -102,7 +100,7 @@ Five rules were compared on the same events. Three choose one time for the whole
 
 Each rule's showers were matched to today's (without DEFTAG) in the same event, by position within 2 cm. A shower counts as changed when any printed number differs, lost when it has no partner, new when it appears only under the other rule.
 
-![Bar chart of the share of showers changed, lost or new: with DEFTAG 6.6% of crystal and 3.3% of glass showers, option A 4.4% and 2.1%.](../../../assets/ilreco-timing/F4-showers-changed.png)
+![Bar chart of the share of showers changed, lost or new: with DEFTAG 6.6% of crystal and 3.3% of glass showers, option A 4.4% and 2.1%.](../../assets/ilreco-timing/F4-showers-changed.png)
 
 With DEFTAG today: 6.6% of crystal and 3.3% of glass showers change (in 6.2% and 3.9% of events). Option A: 4.4% and 2.1% (in 4.2% and 2.5% of events). Today's lists hold 49 349 crystal and 54 641 glass showers.
 
@@ -110,7 +108,7 @@ With DEFTAG today: 6.6% of crystal and 3.3% of glass showers change (in 6.2% and
 
 A changed shower says nothing about better or worse. The bunch from tracks, available in a job without DEFTAG, is an external reference that the calorimeter does not influence. With it, the energy each rule keeps can be split into energy from the event's bunch (in time) and energy from other bunches, both given as a share of all in-time energy in good blocks (13 948 GeV in the crystals, 15 121 GeV in the glass).
 
-![Bars per rule: in-time energy kept and other-bunch energy let in, crystals and lead glass.](../../../assets/ilreco-timing/F6-energy-budget.png)
+![Bars per rule: in-time energy kept and other-bunch energy let in, crystals and lead glass.](../../assets/ilreco-timing/F6-energy-budget.png)
 
 In-time energy kept: crystals 94.9% today, 94.6% with DEFTAG, 94.7% with option A; glass 98.3%, 98.2%, 98.2%. Energy from other bunches: crystals 94.9%, 106.5%, 106.6%; glass 35.1%, 36.5%, 36.5%.
 
@@ -118,7 +116,7 @@ In-time energy kept: crystals 94.9% today, 94.6% with DEFTAG, 94.7% with option 
 
 All pairs of ILRECO showers above 0.5 GeV (both calorimeters, vertex at the target centre, z = 65 cm), Gaussian plus quadratic background fitted from 60 to 220 MeV.
 
-![Three panels of the two-photon mass with fits: peak 130.5, 130.4 and 130.5 MeV, width 11.0, 10.9 and 11.0 MeV, 1222, 1214 and 1221 π⁰.](../../../assets/ilreco-timing/F5-pi0.png)
+![Three panels of the two-photon mass with fits: peak 130.5, 130.4 and 130.5 MeV, width 11.0, 10.9 and 11.0 MeV, 1222, 1214 and 1221 π⁰.](../../assets/ilreco-timing/F5-pi0.png)
 
 Peak 130.5 ± 0.9, 130.4 ± 0.9 and 130.5 ± 0.9 MeV; width 11.0, 10.9 and 11.0 MeV (± 1.0); π⁰ in the peak 1222 ± 149, 1214 ± 145 and 1221 ± 145, on the same events, so the errors are mostly shared. The pulse rule does not move the peak at this sample size. The peak lies below 135.0 MeV for every rule: that is ILRECO's energy scale on this run, a separate question.
 
@@ -126,13 +124,13 @@ Peak 130.5 ± 0.9, 130.4 ± 0.9 and 130.5 ± 0.9 MeV; width 11.0, 10.9 and 11.0 
 
 After choosing pulses, ILRECO keeps the hits within ±10 ns of the detector's strongest kept hit. When that hit comes from another bunch, the window sits on pile-up.
 
-![Time of the detector's strongest pulse relative to the bunch, events with at least 0.1 GeV in time: 79.6% within 2 ns in the crystals, 16.2% more than 10 ns away.](../../../assets/ilreco-timing/F3-strongest-pulse.png)
+![Time of the detector's strongest pulse relative to the bunch, events with at least 0.1 GeV in time: 79.6% within 2 ns in the crystals, 16.2% more than 10 ns away.](../../assets/ilreco-timing/F3-strongest-pulse.png)
 
 In events with at least 0.1 GeV of in-time energy in the detector, the strongest pulse lies within ±2 ns of the bunch in 79.6% (crystals, 9 896 events) and 89.7% (glass, 11 047 events), and more than 10 ns away in 16.2% and 5.7%. Today's rule loses more than half of the in-time energy in 15.7% and 5.6% of these events.
 
 Centring the window on the bunch from tracks instead:
 
-![Bars: window on the strongest pulse, on the bunch from tracks, on the calorimeter vote; other-bunch energy 94.9%, 15.8%, 97.0% in the crystals.](../../../assets/ilreco-timing/F7-window-centre.png)
+![Bars: window on the strongest pulse, on the bunch from tracks, on the calorimeter vote; other-bunch energy 94.9%, 15.8%, 97.0% in the crystals.](../../assets/ilreco-timing/F7-window-centre.png)
 
 With the window on the bunch from tracks, the energy from other bunches drops from 94.9% to 15.8% of the in-time energy in the crystals and from 35.1% to 13.8% in the glass. The 100% kept on that row holds by construction (the same bunch defines "in time").
 
@@ -156,7 +154,7 @@ A first look: the variants were tried on the same events they are scored on.
 
 **The other 11%.** In 1 632 events the two finders disagree. In 1 117 of them the vote's bunch is 24 ns or more away, in 364 it is the neighbouring bunch, and the vote's bunch holds a median 1.7 times more calorimeter energy than the track bunch: pile-up from a distant bunch outweighs the event's own photons. The barrel calorimeter takes part in neither vote and serves as the judge: does it have more than 50 MeV within ±2 ns of either bunch?
 
-![Stacked bars by number of timing tracks: where the finders disagree, the barrel has energy only in the track bunch in 70% (two or more tracks) and 33% (one track), only in the vote bunch in 2% and 10%.](../../../assets/ilreco-timing/F8-bunch-judge.png)
+![Stacked bars by number of timing tracks: where the finders disagree, the barrel has energy only in the track bunch in 70% (two or more tracks) and 33% (one track), only in the vote bunch in 2% and 10%.](../../assets/ilreco-timing/F8-bunch-judge.png)
 
 Where the barrel decides, it sides with the tracks 917 times and with the vote 75 times (723 to 16 with two or more tracks, 194 to 59 with one track). In events where both finders agree and the barrel has energy, it supports their bunch in 82% (9 251 of 11 273). The collaboration's finder is the better one wherever tracks exist; a calorimeter vote is useful only where tracks are missing (20 of 14 907 events here).
 
@@ -187,7 +185,7 @@ The analysis's photon timing cut then keeps the showers in time with the bunch f
 
 **How it was estimated.** The pulses recorded by the measurement run were passed through steps 1–3 in a script. A slice counts as kept when its seed lies within ±2 ns of the bunch from tracks plus the flight time. Its in-time pulses add to the kept energy and its other pulses to the other-bunch energy. The figure puts all five rules side by side.
 
-![Five rules side by side for crystals and lead glass: in-time energy kept, other-bunch energy let in and share of events losing half of their in-time energy. Time slices keep 98.1% and 97.9% and let in 4.9% and 7.2%.](../../../assets/ilreco-timing/F9-all-rules.png)
+![Five rules side by side for crystals and lead glass: in-time energy kept, other-bunch energy let in and share of events losing half of their in-time energy. Time slices keep 98.1% and 97.9% and let in 4.9% and 7.2%.](../../assets/ilreco-timing/F9-all-rules.png)
 
 <div style="overflow-x:auto">
 
@@ -251,7 +249,7 @@ The plugin on the branch now does steps 1–4 (`DIlrecoShower_factory::SelectSli
 
 **Stitching needs a time condition.** Without one, a crystal shower of one slice could merge with a glass shower of another slice at the border. Jobs with stitching off give the time difference of the crystal–glass pairs that stitching would merge:
 
-![Two panels: crystal minus glass shower time of border pairs closer than 8.94 cm. Today's rule: 1604 pairs, 98.5% within ±10 ns. Time slices without a time condition: 2511 pairs, 81.9% within ±10 ns, the rest from other slices.](../../../assets/ilreco-timing/F10-stitch-dt.png)
+![Two panels: crystal minus glass shower time of border pairs closer than 8.94 cm. Today's rule: 1604 pairs, 98.5% within ±10 ns. Time slices without a time condition: 2511 pairs, 81.9% within ±10 ns, the rest from other slices.](../../assets/ilreco-timing/F10-stitch-dt.png)
 
 98.5% of the pairs merged under today's rule lie within ±10 ns (median −1.2 ns: the crystal time is earlier). Time slices without a condition add pairs from different slices, 18% of them more than 10 ns apart. `STITCH_DT` = 10 ns, the width of a slice, keeps the pairs of one photon and refuses the others. With the corrected shower times the picture is the same: slice border pairs without a time condition have a median of −0.75 ns and 81.9% within 10 ns.
 
@@ -259,7 +257,7 @@ The plugin on the branch now does steps 1–4 (`DIlrecoShower_factory::SelectSli
 
 **Energy kept, under the same photon timing cut.** Every shower list gets the same stand-in for the analysis's cut: shower time within ±2.5 ns of the RF bunch time plus a constant offset per detector. The analysis itself cuts on each photon's time propagated to the target, so this is an approximation of it (the median of shower time minus bunch time for showers above 0.5 GeV: today's rule 20.6 ns crystals and 21.2 ns glass; time slices, whose times carry the island time corrections (see [Full chain with DEFTAG](#full-chain-with-deftag)), 19.1 ns in both). Each hit of a photon takes a share of one pulse of its block, the pulse nearest the shower time (time slices) or nearest the bunch plus the flight time (today). That share counts as in time when its pulse lies within ±2 ns of the bunch plus the flight time, as in the estimate.
 
-![Bars for crystals and lead glass, both blocks: today's rule without and with the photon cut, time slices with single-block showers and with the default two-block minimum, with the photon cut. Time slices keep 99.4% and 99.3% of the in-time energy with single-block showers, 94.5% and 95.0% without them, today 94.6% and 97.7%; energy from other bunches 5.0% and 6.7%, 4.3% and 6.1%, against 4.2% and 6.0%.](../../../assets/ilreco-timing/F12-slices-plugin.png)
+![Bars for crystals and lead glass, both blocks: today's rule without and with the photon cut, time slices with single-block showers and with the default two-block minimum, with the photon cut. Time slices keep 99.4% and 99.3% of the in-time energy with single-block showers, 94.5% and 95.0% without them, today 94.6% and 97.7%; energy from other bunches 5.0% and 6.7%, 4.3% and 6.1%, against 4.2% and 6.0%.](../../assets/ilreco-timing/F12-slices-plugin.png)
 
 <div style="overflow-x:auto">
 
@@ -276,15 +274,15 @@ Second block in brackets. How to read it: the first column is the share of the e
 
 **What the two-block minimum costs.** The default drops showers of a single block, as the island factories do; the reason is the RF bunch ([Full chain with DEFTAG](#full-chain-with-deftag)). Most single-block showers are pile-up: 85 371 crystal and 64 345 glass ones in 20 000 events, spread over the whole time range. But those in the photon timing window are mostly real: their time distribution has a peak at the event's bunch far above the flat pile-up level. 10 270 crystal and 13 348 glass single-block showers fall in the ±2.5 ns window, carrying 930 GeV and 811 GeV; the pile-up level measured 10–60 ns away from the bunch accounts for 8% and 5% of that energy. 21% of them lie within 2.5 blocks and 5 ns of a kept shower, so part are pieces of real showers. The rest are isolated low-energy deposits. These are calibrated shower energies in the shower-time window; the shares in the table count the pulse energy that arrived with the bunch, so the two measures differ in size.
 
-![Two panels, crystals and lead glass: time of single-block showers relative to the RF bunch, first 20 000 events, with single-block showers kept. A narrow peak at the bunch rises far above a flat pile-up level of 207 (crystals) and 106 (glass) showers per ns; in the ±2.5 ns window 10 270 and 13 348 showers, of which 1 037 and 529 are expected from pile-up. The glass shows a second, smaller peak near −12 ns.](../../../assets/ilreco-timing/F14-single-blocks.png)
+![Two panels, crystals and lead glass: time of single-block showers relative to the RF bunch, first 20 000 events, with single-block showers kept. A narrow peak at the bunch rises far above a flat pile-up level of 207 (crystals) and 106 (glass) showers per ns; in the ±2.5 ns window 10 270 and 13 348 showers, of which 1 037 and 529 are expected from pile-up. The glass shows a second, smaller peak near −12 ns.](../../assets/ilreco-timing/F14-single-blocks.png)
 
 The lead glass shows a second peak about 12 ns before the bunch: 2361 showers between −16 and −9 ns, spread over 1311 blocks (the ten busiest hold 3.7%), median energy 44 MeV, so it is not a few mis-timed channels; its cause was not traced. For studies that need the single-block energy, `-PILRECO:MIN_BLOCKS=1` keeps it, read by tag.
 
 **The π⁰ peak** with photons above 0.5 GeV that pass the timing cut:
 
-![Three panels of the two-photon mass, first block: today without cut 1222 ± 149 π⁰, today with the photon cut 1054 ± 115, time slices with the photon cut 1096 ± 120; peaks 130.5, 130.9 and 130.9 MeV.](../../../assets/ilreco-timing/F11-pi0-slices-first-20000.png)
+![Three panels of the two-photon mass, first block: today without cut 1222 ± 149 π⁰, today with the photon cut 1054 ± 115, time slices with the photon cut 1096 ± 120; peaks 130.5, 130.9 and 130.9 MeV.](../../assets/ilreco-timing/F11-pi0-slices-first-20000.png)
 
-![The same for the second block: today with the photon cut 1040 ± 98 π⁰ at 130.9 MeV, time slices 1016 ± 92 at 130.7 MeV.](../../../assets/ilreco-timing/F11-pi0-slices-second-20000.png)
+![The same for the second block: today with the photon cut 1040 ± 98 π⁰ at 130.9 MeV, time slices 1016 ± 92 at 130.7 MeV.](../../assets/ilreco-timing/F11-pi0-slices-second-20000.png)
 
 First block: 1054 ± 115 π⁰ (peak 130.9 ± 0.7 MeV, width 10.1 MeV) today, 1096 ± 120 (130.9 ± 0.7 MeV, 10.2 MeV) with time slices. Second block: 1040 ± 98 and 1016 ± 92. The samples are the same events, so the errors are mostly shared; no change is visible. With single-block showers kept the yields are 1096 ± 119 and 1023 ± 92: the π⁰ photons are above 0.5 GeV and have more than one block.
 
@@ -326,7 +324,7 @@ The bunch with the most votes wins; ties go to beam photons, then to the total s
 
 **The RF bunch, event by event.** `DEventRFBunch` with DEFTAG against the default reconstruction, in three steps: ILRECO times without the island corrections; with them; and with the two-block minimum as well. The four columns count every event: the bunch is the same; it differs by one period or by more while both jobs vote; or it differs while one job has no vote (the RF time kept).
 
-![Three rows of bars for the 2997 events. Same bunch: 2612, 2726, 2927. ±1 period with both jobs voting: 125, 12, 10. Two or more periods with both voting: 122, 118, 33. Differs with one job not voting: 138, 141, 27.](../../../assets/ilreco-timing/F13-bunch-deftag.png)
+![Three rows of bars for the 2997 events. Same bunch: 2612, 2726, 2927. ±1 period with both jobs voting: 125, 12, 10. Two or more periods with both voting: 122, 118, 33. Differs with one job not voting: 138, 141, 27.](../../assets/ilreco-timing/F13-bunch-deftag.png)
 
 <div style="overflow-x:auto">
 

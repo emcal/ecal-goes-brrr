@@ -17,7 +17,7 @@ hero:
       link: comparison/
       variant: minimal
     - text: Detector tuning
-      link: internal/calibration/
+      link: calibration/
       variant: minimal
 ---
 import { Card, CardGrid } from '@astrojs/starlight/components';
@@ -29,16 +29,16 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
     Clusters of touching blocks, peaks, shower profiles and the fit, and how ILRECO is used here. [Open](ilreco/)
   </Card>
   <Card title="AI reconstruction: the networks" icon="seti:pipeline">
-    The four network families and what tells them apart: [networks](networks/), [network designs](network-designs/), [retraining](retraining/), [fine-tuning on real Compton photons](internal/phase13-wave-a/).
+    The four network families and what tells them apart: [networks](networks/), [network designs](network-designs/), [retraining](retraining/), [fine-tuning on real Compton photons](phase13-wave-a/).
   </Card>
   <Card title="Stitched network in detail" icon="information">
     The stitched network step by step: hits as a set, attention, 51 shares per hit, shower assembly and the two border rules. [Open](how-the-network-works/)
   </Card>
   <Card title="Method comparison" icon="list-format">
-    The existing reconstruction, ILRECO and the networks on the same photons: [simulation](comparison/), [real data](internal/methods-compared/), [extra π⁰ and η decays](internal/extra-mesons/).
+    The existing reconstruction, ILRECO and the networks on the same photons: [simulation](comparison/), [real data](methods-compared/), [extra π⁰ and η decays](extra-mesons/).
   </Card>
   <Card title="Detector tuning" icon="setting">
-    The calorimeter's energy scale and its simulation: [give-back: files, database, code](internal/give-back/), [crystal energy corrections](internal/energy-ecal/), [lead-glass energy corrections](internal/energy-fcal/), [block calibration](internal/block-calibration/), [simulation tuning](internal/simulation-against-data/).
+    The calorimeter's energy scale and its simulation: [give-back: files, database, code](give-back/), [crystal energy corrections](energy-ecal/), [lead-glass energy corrections](energy-fcal/), [block calibration](block-calibration/), [simulation tuning](simulation-against-data/).
   </Card>
   <Card title="Calorimeter objects" icon="puzzle">
     From readout to `DNeutralShower` in halld_recon, and where the `ilreco_ai` plugin adds ILRECO and network showers. [Open](calorimeter-objects/)
@@ -52,7 +52,7 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 The forward calorimeter of GlueX in Hall D at Jefferson Lab is a hybrid: an insert of 40 × 40 lead-tungstate (PbWO4) crystals, 2.09 cm wide, around the beam hole, inside the older wall of lead-glass blocks, 4.0 cm wide. A photon starts a shower that spreads over several blocks, near the border over both kinds. The networks here read all hits of an event at once, crystals and glass together, and give each hit's energy to the photons it came from.
 
-The whole site is Hall D internal: do not share it outside the collaboration. Pages with real data of the GlueX 2025-01 run period are listed under the Hall D internal topics; the others are simulation, some with the hits of a recorded random-trigger event laid on each simulated event as real background.
+Some pages show real data of the GlueX 2025-01 run period; the others are simulation, some with the hits of a recorded random-trigger event laid on each simulated event as real background.
 
 ---
 

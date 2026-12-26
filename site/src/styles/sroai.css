@@ -75,7 +75,7 @@
 pre.mermaid:not([data-processed]) { visibility: hidden; }
 pre.mermaid { background: transparent; border: 0; display: flex; justify-content: center; }
 
-/* Report pages carried from the program (src/content/docs/internal/), inside <div class="report">: their tables, number
+/* Report pages carried from the program (src/content/docs/), inside <div class="report">: their tables, number
    tiles, folded parts, status pills and formulas keep the classes of the original page. */
 .sl-markdown-content .report {
   --rp-rule: var(--sl-color-hairline-light);

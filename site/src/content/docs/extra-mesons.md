@@ -126,7 +126,7 @@ A decay like π⁰ → γγ is selected by counting photons exactly: an event wi
 
 Each method selects its own candidates. Comparing them event by event splits the candidates into three sets: events both methods select, events only the network selects, and events only the existing reconstruction selects. If the network's extra events were noise, the set only it selects would show no peak at the π⁰ mass. The figure shows the mass of the two photons in each set, with a fit of a peak on a smooth background; the box gives the fitted number of decays (signal), the peak width and position, and the background under the peak.
 
-![Three π⁰ mass spectra: both methods, only the network, only the existing reconstruction, each with its fit.](../../../assets/extra-mesons/EXP-1.png)
+![Three π⁰ mass spectra: both methods, only the network, only the existing reconstruction, each with its fit.](../../assets/extra-mesons/EXP-1.png)
 
 <p class="figcap"><b>EXP-1.</b> Two-photon mass, one-proton events, 11 runs. Top: events both methods select (the network's masses). Middle: events only the network selects. Bottom: events only the existing reconstruction selects. Points with statistical errors, solid line the fit, dashed line its background. Fit: Gaussian peak on a second-order polynomial, 70—200 MeV.</p>
 
@@ -148,7 +148,7 @@ The same holds in every channel the program counts. The table gives each method'
 
 The first clue is the number of photons each method sees in the same event. The grid counts one-proton events by the photons of the existing reconstruction (across) and of the network (up). Events on the diagonal agree; the cell at "3 across, 2 up" holds the events the network sees as a two-photon event and the existing reconstruction as a three-photon event.
 
-![Grid of one-proton events by photon number: network against existing reconstruction.](../../../assets/extra-mesons/EXP-10.png)
+![Grid of one-proton events by photon number: network against existing reconstruction.](../../assets/extra-mesons/EXP-10.png)
 
 <p class="figcap"><b>EXP-10.</b> One-proton events of the 11 runs, counted by photon number of each method (no mass selection). Darker cells hold more events.</p>
 
@@ -156,7 +156,7 @@ The first clue is the number of photons each method sees in the same event. The 
 
 To learn why, each photon of the network is matched on the calorimeter face to the existing reconstruction's photons in the same event (within 4.2 cm in the crystals, 8 cm in the glass). The first rule that holds names the reason: the other method merged two photons into one, split off an extra shower beside a photon, has an extra shower elsewhere, lost a photon, or has the same photons but a different mass. The bars give the fitted π⁰ signal of each reason as a share of the class.
 
-![Bar charts: reasons why one method lacks a candidate, per channel.](../../../assets/extra-mesons/EXP-5.png)
+![Bar charts: reasons why one method lacks a candidate, per channel.](../../assets/extra-mesons/EXP-5.png)
 
 <p class="figcap"><b>EXP-5.</b> Candidates only one method selects, split by what the method that lacks the candidate did with the same photons. Red: the network has the candidate. Grey hatched: the existing reconstruction has it. Reasons with fewer than 1000 candidates or no fitted peak are left out, so bars need not add to 100%.</p>
 
@@ -166,11 +166,11 @@ To learn why, each photon of the network is matched on the calorimeter face to t
 
 A satellite could be part of the photon's own shower that was cut off, or a real extra particle. Two measurements tell them apart: where and how big the satellite is, and what happens to the existing reconstruction's own mass when the satellite is added back to its photon.
 
-![Satellite detector pairs, energy and distance from the photon.](../../../assets/extra-mesons/EXP-11.png)
+![Satellite detector pairs, energy and distance from the photon.](../../assets/extra-mesons/EXP-11.png)
 
 <p class="figcap"><b>EXP-11.</b> The split case for π⁰ and η. Top: which detector holds the photon and which holds the satellite, as shares of the fitted split signal. Middle and bottom: satellite energy and distance from the network's photon (events in the peak band minus scaled sidebands, with the two match radii drawn).</p>
 
-![Existing reconstruction's mass without and with its satellite added.](../../../assets/extra-mesons/EXP-21.png)
+![Existing reconstruction's mass without and with its satellite added.](../../assets/extra-mesons/EXP-21.png)
 
 <p class="figcap"><b>EXP-21.</b> Events only the network selects where the existing reconstruction has three photons, two of them matching the network's. Dashed: the existing reconstruction's mass of those two photons. Solid: the same two with the third shower added. A suggestion of the outside review (see the expert part).</p>
 
@@ -180,11 +180,11 @@ The satellite is small and close (median 0.36 GeV, 2.5 cm; 76% within 4.2 cm), a
 
 If the cause is the split between crystals and glass, the extra events should crowd at the boundary. Each candidate is placed in one region: the first of beam-hole edge, outer edge, crystal—glass transition (37.6—45.8 cm from the centre), crystals + glass, lead glass, crystals that any of its photons is in. The second figure asks the same about the distance between the two photons, which is where a better separation of close photons would show.
 
-![Share of signal by region: network-only against both methods.](../../../assets/extra-mesons/EXP-6.png)
+![Share of signal by region: network-only against both methods.](../../assets/extra-mesons/EXP-6.png)
 
 <p class="figcap"><b>EXP-6.</b> Fitted signal by region, as shares of each set: only the network (red) and both methods (pink hatched). Regions use the program's standard bands, measured on the calorimeter face.</p>
 
-![Share of signal by photon distance: network-only against both methods.](../../../assets/extra-mesons/EXP-7.png)
+![Share of signal by photon distance: network-only against both methods.](../../assets/extra-mesons/EXP-7.png)
 
 <p class="figcap"><b>EXP-7.</b> Fitted signal by the smallest distance between two photons of the candidate, in block widths (2.09 cm crystals, 4.01 cm glass). Rows where neither set has a fitted peak are left out.</p>
 
@@ -212,11 +212,11 @@ Switching the rule off costs the network 0.1—0.2%: its own showers rarely leav
 
 A narrower π⁰ peak means better photon energies and positions. Comparing whole samples mixes this with the choice of events, so here the comparison uses only events where all three methods select a π⁰ candidate and each finds the same two photons (883 691 events). The points give each method's fitted width and peak position on exactly these pairs, by region and by photon distance; the pale triangles give the network on the pairs only it finds.
 
-![π⁰ width and position on the same pairs by region, three methods.](../../../assets/extra-mesons/EXP-12.png)
+![π⁰ width and position on the same pairs by region, three methods.](../../assets/extra-mesons/EXP-12.png)
 
 <p class="figcap"><b>EXP-12.</b> Fitted π⁰ width and position on the same photon pairs, by region of the pair. Missing points: the fit found no free peak there, or the bin has fewer than 1000 candidates.</p>
 
-![π⁰ width and position on the same pairs by photon distance.](../../../assets/extra-mesons/EXP-13.png)
+![π⁰ width and position on the same pairs by photon distance.](../../assets/extra-mesons/EXP-13.png)
 
 <p class="figcap"><b>EXP-13.</b> The same by distance between the two photons in block widths.</p>
 
@@ -235,17 +235,17 @@ On the same photons the network is 2—4% narrower than the existing reconstruct
 
 Under the π⁰ peak sit pairs of photons that are not from a π⁰ (background). Fitted run by run, the network has 49 738 such pairs within ±2 widths of the peak against 36 270 for the existing reconstruction (+37%), although it has 8% fewer photons per event. The breakdown below fits the summed spectrum (49 720 against 35 927) and splits it by event set and by the reason found above.
 
-![Background under the π⁰ peak by event set and by reason.](../../../assets/extra-mesons/EXP-9.png)
+![Background under the π⁰ peak by event set and by reason.](../../assets/extra-mesons/EXP-9.png)
 
 <p class="figcap"><b>EXP-9.</b> Top: fitted background of each set in the method's ±2σ window. Bottom: for events only the network selects, background by reason from the sidebands (70—100 and 170—200 MeV taken as flat). The sideband estimate is lower than the fit for the same set (9 856 against 14 557); the order of the reasons is the same.</p>
 
 Then the photon pairs themselves: the next figures give each method's fitted background against the distance between the two photons and against the energy asymmetry |E1 − E2| / (E1 + E2), which is near 1 when one photon is much softer than the other.
 
-![π⁰ background per method by photon distance.](../../../assets/extra-mesons/EXP-16.png)
+![π⁰ background per method by photon distance.](../../assets/extra-mesons/EXP-16.png)
 
 <p class="figcap"><b>EXP-16.</b> Fitted background in ±2σ (top) and signal over background (bottom) per method, by distance between the photons. No method has a pair under 2 block widths.</p>
 
-![π⁰ background per method by energy asymmetry.](../../../assets/extra-mesons/EXP-17.png)
+![π⁰ background per method by energy asymmetry.](../../assets/extra-mesons/EXP-17.png)
 
 <p class="figcap"><b>EXP-17.</b> The same by energy asymmetry.</p>
 
@@ -257,15 +257,15 @@ The extra background comes with the events only the network selects (+14 355 the
 
 <summary>More background checks: timing, charged tracks, signal tails</summary>
 
-![π⁰ background by photon time offset.](../../../assets/extra-mesons/EXP-19.png)
+![π⁰ background by photon time offset.](../../assets/extra-mesons/EXP-19.png)
 
 <p class="figcap"><b>EXP-19.</b> Background per method by the larger photon time offset from the method's median. 2 ns or more: 4 000 of the extra 13 800.</p>
 
-![π⁰ background by distance to a charged track, proton plus pions.](../../../assets/extra-mesons/EXP-18.png)
+![π⁰ background by distance to a charged track, proton plus pions.](../../assets/extra-mesons/EXP-18.png)
 
 <p class="figcap"><b>EXP-18.</b> In one-proton events no photon has a charged track at the calorimeter, so this uses events with the proton and charged pions (961 251 events; the network was run on them for this). Near a track every method loses purity alike (signal over background 7.1—8.3 within 15 cm).</p>
 
-![Signal over background and width by event sample.](../../../assets/extra-mesons/EXP-20.png)
+![Signal over background and width by event sample.](../../assets/extra-mesons/EXP-20.png)
 
 <p class="figcap"><b>EXP-20.</b> Signal over background and width with only the proton, with other charged tracks (network not run there), and with charged pions only. With pions: π⁰ +14.7%, background +37.6% for the network, the same pattern as with the proton alone.</p>
 
@@ -303,23 +303,23 @@ Signal tails: a refit with a peak shape that has a low-mass tail keeps the exces
 
 <summary>Spectra of the other channels</summary>
 
-![η mass spectra by set.](../../../assets/extra-mesons/EXP-2.png)
+![η mass spectra by set.](../../assets/extra-mesons/EXP-2.png)
 
 <p class="figcap"><b>EXP-2.</b> η → γγ. Only the network: 15 792 ± 366 (26.7 MeV wide); only the existing reconstruction: 1 172 ± 60.</p>
 
-![ω mass spectra by set.](../../../assets/extra-mesons/EXP-3.png)
+![ω mass spectra by set.](../../assets/extra-mesons/EXP-3.png)
 
 <p class="figcap"><b>EXP-3.</b> ω → π⁰γ. Only the network: 23 432 ± 595; only the existing reconstruction: 13 604 ± 513 (54% of it photons the network lost with no shower at all).</p>
 
-![η to three π⁰ mass spectra by set.](../../../assets/extra-mesons/EXP-4.png)
+![η to three π⁰ mass spectra by set.](../../assets/extra-mesons/EXP-4.png)
 
 <p class="figcap"><b>EXP-4.</b> η → 3π⁰. Only the network: 3 640 ± 88; only the existing reconstruction: a broad bump, no free peak (679 ± 48 at fixed shape, an undercount).</p>
 
-![η width on the same pairs by region.](../../../assets/extra-mesons/EXP-14.png)
+![η width on the same pairs by region.](../../assets/extra-mesons/EXP-14.png)
 
 <p class="figcap"><b>EXP-14.</b> η on the same photon pairs by region.</p>
 
-![Signal share by lowest photon energy.](../../../assets/extra-mesons/EXP-8.png)
+![Signal share by lowest photon energy.](../../assets/extra-mesons/EXP-8.png)
 
 <p class="figcap"><b>EXP-8.</b> Network-only and common signal by the lower photon energy: 15% of the network-only π⁰ signal has a photon below 0.5 GeV, against 10%.</p>
 

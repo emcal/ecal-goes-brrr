@@ -71,22 +71,22 @@ tableOfContents:
 <h3>Step 1. The block tables of the package narrow the glass peaks but tilt the glass outward</h3>
 <p>The package fitted one gain per glass block on the 97 fit runs from π⁰ pairs. On the 13 held-out runs (read on 14 December; <span class="ref">reading 21</span>) it narrowed the glass π⁰ peak at 2-3 GeV from 8.13 to 7.64 MeV and the glass Compton peak from 5.36% to 4.79% of the energy, but it also lifted the glass π⁰ by 0.85 MeV (136.53 → 137.38 MeV) and made the glass response rise with distance from the beam: the π⁰ of pairs in the 65-85 cm ring minus pairs in the 46-55 cm ring went from +0.93 to +3.03 MeV (paired error 0.13 MeV).</p>
 
-![Glass Compton energy scale against distance from the beam: today, package as built, first correction](../../../assets/energy-fcal/TILT-1-compton-by-distance.png)
+![Glass Compton energy scale against distance from the beam: today, package as built, first correction](../../assets/energy-fcal/TILT-1-compton-by-distance.png)
 
 <p class="figcap">Measured over predicted energy of single glass Compton photons (8.2-11.4 GeV) against the square distance of the photon from the beam, 97 fit runs (14 December). Left: today's glass; middle: the package as built; right: the first correction of Step 3. Dashed: today's glass for comparison. Error bars: one standard deviation over resampled runs.</p>
 
-![Glass pi0 peak by ring: today, package as built, first correction](../../../assets/energy-fcal/TILT-2-pi0-by-ring.png)
+![Glass pi0 peak by ring: today, package as built, first correction](../../assets/energy-fcal/TILT-2-pi0-by-ring.png)
 
 <p class="figcap">Glass π⁰ peak position for pairs with both photons in one ring (lower photon 1-3 GeV), 97 fit runs, same three versions. The panel titles give the 65-85 cm ring minus the 46-55 cm ring. Dotted: the π⁰ mass, 134.98 MeV.</p>
 
 <h3>Step 2. Where the tilt sits in the tables</h3>
 <p>The tables themselves show it: the median block of the package rises by about 2% from 46 to 80 cm. The block-to-block pattern (spread 6.4%) is what the fit is for; the smooth outward rise is not something a block fit can pin down, because it is the same as a change in the glass energy curve with distance, which the block fit does not see separately.</p>
 
-![Maps of the glass block gain tables: package, round tilt removed, level held, round and square removed](../../../assets/energy-fcal/RECAL-0-table-maps.png)
+![Maps of the glass block gain tables: package, round tilt removed, level held, round and square removed](../../assets/energy-fcal/RECAL-0-table-maps.png)
 
 <p class="figcap">One run range (runs 132334-132397, 1461 fitted glass blocks), each block coloured by its gain change 100 ln(1/<i>s</i>) in %. The block-to-block pattern (spread about 6.4%) is the same in all four; what changes is the smooth part and the mean (written above each map).</p>
 
-![Glass block gains against circular and square distance from the beam, four versions](../../../assets/energy-fcal/RECAL-0b-tables-vs-distance.png)
+![Glass block gains against circular and square distance from the beam, four versions](../../assets/energy-fcal/RECAL-0b-tables-vs-distance.png)
 
 <p class="figcap">Grey: one dot per block; red: median per 4 cm. Top row: circular distance from the beam; bottom row: square distance (the larger of |x| and |y|). The package rises by about 2% outward; removing the round tilt leaves a square ripple of about ±0.7%; removing both leaves about ±0.4%.</p>
 
@@ -96,7 +96,7 @@ tableOfContents:
 <h3>Step 4. Why the tables moved the glass scale, and the level rule</h3>
 <p>The tables are normalised so that the median block is 1. Photons do not hit blocks evenly: weighted by π⁰ photons, the average block raises energies by +0.43% to +0.59% (by run range). That lifted the glass π⁰ by 0.57 MeV (round tilt removed) and 1.01 MeV (package). The level rule multiplies every fitted block of a run range by one factor so that the π⁰-weighted average change is exactly 0. The energy scale then stays with the glass energy curve (unchanged: the 2026-08-17 entry of the program's database copy; the live database has the 11 October entry).</p>
 
-![The level rule: median block against the pi0-weighted average block](../../../assets/energy-fcal/RECAL-0c-level-rule.png)
+![The level rule: median block against the pi0-weighted average block](../../assets/energy-fcal/RECAL-0c-level-rule.png)
 
 <p class="figcap">Why the tables move the glass scale: with the round tilt removed, the median block changes by −0.02% but the average over π⁰ photons by +0.59% (photons hit some blocks more than others). The level rule sets the π⁰-weighted average to exactly 0 in each run range (the median block then sits at −0.62%).</p>
 
@@ -112,13 +112,13 @@ tableOfContents:
 <p>Five glass versions were measured on the same 97 fit runs and the same events (one farm task, 12 minutes): today's glass, the package as built, the round tilt removed, and the two candidates. Every difference below is paired (same runs, same events) with its error from 200 resamplings of the runs.</p>
 <p>The figure shows the glass response region by region for four of them. Each point is the response in one ring (or square band) minus the average over all of them; a flat glass gives points on the zero line. The spread D printed above each panel is the weighted RMS of the points.</p>
 
-![Glass response profiles by ring and square band for four versions on the fit runs](../../../assets/energy-fcal/RECAL-1-flatness-profiles.png)
+![Glass response profiles by ring and square band for four versions on the fit runs](../../assets/energy-fcal/RECAL-1-flatness-profiles.png)
 
 <p class="figcap">Each point: the glass response in one ring or square band minus the average over all of them (Compton in %, π⁰ in MeV), 97 fit runs. A flat glass lies on the zero line. D in each panel title is the spread (weighted RMS of the points).</p>
 
 <p class="reading">The package (second column) tilts the glass outward on all four probes: the π⁰ in square bands rises by 2.3 MeV from 44 to 84 cm. Both candidates remove that tilt.</p>
 
-![Change of the spread against today's glass, four probes, three versions](../../../assets/energy-fcal/RECAL-1-flatness-vs-today.png)
+![Change of the spread against today's glass, four probes, three versions](../../assets/energy-fcal/RECAL-1-flatness-vs-today.png)
 
 <p class="figcap">Spread of each version minus the spread of today's glass, on the same runs and events; below zero is flatter. Bars: 5th to 95th percentile over 200 resamplings of the 97 fit runs.</p>
 
@@ -138,14 +138,14 @@ tableOfContents:
 <p>The two glass versions, today's gains and the new gains, were measured on the 13 held-out runs with the same events: 26 farm lines (13 runs × 2 versions), 45 minutes to 1 hour each. Two farm nodes ran 3 to 7 times slower than normal; their unfinished lines were cancelled and run again on other nodes with the same scripts (a repeat of the same reading, not a new one). Every number below is a difference "new gains minus today's gains" on the same runs, with its error from 200 resamplings of the 13 runs; the package as built is shown beside for scale.</p>
 <p><b>The reason to change the gains: narrower glass peaks.</b> The figure shows the two-photon mass of pairs with both photons in the glass and the lower photon at 2-3 GeV, summed over the 13 runs, with the fit (a Gaussian peak on a smooth background). The peak width divided by its position is the resolution figure the check requires to improve.</p>
 
-![Glass pi0 peak at 2-3 GeV on the held-out runs for today's glass, the new gains and the package](../../../assets/energy-fcal/S2-1-pi0-peak-2-3GeV.png)
+![Glass pi0 peak at 2-3 GeV on the held-out runs for today's glass, the new gains and the package](../../assets/energy-fcal/S2-1-pi0-peak-2-3GeV.png)
 
 <p class="figcap">Two-photon mass of pairs with both photons in the glass and the lower photon at 2-3 GeV, 13 held-out runs, about 67 000 pairs in the window. Black: fit (Gaussian peak on a smooth background). Dashed line: 134.98 MeV. Errors on position and width are statistical.</p>
 
 <p class="reading">The new gains narrow the peak from 5.97% to 5.55% (change −0.42 point, 95% of resamplings below −0.39): the required line is met. They keep all of the package's narrowing (package 5.56%). The peak moves from 136.26 to 136.13 MeV, 0.14 MeV closer to the π⁰ mass. The Compton peak narrows too (relative width −0.56 point).</p>
 <p><b>Is the glass flatter from ring to ring?</b> Next, the π⁰ peak position in each ring when both photons sit in that ring, lower photon 2-3 GeV. A flat glass gives the same position in every ring. The number in brackets is the count of pairs in the fit window.</p>
 
-![Glass pi0 position by ring at 2-3 GeV on the held-out runs](../../../assets/energy-fcal/S2-2-pi0-by-ring.png)
+![Glass pi0 position by ring at 2-3 GeV on the held-out runs](../../assets/energy-fcal/S2-2-pi0-by-ring.png)
 
 <p class="figcap">Fitted π⁰ peak position for pairs with both photons in one ring (ring by the shower position), lower photon 2-3 GeV, 13 held-out runs. Number above each point: position; in brackets: pairs in the fit window. Error bars: fit errors. The spread in the titles is for this energy bin only; the check combines three bins.</p>
 
@@ -162,14 +162,14 @@ tableOfContents:
 <p class="reading">The shift is real: the new gains lower the innermost glass ring by 0.30-0.35 MeV in every reading. On the 97 fit runs today's innermost ring sits above the 65-85 cm ring by either definition, so the new gains bring it toward the rest (the difference shrinks from 0.54 to 0.18 MeV by centroid). Only on the 13 held-out runs does it sit below (by 0.93 MeV), and there the same shift moves it away. The disagreement comes from the sample (and from the different event selections of the two stages), not from how a pair is put in a ring. <b>Withdrawn on 16 December:</b> measured with both samples in the same reconstruction chain, the fit runs also show the inner ring low (0.62 MeV) and the new gains moving it further away (by 0.16 MeV); the difference came from the two stages' selections (a remaining sample difference of 0.31 MeV is within the held-out uncertainty of 0.31 MeV). See the correction at the top of this part. My written guess was the opposite (that the definition explained it); the data say otherwise. The check itself uses the spread, which has no sign; it falls in both samples. One limit of this reading: the fit runs are the runs the new gains were built on, so their reading is in-sample; the 13 held-out runs are the only independent sample, and the stored outputs cannot tell whether their opposite sign comes from the runs themselves or from the second stage's event selection and shower position.</p>
 <p>The same by square band (the larger of |x| and |y|), the pattern the new gains were also built to remove. The package was measured before these histograms existed, so only today's and the new gains are shown.</p>
 
-![Glass pi0 position by square band at 2-3 GeV on the held-out runs](../../../assets/energy-fcal/S2-3-pi0-by-square-band.png)
+![Glass pi0 position by square band at 2-3 GeV on the held-out runs](../../assets/energy-fcal/S2-3-pi0-by-square-band.png)
 
 <p class="figcap">As above, by square band (the larger of |x| and |y| of the shower position). Today's glass and the new gains only: the package was measured before these histograms existed.</p>
 
 <p class="reading">The square-band spread at 2-3 GeV falls from 0.36 to 0.22 MeV, the outer band from 137.02 to 136.54 MeV. The check could not test this line on the 13 runs: in 138 of 200 resamplings the fit of the outermost band failed. That band holds about 1600 pairs with almost no background, and the peak-plus-background fit fails to converge on such a clean peak in resamplings, while the fit on the full sample is fine (137.02 ± 0.20 MeV). In the check's words: the 13 comparison runs could not test this tilt; its removal rests on the 97 fit runs.</p>
 <p><b>Compton photons by ring.</b> The median of measured over predicted energy of single glass photons (8-11.6 GeV), per ring of the block with the largest energy. The outermost ring holds 35 photons on these runs and is not shown.</p>
 
-![Glass Compton median by ring on the held-out runs](../../../assets/energy-fcal/S2-4-compton-by-ring.png)
+![Glass Compton median by ring on the held-out runs](../../assets/energy-fcal/S2-4-compton-by-ring.png)
 
 <p class="figcap">Median of measured over predicted energy for single glass Compton photons (predicted 8-11.6 GeV), per ring of the block with the largest energy, 13 held-out runs; photons per ring in brackets; error bars: statistical error of the median. The outermost ring (85-125 cm) holds 35 photons and is not shown.</p>
 
@@ -213,7 +213,7 @@ tableOfContents:
 
 <p><b>The two ranges without a cached run, and one more run in each early range (15 December, on the user's choice to close every run range in the reconstruction; <span class="ref">EC-Q61 C</span>).</b> Four more fit runs were reconstructed the same way, 8000 events each: 132284 (first range), 132388 and 132434 (early ranges), 133548 (late range). Their skim files were already on disk; nothing came from tape. Both the package glass and the new gains were run. The figure shows the median difference between the reconstruction and our chain per energy bin, for every run.</p>
 
-![Closure in the collaboration's reconstruction: glass energy difference per energy bin, seven runs, two glasses](../../../assets/energy-fcal/C-1-closure-glass.png)
+![Closure in the collaboration's reconstruction: glass energy difference per energy bin, seven runs, two glasses](../../assets/energy-fcal/C-1-closure-glass.png)
 
 <p class="figcap">Median of 100 ln(E reconstruction / E chain) for matched glass showers per energy bin (bins with at least 300 showers). Left: the package glass; right: the new gains. Top: the three runs of the earlier closures (4000 events each); bottom: the four runs added on 15 December (8000 events each). Dashed: the ±0.1% limit written before the jobs.</p>
 
@@ -275,7 +275,7 @@ tableOfContents:
 <p>The mailing-list discussion of May 2020 adds three points. C. Gleason's one-curve fit excluded the three innermost and outermost rings, which left the π⁰ mass 1-2% low out to ring 10-11. M. Shepherd argued that a threshold-driven nonlinearity should be measured away from leakage, and that it should be stable over the years because it depends on glass attenuation and thresholds. I. Jaeglé wrote that it remained to be proven that one function and one set of parameters can serve all rings, and asked that gains and curve be iterated until both converge.</p>
 <p>The figure compares the shape of the stored per-ring curves with the one curve of the program's August database copy for 2025-01. Each curve is divided by its own value at 2 GeV, so only the energy dependence is compared (the overall level sits in the gains). Only the rings that are still glass in 2025 are drawn.</p>
 
-![PrimEx per-ring glass curves against the 2025-01 single curve, relative to 2 GeV](../../../assets/energy-fcal/FCAL-1-primex-ring-curves.png)
+![PrimEx per-ring glass curves against the 2025-01 single curve, relative to 2 GeV](../../assets/energy-fcal/FCAL-1-primex-ring-curves.png)
 
 <p class="figcap">Method II curves from the collaboration's database for the three PrimEx-η phases, four ring groups between 50 and 120 cm, and the method I curve of the program's August database copy for 2025-01 (black). The change from 2 to 11 GeV is printed at the right of each curve. Database values only, no event data.</p>
 
@@ -318,20 +318,20 @@ tableOfContents:
 <h3>Can one correction hold both the glass Compton and the glass π⁰?</h3>
 <p>In the glass the problem runs the other way from the crystals. Glass Compton photons (7-10 GeV, in the glass next to the insert) read 0.914 of their predicted energy; glass π⁰ pairs (0.5-4 GeV, mostly in the outer glass) read 136.1-137.9 MeV. A correction must raise the first by 9% and lower the second by 1-2%.</p>
 
-![piecewise glass factor on held-out runs](../../../assets/energy-fcal/CAL14-24-glass.png)
+![piecewise glass factor on held-out runs](../../assets/energy-fcal/CAL14-24-glass.png)
 
 <p class="figcap">A glass energy factor fitted on the fit runs, read on the 13 held-out runs. Top: glass and crystal-glass border Compton. Middle: π⁰ of glass pairs against the lower photon's energy. Bottom: η peak of the same events (never a fit input; 98.6% of pairs have a glass photon). Collaboration's reconstruction, run bootstrap 50.</p>
 
 <p class="reading">The factor brings the glass Compton to 0.996 and the border Compton from 0.972 to 0.996, and narrows the η by 4%, but the glass π⁰ still rises from 135.5 to 137.0 MeV: it missed its pass line (within 1 MeV in every bin) and was not put in use.</p>
 <p>The next candidates added one level per glass ring (by distance from the beam) to the energy factor, fitted on the fit runs with clean π⁰ events (both photons below 3 GeV).</p>
 
-![glass ring levels and energy dependence](../../../assets/energy-fcal/CAL14-34-glass-clean-summary.png)
+![glass ring levels and energy dependence](../../assets/energy-fcal/CAL14-34-glass-clean-summary.png)
 
 <p class="figcap">Left: π⁰ of same-ring glass pairs by ring; rings with fewer than 1 000 pairs (x) are not used. Right: clean pairs by the lower photon's energy, glass with the energy factor only, glass with ring levels, and crystals. 13 held-out runs, run bootstrap 50.</p>
 
 <p class="reading">The ring levels bring the three well-filled rings within 0.19 MeV of each other (energy factor alone: 1.65 MeV), but the glass π⁰ still rises 1.3-1.5 MeV from 0.5 to 3 GeV, and that rise is already present on the fit runs.</p>
 
-![clean pi0 spectra per energy bin, glass and crystals](../../../assets/energy-fcal/CAL14-36-clean-bins.png)
+![clean pi0 spectra per energy bin, glass and crystals](../../assets/energy-fcal/CAL14-36-clean-bins.png)
 
 <p class="figcap">Clean π⁰ spectra per bin of the lower photon's energy on the 13 held-out runs, glass (two candidates) and crystals, with fits. About 16 000 glass pairs per bin; the crystal 0.5-0.75 GeV bin has 837 pairs and is shown as counts only.</p>
 
@@ -339,7 +339,7 @@ tableOfContents:
 <h3>What does the π⁰ probe see that the glass fit does not?</h3>
 <p>The best glass candidate leaves the glass π⁰ rising about 0.74 MeV against the crystals from photons of 0.75-1 GeV to photons of 2-3 GeV, on the fit runs as on the held-out runs. The probe that shows this and the fit that builds the correction look at the pairs differently: the fit uses only pairs whose two photons sit in the same or neighbouring radius rings (glass rings at 46-55-65-85-125 cm), only cells with at least 300 pairs, and fits each cell's peak in 100-170 MeV; the probe sums all pairs by the lower photon's energy and fits in 70-200 MeV. The figure takes those differences away one at a time.</p>
 
-![glass minus crystals by lower photon energy for five steps from the probe to the fit](../../../assets/energy-fcal/CAL14-46-probe-vs-fit.png)
+![glass minus crystals by lower photon energy for five steps from the probe to the fit](../../assets/energy-fcal/CAL14-46-probe-vs-fit.png)
 
 <p class="figcap">97 fit runs, best glass candidate applied per photon, crystals as in use. Each panel one step from the probe (left) to the fit's own view (right); the rise from 0.75-1 to 2-3 GeV and its change from the previous panel are printed. Errors from resampling the runs.</p>
 
@@ -347,11 +347,11 @@ tableOfContents:
 <h3>Does the curve fitted with all ring pairs hold on the held-out runs?</h3>
 <p>The lines were written before the fit: on the 13 held-out runs, glass minus crystals within 0.8 MeV in every bin from 0.75 to 3 GeV, the glass Compton within 0.3% of the previous candidate's overall and per ring, the η within 1 MeV and no more than 2% wider, the same-ring π⁰ within 0.7 MeV of 134.98 with a spread of at most 0.8 MeV, and no glass width more than 2% wider. The first figure shows the spectra and fits behind the probe, the second the probe against its line for the previous candidate and the new one.</p>
 
-![clean pi0 spectra per energy bin, previous glass candidate, new glass curve, crystals](../../../assets/energy-fcal/CAL14-47-clean-bins-M6.png)
+![clean pi0 spectra per energy bin, previous glass candidate, new glass curve, crystals](../../assets/energy-fcal/CAL14-47-clean-bins-M6.png)
 
 <p class="figcap">Clean π⁰ spectra summed over the 13 held-out runs, per bin of the lower photon's energy (2-3 GeV on the left). Top: glass with the previous candidate; middle: glass with the curve fitted on all ring pairs; bottom: crystals as in use (two crystal fits are flagged by the minimiser and are used only as counts or, at 0.75-1 GeV, quoted as flagged). Fit: Gaussian plus quadratic background.</p>
 
-![glass minus crystals per energy bin for the previous and the new glass curve, with the 0.8 MeV line](../../../assets/energy-fcal/CAL14-48-glass-m6-line2.png)
+![glass minus crystals per energy bin for the previous and the new glass curve, with the 0.8 MeV line](../../assets/energy-fcal/CAL14-48-glass-m6-line2.png)
 
 <p class="figcap">Glass π⁰ peak minus crystal π⁰ peak on the 13 held-out runs, by the lower photon's energy. Left: previous candidate (fitted with touching ring pairs only); right: the curve fitted with all ring pairs. Green band: the written line, ±0.8 MeV. Errors: paired run bootstrap (200 draws; glass and crystals from the same resampled runs).</p>
 
@@ -359,7 +359,7 @@ tableOfContents:
 <h3>Is the new curve an energy correction, or does it absorb an effect of the opening angle?</h3>
 <p>An energy correction acts on each photon by its energy alone. If the remaining rise were an energy effect, a better curve would flatten close pairs (both photons in the same or neighbouring glass rings) and far-ring pairs (photons in rings that do not touch) alike. If the rise belonged to the far-ring pairs as such, the two classes would stay apart at the same photon energies, whatever the curve. The test was written before it ran and uses the 97 fit runs only.</p>
 
-![glass minus crystals for touching and non-touching ring pairs, previous and new glass curve](../../../assets/energy-fcal/CAL14-49-angle-test.png)
+![glass minus crystals for touching and non-touching ring pairs, previous and new glass curve](../../assets/energy-fcal/CAL14-49-angle-test.png)
 
 <p class="figcap">97 fit runs. Glass π⁰ peak minus crystal π⁰ peak by the lower photon's energy, for pairs whose two photons sit in the same or neighbouring glass rings (left, 69% of pairs) and for the rest (right, 31%), with the previous glass candidate (top) and the curve fitted with all ring pairs (bottom). The rise from 0.75-1 to 2-3 GeV is printed on each panel. Errors from resampling the runs.</p>
 
@@ -371,7 +371,7 @@ tableOfContents:
 <p class="reading">The gap stays at matched energies, 10 standard deviations from zero, so it is not the higher photon's energy, and the new curve stays not recommended. At fixed energies of both photons the π⁰ mass fixes the opening angle, so the two classes have nearly the same opening angle (far-ring pairs are 26-36% of every cell): the difference is where the two photons sit, across rings that do not touch. Possible causes (interpretations): a response that depends on the ring in a way one level per ring cannot follow, a radial position shift from the shower depth in the glass, or leakage at ring borders.</p>
 <h3>Is the gap between fit runs and held-out runs a fitting artefact?</h3>
 
-![glass minus crystals by groups of runs](../../../assets/energy-fcal/CAL14-37-gap-by-run.png)
+![glass minus crystals by groups of runs](../../assets/energy-fcal/CAL14-37-gap-by-run.png)
 
 <p class="figcap">Glass, crystals and their difference at 2-3 GeV for groups of three fit runs per run range, with one held-out group per range.</p>
 
@@ -382,13 +382,13 @@ tableOfContents:
 <p><b>Pair orientation (fit runs, 14 December), a diagnostic.</b> It compares π⁰ pairs whose two photons lie around a glass ring with pairs whose photons lie along the radius, at the same photon energies. The written test is not decisive: it needed pairs along the radius with a lower photon of 0.75-1 GeV, and there are too few of them to fit a peak. What the data do show is larger than expected. In every ring class the mean pair mass falls by 2-3.5 MeV as the pair turns from around the ring to along the radius. Where both kinds of pairs exist (neighbouring rings), the peak of pairs along the radius sits 0.9 to 5.7 MeV below the peak of pairs around the ring, and the gap shrinks as the photons get harder. This is an observation with no expectation written before it, and its cause is open. It may come from the selection itself: the ring classes and the orientation are both cuts on how far apart the two showers sit, and inside a wide cell of measured energies a cut on separation is a cut on opening angle, which shifts the measured mass through the energy resolution alone, with no detector effect.</p>
 <p><b>A toy simulation shows the selection makes part of both effects, not all.</b> The toy decays π⁰ mesons into two photons, smears each photon's energy and position, and applies the same glass-ring, orientation and energy cuts and the same peak fit as the data. Its calibration is perfect: no ring, angle or energy effect is put in. Its energy resolution was set so one peak width matches the data (2-3 GeV photons). With it, the selection alone makes a far-ring rise of 0.95 ± 0.07 MeV (data 1.74 ± 0.13) and an along-minus-around gap of −0.76 ± 0.08 MeV (data −2.10 ± 0.04, averaged over five energy cells). Both have the data's sign; neither reaches the data. Changing the toy's resolution, shower-merging distance, energy spectrum or radial profile moves its share between about a third and most of the far-ring rise, so the test as written beforehand is not decisive. No variant reproduces the along-around gap. The toy's resolution is also 10-20% too broad below 1.5 GeV, where the data's peaks are narrower. Reading: both effects are partly an artefact of selecting pairs by geometry inside wide energy cells, and partly something the toy does not hold.</p>
 
-![Toy simulation against data: far-ring gap by lower photon energy, and along-minus-around gap per energy cell](../../../assets/energy-fcal/TOY-1-selection.png)
+![Toy simulation against data: far-ring gap by lower photon energy, and along-minus-around gap per energy cell](../../assets/energy-fcal/TOY-1-selection.png)
 
 <p class="figcap">Black: data (97 fit runs). Blue: the toy with a perfect calibration and the resolution matched at 2-3 GeV. Left: peak of pairs in glass rings that do not touch minus pairs in touching rings, at matched photon energies, by the lower photon's energy; the rise is the change from 0.75-1 to 2-3 GeV. Right: neighbouring rings, pairs lying along the radius minus pairs lying around the ring. Toy errors from ten independent parts.</p>
 
 <p>A side result of the toy matters beyond the glass. Even with a perfect calibration, a π⁰ peak fitted in cells of measured photon energy sits 0.3-2.2 MeV above the true mass, more at low energy: photons whose energy was measured too high migrate into a cell from below, where the spectrum is larger. The effect grows with the resolution, so it is larger in the glass than in the crystals. It falls with energy, so it cannot produce the glass-against-crystal π⁰ rise quoted at the top of this page (if anything, the rise would be larger without it). What it can affect is the overall level: a calibration level set on the π⁰ in cells of measured energy comes out too low, which could be part of why π⁰ and Compton photons disagree on the level by about 1%. For the crystals a second toy, with its resolution and energy spectrum fitted to the crystal data in 28 energy cells, rules this out: the level a π⁰-set fit would take is biased by only −0.02% pooled, against the 1.1% difference, because the crystal pairs are asymmetric and the two photons' migrations cancel; per photon energy the shifts run from −0.16% to +0.07%, and carried through the curve fit to Compton energies they are estimated at most about 0.2% (not computed). For the glass, with worse resolution and more symmetric pairs, it has not been tested. <span class="small">(Corrected 14 December: an earlier version of this paragraph had the sign wrong.)</span></p>
 
-![Glass pi0 mass against the pair orientation, and the along-minus-around peak gap per energy cell](../../../assets/energy-fcal/ORIENT-2-gap-cells.png)
+![Glass pi0 mass against the pair orientation, and the along-minus-around peak gap per energy cell](../../assets/energy-fcal/ORIENT-2-gap-cells.png)
 
 <p class="figcap">Left: mean pair mass in 110-160 MeV (background included) against |cos ψ|, the angle between the line joining the two photons and the radius (0: the pair lies around the ring; 1: along the radius), for pairs in the same ring, in neighbouring rings, and in rings that do not touch; bins with under 300 pairs are not drawn. Right: neighbouring rings only, the fitted π⁰ peak of pairs along the radius (|cos ψ| above 0.8) minus that of pairs around the ring (below 0.4), per cell of the two photon energies; only cells with at least 2000 pairs and a fitted peak on both sides. Error bars are fit errors (statistics only). 97 fit runs, glass as today.</p>
 
@@ -405,11 +405,11 @@ tableOfContents:
 <details><summary>For experts: figures not shown above, and sources</summary>
 <h3>Figures not shown above</h3>
 
-![glass clean spectra by ring](../../../assets/energy-fcal/CAL14-33-glass-ring-clean-spectra.png)
+![glass clean spectra by ring](../../assets/energy-fcal/CAL14-33-glass-ring-clean-spectra.png)
 
 <p class="figcap">Clean π⁰ spectra of same-ring glass pairs by ring, the glass candidates, 13 held-out runs.</p>
 
-![glass checks](../../../assets/energy-fcal/CAL14-35-glass-checks.png)
+![glass checks](../../assets/energy-fcal/CAL14-35-glass-checks.png)
 
 <p class="figcap">Checks of the glass rise: on the fit runs the glass rise is 1.03 MeV (energy factor) and 1.36 MeV (ring levels), so it is in the fit's target and does not come from the held-out runs; the crystals read up to +0.33 MeV on the fit runs and 0.1-0.3 MeV more on the held-out runs.</p>
 

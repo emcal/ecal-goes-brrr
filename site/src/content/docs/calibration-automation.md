@@ -72,7 +72,7 @@ A stage starts when the stage before it has passed its check, written down befor
 
 **How to read.** Three lines decide: the crystal Compton relative width, and the π⁰ width over position in crystals and in glass. Five guards must hold: the π⁰ peak positions in crystals and glass, the Compton medians in crystals and glass, and the change of the crystal Compton width between early and late runs. Each line is the change from the hand-made package to package 1 (positive is worse), compared with a limit fixed in advance. Its noise comes from 400 sets of fit runs sized like the held-out set. Both packages are measured on the same reconstruction and the same 13 runs.
 
-![Each scored line as change over its limit, with noise bars](../../../assets/calibration/S9-1-lines.png)
+![Each scored line as change over its limit, with noise bars](../../assets/calibration/S9-1-lines.png)
 
 <p class="figcap"><b>Every line sits inside its limit: package 1 equals the hand-made package on the held-out runs.</b> Each point is the change from the hand-made package to package 1 in units of the line's limit (worse to the right), with its noise as an error bar. The closest to its limit is the glass Compton median (0.00177 against 0.002).</p>
 
@@ -93,11 +93,11 @@ A stage starts when the stage before it has passed its check, written down befor
 </table>
 </div>
 
-![pi0 mass on the held-out runs, hand-made package and package 1, crystals and glass, with fits](../../../assets/calibration-pipeline/S9-2-mass.png)
+![pi0 mass on the held-out runs, hand-made package and package 1, crystals and glass, with fits](../../assets/calibration-pipeline/S9-2-mass.png)
 
 <p class="figcap"><b>π⁰ → γγ on the 13 held-out runs: the two packages give the same peaks; package 1 moves the glass peak up by 0.16 MeV.</b> Photons of 0.5-4 GeV, crystals above, glass below; left the hand-made package, right package 1; fit curve, position and width on each panel.</p>
 
-![Compton ratio on the held-out runs, hand-made package and package 1](../../../assets/calibration-pipeline/S9-3-compton.png)
+![Compton ratio on the held-out runs, hand-made package and package 1](../../assets/calibration-pipeline/S9-3-compton.png)
 
 <p class="figcap"><b>Compton scattering on the 13 held-out runs: the same widths in both packages.</b> Measured over predicted photon energy, crystals and glass; median and relative width on each panel.</p>
 
@@ -107,7 +107,7 @@ The glass scale of package 1 sits 0.11-0.18% higher than the hand-made package's
 
 **How to read.** Each bar is one calibration measured on the same 96 fit runs; smaller is better. These are the runs the gains were fitted on, so the comparison is in sample. The August-pass bars come from the older reconstruction, which uses another glass energy curve and selects slightly different events (crystal pairs +0.8%, glass pairs +1.3%). Width over position of the π⁰ is the pair-weighted mean of six energy bins, 0.5-4 GeV.
 
-![Bar charts of four widths for five calibrations](../../../assets/calibration-pipeline/R-1-rows.png)
+![Bar charts of four widths for five calibrations](../../assets/calibration-pipeline/R-1-rows.png)
 
 <p class="figcap"><b>Package 1 and the hand-made package give the same widths, far below the database as it stands; the share term narrows only the crystal Compton peak.</b> Values on the bars, in %.</p>
 
@@ -144,11 +144,11 @@ The narrowing in relative width is in the block gains. The level step moves the 
 
 ### The hand-made package on the August pass
 
-![Compton ratio of the hand-made package on today's pass and on the August pass](../../../assets/calibration-pipeline/A-2-compton.png)
+![Compton ratio of the hand-made package on today's pass and on the August pass](../../assets/calibration-pipeline/A-2-compton.png)
 
 <p class="figcap"><b>Crystals unchanged; with the August glass curve the glass Compton median falls to 0.915 and the glass peak narrows (4.55% against 4.72%).</b> Hand-made package on today's pass (left) and on the August pass (right), 96 fit runs; crystals above, glass below.</p>
 
-![pi0 width over position per energy bin, hand-made package on both passes](../../../assets/calibration-pipeline/A-3-bins.png)
+![pi0 width over position per energy bin, hand-made package on both passes](../../assets/calibration-pipeline/A-3-bins.png)
 
 <p class="figcap"><b>Crystals equal within 0.1% in every bin; with the August glass curve the glass π⁰ peak is 0.7-2.6% wider below 3 GeV.</b> π⁰ width over position per bin of the lower photon's energy; the number above each pair is the change.</p>
 
@@ -156,11 +156,11 @@ The October glass curve, which package 1 uses, is better on the scale (glass Com
 
 ### The share term
 
-![Compton ratio with package 1 and with package 1 plus the share term](../../../assets/calibration-pipeline/L2c-2-compton.png)
+![Compton ratio with package 1 and with package 1 plus the share term](../../assets/calibration-pipeline/L2c-2-compton.png)
 
 <p class="figcap"><b>The share term narrows the crystal Compton distribution from 2.14% to 2.01%; the glass does not change.</b> Package 1 (left) and package 1 + share term (right), 96 fit runs.</p>
 
-![pi0 width over position per energy bin, package 1 with and without the share term](../../../assets/calibration-pipeline/L2c-3-bins.png)
+![pi0 width over position per energy bin, package 1 with and without the share term](../../assets/calibration-pipeline/L2c-3-bins.png)
 
 <p class="figcap"><b>On the crystal π⁰ peak the term trades: 1.1-1.2% narrower below 1 GeV, 0.7-1.1% wider above 1.5 GeV.</b> Per bin of the lower photon's energy; glass unchanged.</p>
 

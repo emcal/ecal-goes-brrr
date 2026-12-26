@@ -87,7 +87,7 @@ The two starting copies:
 
 **Reading the figure.** P13A-1 compares each network before (grey, the parent) and after wave A (black). A narrower peak shows as black above grey at the top and below it on the flanks.
 
-![P13A-1](../../../assets/phase13-wave-a/P13A-1-compton-crystals.png)
+![P13A-1](../../assets/phase13-wave-a/P13A-1-compton-crystals.png)
 
 *P13A-1.*
 - **What is plotted.** Real data, 11 early runs summed; Compton photons in the crystals, range tables; 26 836-26 906 effective events per network.
@@ -98,7 +98,7 @@ The two starting copies:
 
 P13A-2 puts the best methods side by side against the predicted photon energy. Today's reconstruction is one of the rows.
 
-![P13A-2](../../../assets/phase13-wave-a/P13A-2-methods-vs-emiss.png)
+![P13A-2](../../assets/phase13-wave-a/P13A-2-methods-vs-emiss.png)
 
 *P13A-2.*
 - **What is plotted.** Real data, 11 early runs, the same events for every method, range tables. Top: relative width. Bottom: scale (median measured/predicted energy) in bins of E_miss.
@@ -149,7 +149,7 @@ P13A-2 puts the best methods side by side against the predicted photon energy. T
 
 **Same pairs.** Only photon pairs found by all four methods of a family are used: ILRECO, the collaboration's reconstruction, the parent and wave A. The fit is a Gaussian peak on a smooth background.
 
-![P13A-3](../../../assets/phase13-wave-a/P13A-3-pi0-same-pairs.png)
+![P13A-3](../../assets/phase13-wave-a/P13A-3-pi0-same-pairs.png)
 
 *P13A-3.*
 - **What is plotted.** Real data, 11 early runs, events with one proton, one table for all early runs; 836 410-880 122 π⁰ pairs in the window per family. Left: parent. Right: wave A.
@@ -163,7 +163,7 @@ P13A-2 puts the best methods side by side against the predicted photon energy. T
 - Positions move -0.013% to +0.027% (picture network +0.0274 ± 0.0005%).
 - Widths change from +0.05 ± 0.02% (stitched) to -0.27 ± 0.06% (peeling with touching labels) with one table, and down to -0.33 ± 0.07% with range tables (P13A-T1c).
 
-![P13A-4](../../../assets/phase13-wave-a/P13A-4-eta-same-pairs.png)
+![P13A-4](../../assets/phase13-wave-a/P13A-4-eta-same-pairs.png)
 
 *P13A-4.*
 - **What is plotted.** As P13A-3, for η → γγ: 117 241-123 101 pairs in the window per family.
@@ -265,11 +265,11 @@ P13A-2 puts the best methods side by side against the predicted photon energy. T
 
 **Energy residuals (P13S-1 to P13S-5).** Simulated single photons of the pure record, one figure per network in the order stitched, one-detector, picture, peeling, peeling with touching labels. 20 000 photons were thrown and 18 934 scored. Medians and widths are ruler rows: 3810 rows were recomputed locally and 0 differ. Panels show region by energy (1-2 and 4-12 GeV) on logarithmic count axes. Tail shares use the parent's median ± 3 parent widths.
 
-![P13S-1](../../../assets/phase13-wave-a/P13S-1-S1-energy-residuals-oldxj4.png)
-![P13S-2](../../../assets/phase13-wave-a/P13S-2-S1-energy-residuals-od4t.png)
-![P13S-3](../../../assets/phase13-wave-a/P13S-3-S1-energy-residuals-vbpc.png)
-![P13S-4](../../../assets/phase13-wave-a/P13S-4-S1-energy-residuals-vpeelbpe36.png)
-![P13S-5](../../../assets/phase13-wave-a/P13S-5-S1-energy-residuals-vpeelbpte36.png)
+![P13S-1](../../assets/phase13-wave-a/P13S-1-S1-energy-residuals-oldxj4.png)
+![P13S-2](../../assets/phase13-wave-a/P13S-2-S1-energy-residuals-od4t.png)
+![P13S-3](../../assets/phase13-wave-a/P13S-3-S1-energy-residuals-vbpc.png)
+![P13S-4](../../assets/phase13-wave-a/P13S-4-S1-energy-residuals-vpeelbpe36.png)
+![P13S-5](../../assets/phase13-wave-a/P13S-5-S1-energy-residuals-vpeelbpte36.png)
 
 *P13S-1 to P13S-5.*
 - **What is plotted.** Energy residual distributions per copy, pure record only.
@@ -287,11 +287,11 @@ P13A-2 puts the best methods side by side against the predicted photon energy. T
 
 **Position residuals (P13S-6 to P13S-10).** Same layout, x on the face, measured minus true.
 
-![P13S-6](../../../assets/phase13-wave-a/P13S-6-S2-x-residuals-oldxj4.png)
-![P13S-7](../../../assets/phase13-wave-a/P13S-7-S2-x-residuals-od4t.png)
-![P13S-8](../../../assets/phase13-wave-a/P13S-8-S2-x-residuals-vbpc.png)
-![P13S-9](../../../assets/phase13-wave-a/P13S-9-S2-x-residuals-vpeelbpe36.png)
-![P13S-10](../../../assets/phase13-wave-a/P13S-10-S2-x-residuals-vpeelbpte36.png)
+![P13S-6](../../assets/phase13-wave-a/P13S-6-S2-x-residuals-oldxj4.png)
+![P13S-7](../../assets/phase13-wave-a/P13S-7-S2-x-residuals-od4t.png)
+![P13S-8](../../assets/phase13-wave-a/P13S-8-S2-x-residuals-vbpc.png)
+![P13S-9](../../assets/phase13-wave-a/P13S-9-S2-x-residuals-vpeelbpe36.png)
+![P13S-10](../../assets/phase13-wave-a/P13S-10-S2-x-residuals-vpeelbpte36.png)
 
 **Reading.**
 - No position width changes beyond its error.
@@ -300,8 +300,8 @@ P13A-2 puts the best methods side by side against the predicted photon energy. T
 
 **Training curves (P13S-17, P13S-18).** P13S-17 shows the training and simulation validation loss per epoch, with the kept epoch, the learning-rate cuts and the plateau stop. P13S-18 (real data) shows the real-term chi2 per photon and the median ln(E/E_miss) per detector on the real validation photons.
 
-![P13S-17](../../../assets/phase13-wave-a/P13S-17-S4a-learning-curves-sim.png)
-![P13S-18](../../../assets/phase13-wave-a/P13S-18-S4b-learning-curves-real-rows.png)
+![P13S-17](../../assets/phase13-wave-a/P13S-17-S4a-learning-curves-sim.png)
+![P13S-18](../../assets/phase13-wave-a/P13S-18-S4b-learning-curves-real-rows.png)
 
 | run | kept epoch / epochs | simulation selection number, epoch 0 → kept | real chi2 per photon, epoch 0 → kept |
 |---|---|---|---|
@@ -317,8 +317,8 @@ P13A-2 puts the best methods side by side against the predicted photon energy. T
 
 **Close photon pairs (P13S-19, P13S-20).** Simulated pairs with both photons scored and in the same region. P13S-19 shows the share with both photons found right against their distance in block widths. P13S-20 shows wave A minus parent on the same pairs; the error comes from the pairs that changed outcome.
 
-![P13S-19](../../../assets/phase13-wave-a/P13S-19-S5a-pairs-vs-distance.png)
-![P13S-20](../../../assets/phase13-wave-a/P13S-20-S5b-pairs-change-vs-distance.png)
+![P13S-19](../../assets/phase13-wave-a/P13S-19-S5a-pairs-vs-distance.png)
+![P13S-20](../../assets/phase13-wave-a/P13S-20-S5b-pairs-change-vs-distance.png)
 
 **Reading.**
 - At 1-3 block widths no wave A network finds fewer close pairs right.
@@ -331,7 +331,7 @@ The peeling network's real-data narrowing comes from few photons, and they sit n
 
 **On real data (one run).** The physics look studied the 571 in-time crystal Compton photons of run 132464, about 1% of the comparison events. It covers the peeling network, the peeling network with touching labels and the stitched network. Everything below rests on that one run.
 
-![PL-1](../../../assets/phase13-wave-a/PL-1.png)
+![PL-1](../../assets/phase13-wave-a/PL-1.png)
 
 *PL-1.*
 - **What is plotted.** Real data, run 132464, 571 crystal Compton photons, one table. Top: photons per 100 whose wave A energy is lower (or higher) by more than 0.3% of E_miss, per u bin, with counts on the bars. Bottom: median hit energy within 8 cm left out of the photon's shower.
@@ -343,7 +343,7 @@ The peeling network's real-data narrowing comes from few photons, and they sit n
 - Inside u = 0.7, 6 of 347 photons lose. Beyond it, 57 of 224 lose: 20%, 29% and 35% in the three outer bins.
 - The left-out energy within 8 cm rises at the border. Median parent / wave A: 0.08% / 0.33% at u 0.85-0.95, and 0.23% / 0.44% at u 0.95-1 (physics look, finding 2).
 
-![PL-5](../../../assets/phase13-wave-a/PL-5.png)
+![PL-5](../../assets/phase13-wave-a/PL-5.png)
 
 *PL-5.*
 - **What is plotted.** Same run. Top: plain hit sum within 8 cm over E_miss against u. Bottom: network energy over that hit sum, parent and wave A, with the collaboration's reconstruction dashed.
@@ -356,10 +356,10 @@ The peeling network's real-data narrowing comes from few photons, and they sit n
 - So the parent seems to read border photons about 2% high on real data. This is marked a guess (physics-look corrections; cold review, finding 8c): against the collaboration's E/E_miss the excess is about 1.1%, and two hit-sum estimators disagree at the border.
 
 **Other physics-look figures,** all from run 132464:
-- [PL-2](../../figs/phase13-wave-a/PL-2.png): the width change when only one class of photons gets wave A energies. The parent's 1.03-1.05 tail class gives -0.096 ± 0.036 points; every other class is consistent with 0.
-- [PL-3](../../figs/phase13-wave-a/PL-3.png): the mean change against the nearest other shower, u, crystal count and E_miss.
-- [PL-4](../../figs/phase13-wave-a/PL-4.png): the tail class and its mirror selection, separating a shift from a regression to the mean.
-- 19 event displays, [PL-D01](../../figs/phase13-wave-a/PL-D01.png) to [PL-D19](../../figs/phase13-wave-a/PL-D19.png):
+- [PL-2](../figs/phase13-wave-a/PL-2.png): the width change when only one class of photons gets wave A energies. The parent's 1.03-1.05 tail class gives -0.096 ± 0.036 points; every other class is consistent with 0.
+- [PL-3](../figs/phase13-wave-a/PL-3.png): the mean change against the nearest other shower, u, crystal count and E_miss.
+- [PL-4](../figs/phase13-wave-a/PL-4.png): the tail class and its mirror selection, separating a shift from a regression to the mean.
+- 19 event displays, [PL-D01](../figs/phase13-wave-a/PL-D01.png) to [PL-D19](../figs/phase13-wave-a/PL-D19.png):
   - D01-D10: the largest peeling changes in the crystals;
   - D11-D15: the largest changes of the peeling network with touching labels in the transition band;
   - D16-D19: random crystal photons, plus D07 drawn again.
@@ -371,7 +371,7 @@ The peeling network's real-data narrowing comes from few photons, and they sit n
 
 **On simulation (P13S-11 to P13S-16).** The same question on simulated crystal photons, where the truth is known: 14 734 photons, 3 062 of them at 4-12 GeV. The original copy, the mixed-tuned copy and wave A are compared for each start-parent network. P13S-12 is the main figure.
 
-![P13S-12](../../../assets/phase13-wave-a/P13S-12-S3b-change-vs-place-face.png)
+![P13S-12](../../assets/phase13-wave-a/P13S-12-S3b-change-vs-place-face.png)
 
 *P13S-12.*
 - **What is plotted.** Simulation, single photons, pure record, crystals at 1-4 and 4-12 GeV. Mean per-photon change of the measured energy against u (true face point). Red: wave A over its parent. Blue: mixed-tuned copy over original copy.
@@ -402,11 +402,11 @@ The peeling network's real-data narrowing comes from few photons, and they sit n
 - P13S-13 and P13S-14: u from the collaboration's photon position, the like-for-like definition;
 - P13S-15 and P13S-16: u from the true point moved to the shower depth.
 
-![P13S-11](../../../assets/phase13-wave-a/P13S-11-S3a-response-vs-place-face.png)
-![P13S-13](../../../assets/phase13-wave-a/P13S-13-S3a-response-vs-place-ref.png)
-![P13S-14](../../../assets/phase13-wave-a/P13S-14-S3b-change-vs-place-ref.png)
-![P13S-15](../../../assets/phase13-wave-a/P13S-15-S3a-response-vs-place-deposit.png)
-![P13S-16](../../../assets/phase13-wave-a/P13S-16-S3b-change-vs-place-deposit.png)
+![P13S-11](../../assets/phase13-wave-a/P13S-11-S3a-response-vs-place-face.png)
+![P13S-13](../../assets/phase13-wave-a/P13S-13-S3a-response-vs-place-ref.png)
+![P13S-14](../../assets/phase13-wave-a/P13S-14-S3b-change-vs-place-ref.png)
+![P13S-15](../../assets/phase13-wave-a/P13S-15-S3a-response-vs-place-deposit.png)
+![P13S-16](../../assets/phase13-wave-a/P13S-16-S3b-change-vs-place-deposit.png)
 
 ### 6. Border study and mixed-tuned copies on 11 runs
 
@@ -414,11 +414,11 @@ The peeling network's real-data narrowing comes from few photons, and they sit n
 
 **How to read the figures.** BR-2 shows, per network, the crystal Compton relative width of the parent (grey), the mixed-tuned copy (orange) and wave A (blue), same events, range tables. BR-1 shows, for the peeling network, against the distance of the photon from its crystal centre (u: 0 centre, 1 border): how many photons each version lowers by more than 0.3%, the low tail (E/E_miss < 0.9) of the matched shower and of all showers within 8 cm, and how many photons have more than one shower within 8 cm.
 
-![BR-2](../../../assets/phase13-wave-a/BR-2-three-way.png)
+![BR-2](../../assets/phase13-wave-a/BR-2-three-way.png)
 
 **Reading.** On real data the mixed-tuned copy does not narrow the crystal peak: +0.017 ± 0.005 points for the peeling network, -0.007 ± 0.005 and -0.007 ± 0.004 for the other two. Wave A minus the mixed-tuned copy is -0.101 ± 0.008, -0.051 ± 0.005 and -0.017 ± 0.003 points. The period tables give the same picture.
 
-![BR-1 peeling](../../../assets/phase13-wave-a/BR-1-vpeelbpe36.png)
+![BR-1 peeling](../../assets/phase13-wave-a/BR-1-vpeelbpe36.png)
 
 **Reading.** At the crystal centre (u < 0.5) the three versions are equal (width 1.88%, 0.6-0.9 photons per 100 lowered). Toward the border the parent over-reads (median 1.0226 at u 0.85-0.95), the mixed-tuned copy makes the border worse (more photons split into two showers: 3.9 per 100 at u > 0.95 against 2.4 for the parent; a larger low tail), and wave A repairs it (median 1.0195; width 2.51 -> 2.35% at u 0.85-0.95 and 3.20 -> 2.81% at u > 0.95; splits 1.3 per 100). 93% of the photons wave A lowers by more than 0.3% sit at u >= 0.7. The summed energy within 8 cm narrows as much as the matched shower (2.254 -> 2.177% against 2.273 -> 2.189%), and the photons with more than one shower nearby fall from 0.75 to 0.51 per 100: the narrowing is better energy per photon, not energy moved into neighbours. In the transition band wave A and the mixed-tuned copy lower energies alike and nothing narrows.
 

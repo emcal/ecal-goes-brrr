@@ -18,7 +18,7 @@ Four reconstructions of the GlueX forward calorimeter read exactly the same simu
 **Close pairs.** At 1.5-2 block widths apart the networks tell 75 of 100 pairs apart in the crystals (existing reconstruction 62, ILRECO 43), 60 in the glass (51, 29) and 80 at the crystal-glass boundary (24, 34). With a real background event laid on, the copy tuned on mixed events keeps 69, 58 and 77; the copy trained on simulation alone drops to 41 and 33 in crystals and glass.
 
 :::note[The real-data part of this comparison]
-The program also reads these methods on real GlueX data. The whole comparison, real-data part included, is the Hall D internal page [Methods compared, with real data](../internal/methods-compared/), which is not for sharing outside the collaboration.
+The program also reads these methods on real GlueX data. The whole comparison, real-data part included, is on the page [Methods compared, with real data](../methods-compared/).
 :::
 
 ## Methods and samples

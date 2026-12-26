@@ -107,7 +107,7 @@ Classes, steps per event, parameters, build and tests: [HallD Recon Implementati
 * ILRECO on data: its energy calibration from simulation follows the data's hit energies, which the new gains change. A data calibration for package 1's gains is fitted (`calib_data_pk1_v1.txt`); it closed on four of five checks and at the crystal-glass edge differs from the default by +1.19%, where simulation shows the default 2.0 ± 0.7% low. It is valid only with package 1's gains. It was loaded on 23 December for runs 132194-132467 and 133526-133606; all other runs keep the simulation curve.
 * What one gain per block cannot hold: each crystal's correction differs by 1.5-1.75% rms between 2 GeV and 9 GeV photons. Measured on the hand-made package, one gain per block costs 0.073 ± 0.011 point of crystal Compton width against two points per block (2.035 → 2.108% on the 13 held-out runs); η → γγ is unchanged. Small next to the package's own gain of about 1 point.
 
-  ![Two spectra of measured over predicted photon energy for Compton photons in the crystals, 13 held-out runs: one gain per block, relative width 2.108%; two points per block, 2.035%.](../../../assets/give-back/TP-1-compton-one-vs-two.png)
+  ![Two spectra of measured over predicted photon energy for Compton photons in the crystals, 13 held-out runs: one gain per block, relative width 2.108%; two points per block, 2.035%.](../../assets/give-back/TP-1-compton-one-vs-two.png)
 
 ### What changed since 16 December
 

@@ -18,19 +18,19 @@ tableOfContents:
 
 The standard calorimeter calibration sets each block's **gain** so that π⁰ → γγ pairs with a photon centred on that block peak at the π⁰ mass (135.0 MeV). The collaboration's monitoring pass already records this check block by block: its calibration plugin **cal\_cal** fills, for every run, the two-photon mass against the central block of each photon (histograms `ecal_mgg_v_blk` for the crystals, `fcal_mgg_v_blk` for the lead glass). Summing them over 78 early and 26 late runs and fitting one peak per block shows how well that pass's gains were set, before any table of this page.
 
-![Two-photon mass spectra of one crystal block and one lead-glass block with a Gaussian peak on a straight background: 133.1 MeV, width 3.7 MeV; 136.5 MeV, width 7.5 MeV.](../../../assets/block-calibration/PB-example-fits.png)
+![Two-photon mass spectra of one crystal block and one lead-glass block with a Gaussian peak on a straight background: 133.1 MeV, width 3.7 MeV; 136.5 MeV, width 7.5 MeV.](../../assets/block-calibration/PB-example-fits.png)
 
 <p class="figcap"><b>What is fitted per block.</b> The two-photon mass of pairs with a shower centred on one block, 78 early runs, a Gaussian peak on a straight background (dashed), 80—200 MeV in 2 MeV bins. One crystal: peak 133.1 ± 0.1 MeV, width 3.7 MeV, 3806 entries in 110—160 MeV. One lead-glass block: 136.5 ± 0.2 MeV, width 7.5 MeV, 8433 entries. A block gets a fit when it holds at least 400 weighted entries in 110—160 MeV (in-time pairs +1, each out-of-time beam bunch −0.1). Pairs: both photons above 0.5 GeV in one detector, no time-of-flight hit matched (neutral showers), the central block holding a large share of the shower (the plugin's step 4).</p>
 
-![Two maps of the fitted pi0 mass per crystal, early and late runs, mostly grey near 135 MeV with a blue outer ring and a white beam hole.](../../../assets/block-calibration/PB-ecal-map.png)
+![Two maps of the fitted pi0 mass per crystal, early and late runs, mostly grey near 135 MeV with a blue outer ring and a white beam hole.](../../assets/block-calibration/PB-ecal-map.png)
 
 <p class="figcap"><b>Crystals: even inside within about 1%, low at the edges.</b> π⁰ mass per crystal, early runs (left) and late runs (right); grey near 135 MeV, red high, blue low; white: too few entries or no fit, the white square in the middle is the beam hole. 1486 and 1440 of 1600 crystals fitted. The outermost rows and columns read low (edge median 129.2 MeV early, 127.8 MeV late, against 134.6 MeV inside): showers there lose energy over the edge, which a gain cannot put back. The late map has warmer patches right of centre that the early map does not.</p>
 
-![Two maps of the fitted pi0 mass per lead-glass block, early and late runs, with single red and blue blocks scattered over the face and a noisy outer rim.](../../../assets/block-calibration/PB-fcal-map.png)
+![Two maps of the fitted pi0 mass per lead-glass block, early and late runs, with single red and blue blocks scattered over the face and a noisy outer rim.](../../assets/block-calibration/PB-fcal-map.png)
 
 <p class="figcap"><b>Lead glass: single blocks high or low all over the face.</b> The same for the lead glass, the crystal insert left empty. 1990 and 1858 of 2800 blocks fitted. The outer rim has few pairs and wider fits.</p>
 
-![Four histograms of block pi0 mass over the detector median: crystals and glass, early and late runs, interior spreads 0.93, 1.23, 1.13 and 1.58 percent.](../../../assets/block-calibration/PB-spread.png)
+![Four histograms of block pi0 mass over the detector median: crystals and glass, early and late runs, interior spreads 0.93, 1.23, 1.13 and 1.58 percent.](../../assets/block-calibration/PB-spread.png)
 
 <p class="figcap"><b>Block-to-block spread of the π⁰ mass: 0.93% (crystals, early runs) to 1.58% (glass, late runs).</b> Each block's mass over its detector median. The printed spread is half the 16—84% range of the interior blocks (every neighbour present), with the fit errors (0.13—0.30%) removed in quadrature; almost all of it is block miscalibration. Crystals 0.93% early and 1.23% late, glass 1.13% and 1.58%. Blocks more than 2% off: 81 crystals and 280 glass blocks early, 161 and 404 late. Values beyond ±10% are drawn at the edge.</p>
 
@@ -154,13 +154,13 @@ E<sub>miss</sub> is known to 0.1—0.2% (0.11% for crystal photons in a toy of t
 
 Block-to-block scatter: the spread of the per-crystal medians of E/E<sub>miss</sub> over the 499 crystals with 25 or more photons, with the statistical part (0.68%) removed. Simulation: each method's own width with the same cut, 500 simulated photons of 7—10 GeV (the simulated sample ends at 10 GeV); the collaboration's reconstruction gives 2.17% with its per-detector list and 2.04% with its neutral list. In simulation ILRECO and the networks are narrower than the collaboration's reconstruction; on real photons all four are equal.
 
-![Map of per-crystal median energy offsets around the beam hole, a scatter plot of block medians between methods on one line, and width against position in the block, flat within 0.2%.](../../../assets/block-calibration/STUDY-6-blocks.png)
+![Map of per-crystal median energy offsets around the beam hole, a scatter plot of block medians between methods on one line, and width against position in the block, flat within 0.2%.](../../assets/block-calibration/STUDY-6-blocks.png)
 
 <p class="figcap"><b>The block pattern is the same in every method.</b> Top: the per-crystal median of E/E<sub>miss</sub> minus the all-crystal median, collaboration's reconstruction; only the 499 crystals with 25 or more photons are coloured, the ring around the beam hole where these photons land. The scatter is 2.05—2.07% in all five methods shown (the four of this page and an older stored network copy), 44% of the 3.1% width in quadrature; from run to run the medians move only 0.42—0.44%. Bottom left: the crystal medians of the other methods against the collaboration's (correlation 0.998—0.9999). Bottom right: the width barely depends on where in the crystal the photon lands (about 0.2%), and all methods move together, so shower shape does not make the method-independent part.</p>
 
 Compton scattering only gives 8—11 GeV photons. The π⁰ → γγ decay gives many 1—3 GeV photons, and the standard calorimeter calibration uses its peak. The pair mass goes with √(E₁E₂), so a crystal reading 2% high moves the mass of its pairs by about 1%. Comparing the two patterns tells whether one constant per crystal serves both energies.
 
-![Three scatter plots of per-crystal pi0 mass offset against Compton offset, correlation 0.79 to 0.80, slope 0.40 to 0.41.](../../../assets/block-calibration/STUDY-7-pi0-vs-compton-blocks.png)
+![Three scatter plots of per-crystal pi0 mass offset against Compton offset, correlation 0.79 to 0.80, slope 0.40 to 0.41.](../../assets/block-calibration/STUDY-7-pi0-vs-compton-blocks.png)
 
 <p class="figcap"><b>Most of the pattern is shared; part of it depends on energy.</b> Each point is a crystal: the π⁰ pair mass over its peak (photons of 1—3 GeV) against the Compton-scattering median (8—11 GeV). Correlation 0.79—0.80 where an identical pattern would give 0.92—0.93 after statistical noise, and slope 0.40—0.41 where 0.5 is expected. The table therefore carries two points per block.</p>
 
@@ -186,7 +186,7 @@ All data are GlueX production runs of the 2025-01 run period, from the program's
 
 **Where these runs sit among all runs with the crystal insert.** Three run periods have the crystal insert (ECAL) in the readout so far: 2025-01 (11.7 GeV beam, hydrogen target), 2026-03 (3.8 GeV beam, mostly deuterium) and 2026-06 (11.7 GeV, hydrogen). Every production run of all three is on tape; only a small part of the raw data is on disk, and the collaboration's skim (a proton candidate plus more than 6 GeV in the calorimeters, about a tenth of the raw π⁰ events) exists for 209 runs of 2025-01 only, all of them on disk since mid-December. The fit, comparison and blind runs of this program are 205 of those 209. The calibration constants cover the two run ranges of the fit runs' gain sets, 132194-132467 and 133526-133606 (230 production runs); they are not loaded into the calibration database and wait for validation. Today's pass (Phase 15) re-derives them from the skim on 108 runs. The figure shows each set against run number; reading more runs means staging raw data or the skim from tape.
 
-![Run coverage of the three ECAL-era run periods: triggers per run on top; below, one row per data set (production runs, raw data on tape, raw data on disk, skim on tape and disk, fit, comparison and blind runs, low photon-peak runs, low-energy trial files, today's pass, runs our constants cover), with counts at the right](../../../assets/block-calibration/RUNS-1-run-coverage.png)
+![Run coverage of the three ECAL-era run periods: triggers per run on top; below, one row per data set (production runs, raw data on tape, raw data on disk, skim on tape and disk, fit, comparison and blind runs, low photon-peak runs, low-energy trial files, today's pass, runs our constants cover), with counts at the right](../../assets/block-calibration/RUNS-1-run-coverage.png)
 
 <p class="figcap"><b>Our constants cover 230 of the 1647 production runs of 2025-01; 2026-03 has one trial file and 2026-06 is untouched.</b> Top: triggers per run (millions) for every production run with the crystal insert in readout (run conditions database: run type hd_all, more than 10 million events, full target, the FCAL-BCAL-PS trigger). Bottom: which runs exist on tape, on the farm's disk cache, in the collaboration's skim (on tape and on disk), and which are this program's 97 fit, 13 comparison and 95 blind runs; the 13 runs with a low photon peak (3.2-4.2 GeV) and the three one-file low-energy trials (see the low-energy Compton page); today's pass (108 runs planned, 105 sent, 87 with records on 18 December); and the runs the constants cover. The count of runs is at the right of each row. 2025-01: 1647 production runs, 445 billion triggers; 2026-03: 432 runs, 75 billion; 2026-06: 330 runs, 92 billion. The 14 December version showed 1333 runs and 388 billion triggers for 2025-01 because its run axis started at 131500 and left out the first 314 runs. Farm listing of 18 December 2026; bookkeeping only, no event data.</p>
 
@@ -297,15 +297,15 @@ Each detector's points are normalised to a median of 1, so the table carries onl
 
 The first table was fitted on all 97 fit runs, early and late together. Its maps show what the calibration corrects; the tables in use now (one for the early runs, one for the late runs, next sections) correlate 0.987 with it on the early runs.
 
-![Three maps of fitted block scales: crystals at 8.7 GeV, crystals at 2.0 GeV, lead glass at 1.9 GeV.](../../../assets/block-calibration/BRC-1.png)
+![Three maps of fitted block scales: crystals at 8.7 GeV, crystals at 2.0 GeV, lead glass at 1.9 GeV.](../../assets/block-calibration/BRC-1.png)
 
 <p class="figcap"><b>Fitted scales per block.</b> Crystal gains spread by 3.3% at the Compton-scattering point (median 8.7 GeV, 1147 crystals fitted) and 3.8% at the π⁰ point (2.0 GeV, 1580 crystals); glass by 6.3% (1.9 GeV, 1825 of about 2800 blocks fitted; the others keep 1). These spreads exceed the 2.06% seen on showers because each shower averages over its neighbours. Two features are not shown to be gain: the dark outer crystal ring at 2 GeV (median 0.925, part of a smooth fall with radius from 1.029 near the centre to 0.994 beyond 15 blocks), and the extreme glass blocks (0.52—1.39; the highest cannot be leakage). Both are held at 1 in any exported or hit-level table until checked. Compton-scattering photons reach only the ring around the beam hole, so the edge blocks and the glass have no 9 GeV check.</p>
 
-![Scatter of each crystal's 2 GeV scale against its 8.7 GeV scale, correlation 0.91, slope 0.87.](../../../assets/block-calibration/BRC-2.png)
+![Scatter of each crystal's 2 GeV scale against its 8.7 GeV scale, correlation 0.91, slope 0.87.](../../assets/block-calibration/BRC-2.png)
 
 <p class="figcap"><b>One constant per crystal is not enough.</b> A crystal's two points correlate 0.91 (0.995 if equal after statistics) and differ by 1.3% per crystal (statistical part 0.32%), four times their error; the straight-line slope is 0.87.</p>
 
-![Scatter of crystal scales from fit runs against the early comparison runs, correlation 0.95.](../../../assets/block-calibration/BRC-5.png)
+![Scatter of crystal scales from fit runs against the early comparison runs, correlation 0.95.](../../assets/block-calibration/BRC-5.png)
 
 <p class="figcap"><b>The pattern carries from the fit runs to other runs, among runs with the same gains.</b> Each crystal's 9 GeV scale on the fit runs against the same crystal on the 11 early comparison runs: correlation 0.95, as high as statistics allow (0.95). The π⁰ pattern gives 0.95 against 0.97 on the early runs, but 0.71 against 0.90 on the late runs: the gains were set again at run 133526, and one table across early and late runs removes only part of the late pattern.</p>
 
@@ -330,19 +330,19 @@ The one-table result (early and late runs fitted together) established that the 
 
 The η gave the fit no calibration point and narrows as much as the π⁰: the strongest check against circular reasoning. The two late runs change the same way: Compton scattering 3.25—3.32% → 2.38—2.42%, π⁰ −7.9%. Against the expectation written before the fit: the Compton width came out better than the expected 2.4—2.6%, the block scatter below 0.8% as expected, and the π⁰ and η peaks narrowed 8—9% where 3—6% was expected; the stated failure lines (fit-to-comparison correlation below 0.5, width above 2.9%) were not met.
 
-![Bar charts: Compton width and block scatter before and after for four methods.](../../../assets/block-calibration/BRC-3.png)
+![Bar charts: Compton width and block scatter before and after for four methods.](../../assets/block-calibration/BRC-3.png)
 
 <p class="figcap"><b>Compton scattering in the crystals, every method alike.</b> Raw widths and the block-to-block scatter before (grey) and after (blue) the one-table correction, 42 791 net photons, 11 early comparison runs.</p>
 
-![Four histograms of E measured over E expected, before and after, each narrower after.](../../../assets/block-calibration/R221-1-compton-spectra.png)
+![Four histograms of E measured over E expected, before and after, each narrower after.](../../assets/block-calibration/R221-1-compton-spectra.png)
 
 <p class="figcap"><b>The distributions behind the widths.</b> E/E<sub>miss</sub> of Compton-scattering photons in the crystals, before (grey) and after (blue), 42 791 net photons per method. Widths in the legends are relative: 3.05—3.09% → 2.21—2.26%. The peak narrows and both tails shrink.</p>
 
-![Bar charts of pi0 and eta peak widths before and after on the same pairs in four methods.](../../../assets/block-calibration/BRC-6.png)
+![Bar charts of pi0 and eta peak widths before and after on the same pairs in four methods.](../../assets/block-calibration/BRC-6.png)
 
 <p class="figcap"><b>π⁰ → γγ and η → γγ on the same photon pairs in every method</b> (874 707 π⁰ pairs and 124 382 η pairs, events with one proton, 11 early comparison runs).</p>
 
-![Per-run changes of Compton width and pi0 width for 13 runs and four methods, all negative.](../../../assets/block-calibration/R221-3-run-by-run.png)
+![Per-run changes of Compton width and pi0 width for 13 runs and four methods, all negative.](../../assets/block-calibration/R221-3-run-by-run.png)
 
 <p class="figcap"><b>Every one of the 13 runs narrows, in every method.</b> Paired change per run. Compton-scattering width, collaboration's reconstruction: −0.90 ± 0.05 point over the 11 early runs (run-to-run sd 0.16). Run 132464 is the outlier at −1.36: it has 497 net photons, the fewest, and its width estimate is pulled by clipped negative bins of the accidental subtraction; without it −0.85 ± 0.016 point (sd 0.05). π⁰ width −0.54 ± 0.015 MeV. The π⁰ change steps by about 0.08 MeV between runs 132195—132368 and 132429—132464 in all methods (a lead found after looking at this figure; see below). The two late runs change like the early ones.</p>
 
@@ -350,19 +350,19 @@ The η gave the fit no calibration point and narrows as much as the π⁰: the s
 <summary>More figures: the mass spectra, and the change by region and by energy</summary>
 <div class="in">
 
-![pi0 and eta mass spectra before and after for four methods with fitted widths.](../../../assets/block-calibration/R221-2-mass-spectra.png)
+![pi0 and eta mass spectra before and after for four methods with fitted widths.](../../assets/block-calibration/R221-2-mass-spectra.png)
 
 <p class="figcap"><b>The mass spectra behind the π⁰ and η numbers.</b> π⁰ → γγ (top) and η → γγ (bottom), events with one proton, the same events before and after, each method's own pairs (0.97—1.15 M entries in the π⁰ window); fitted σ in the legends. On each method's own pairs the change spreads −8.2 to −9.1% (π⁰) and −7.3 to −9.4% (η); the same-pairs table above is the like-for-like comparison.</p>
 
-![pi0 widths by pair region before and after for four methods.](../../../assets/block-calibration/BRC-4.png)
+![pi0 widths by pair region before and after for four methods.](../../assets/block-calibration/BRC-4.png)
 
 <p class="figcap"><b>π⁰ width on the same pairs by where both photons land:</b> crystals −15.5%, glass −6.0% (a third of the glass blocks keep scale 1, and the glass resolution is coarser), crystal-glass boundary −9%, mixed −6% (mean of four methods).</p>
 
-![pi0 width of crystal pairs against lower photon energy, before and after, two methods.](../../../assets/block-calibration/BRC-7.png)
+![pi0 width of crystal pairs against lower photon energy, before and after, two methods.](../../assets/block-calibration/BRC-7.png)
 
 <p class="figcap"><b>Crystal pairs against the lower photon's energy, each method's own pairs.</b> The gain is largest above 2 GeV (3.79 → 3.20 MeV in the highest bin, collaboration's reconstruction), where the block error outweighs the shower's own fluctuation.</p>
 
-![Compton width by expected energy and pi0 crystal-pair width by lower photon energy, before and after.](../../../assets/block-calibration/R221-4-energy.png)
+![Compton width by expected energy and pi0 crystal-pair width by lower photon energy, before and after.](../../assets/block-calibration/R221-4-energy.png)
 
 <p class="figcap"><b>The same against energy, same pairs in all methods.</b> Compton scattering 3.11 → 2.28% at 8—9 GeV and 3.16 → 2.30% at 10—11.6 GeV (collaboration's reconstruction); π⁰ crystal pairs −5% at 0.25—0.5 GeV, −14% at 1—1.5 GeV, −18% at 4—6 GeV. The gain grows with energy, as a constant term in the resolution should. (The values differ from the previous figure's because these are the same pairs in all methods.)</p>
 
@@ -381,7 +381,7 @@ Each decision of the program gets a **cold review**: a reviewer who did not do t
 
 **Crystal (22, 7) ran away.** It is a weak channel: in the fit runs it collects 0.4—0.5 of its neighbours' Compton-scattering photons, in the comparison runs about one eighth. During the 10 passes its high-energy scale ran to 1.77, and its eight neighbours were fitted against that value, ending with their high point 1.7—5.0% below their low point. The guard dropped the crystal's point after the fit but did not refit the neighbours. Crystal (10, 31) is the opposite case: it reads 10—15% high at high energy in both the fit and the comparison runs, and the guard dropped that real point.
 
-![Twenty small histograms of E over E expected for single crystals before and after.](../../../assets/block-calibration/R221-5-blocks.png)
+![Twenty small histograms of E over E expected for single crystals before and after.](../../assets/block-calibration/R221-5-blocks.png)
 
 <p class="figcap"><b>Twenty crystals picked by rule, one-table correction</b> (collaboration's reconstruction, 11 early runs; grey before, blue after, dotted the detector median). Of the 478 crystals with 40 or more photons: the 10 largest corrections, the 5 that moved most away from the median, 5 at random; 375 of 478 move closer to the median, and the large corrections are right. The panel titles carry the reading made before the review. The "moved away most" crystals (23, 6) and (21, 7) are neighbours of (22, 7): the fit moved them, and a change between runs does not explain them. Crystal (10, 31) shows a single point 0.986 because the guard dropped its measured 1.153; its histogram is cut at 1.24, so its median 1.141 is biased low.</p>
 
@@ -523,7 +523,7 @@ What is new here is the stored pair table (no reconstruction pass per round), ro
 
 ### Results on held-out runs
 
-![Bar charts comparing before, per-block peaks and joint fit on held-out early and late runs.](../../../assets/block-calibration/FC-1-held-out.png)
+![Bar charts comparing before, per-block peaks and joint fit on held-out early and late runs.](../../assets/block-calibration/FC-1-held-out.png)
 
 <p class="figcap"><b>Held-out runs, first version of the joint fit.</b> The fits used only π⁰ pairs, so the Compton-scattering panels are an independent check. Early (37 held-out runs): Compton width 3.20 → 2.42% (joint) / 2.51% (per-block median), block scatter 2.35 → 0.80 / 1.03%; π⁰ crystal pairs 2.94 → 2.44 / 2.46%; glass pairs 6.17 → 5.75 / 5.78%. Late (11 held-out runs): Compton 3.38 → 2.27 / 2.45%. Raw widths.</p>
 
@@ -564,23 +564,23 @@ Learning curve (first version, first runs in run order): 10 fit runs 2.59% (join
 <summary>Checks of the fast calibration: settings scan, block-by-block agreement, timings</summary>
 <div class="in">
 
-![Bar chart of held-out width for each joint-fit setting, and width against applied strength alpha for both fits.](../../../assets/block-calibration/R223-2-scans.png)
+![Bar chart of held-out width for each joint-fit setting, and width against applied strength alpha for both fits.](../../assets/block-calibration/R223-2-scans.png)
 
 <p class="figcap"><b>Settings and strength (first version, standard halves).</b> Left: one setting changed at a time (damping 5 / 20 / 80, Tukey cut 2 / 3 / 5 σ, entry threshold 50 / 100 / 200 / 400, 5 or 10 rounds): all 2.418—2.433%. Right: the scales applied as s<sup>α</sup>; both fits are best at α = 1, so neither shrinks nor overshoots. The ± in the title is the noise of the held-out runs only (paired bootstrap, 30 resamples); the spread over fit samples is in the four-split table above. This scan grades on the held-out runs, so no setting is chosen from it. The π⁰ per-block spread falls from 0.64% (200 entries) to 0.41% (100) and 0.37% (50), because unfitted blocks stay at 1 but are counted: that measure mostly tracks which blocks were fitted.</p>
 
-![Scatter of joint-fit scales against per-block-median scales, crystals and glass.](../../../assets/block-calibration/FC-3-scales.png)
+![Scatter of joint-fit scales against per-block-median scales, crystals and glass.](../../assets/block-calibration/FC-3-scales.png)
 
 <p class="figcap"><b>Block by block the two fits agree to an rms of 0.85% (crystals, 1557 blocks) and 1.28% (glass, 1638 blocks)</b>, first version, the same 38 runs. The title's correlation 0.98 compares two π⁰-only fits on the same runs; it is no second route for the two-point table (that comparison gives 0.84).</p>
 
-![Histogram of scale differences, histogram of pulls, and a crystal map of differences.](../../../assets/block-calibration/R223-1-scale-differences.png)
+![Histogram of scale differences, histogram of pulls, and a crystal map of differences.](../../assets/block-calibration/R223-1-scale-differences.png)
 
 <p class="figcap"><b>How far the two fits differ.</b> Left: robust sd of the difference 0.50% (crystals) and 1.02% (glass). Middle: the difference over both reported errors has a robust sd of 1.18 and 1.39. Both fits use the same pairs, so this should be well below 1: the methods differ as much as two fits on independent samples would. Right: the crystal map; the outer ring sits 0.36% lower in the joint fit, and the largest differences are next to blocks with too few entries (which the first version let float) and around crystal (22, 7) (joint 1.80, median 1.55 on the early runs; neither is its scale, since the fixed 110—160 MeV window cuts a block that far from 1; the late runs give 0.93).</p>
 
-![Bar chart of fit times from two separate farm jobs.](../../../assets/block-calibration/FC-2-time.png)
+![Bar chart of fit times from two separate farm jobs.](../../assets/block-calibration/FC-2-time.png)
 
 <p class="figcap"><b>The first timing, withdrawn.</b> 93 s against 1556 s came from two separate farm jobs on possibly different machines; the "17 times faster" reading is withdrawn, because the next figure shows that the machine set the difference.</p>
 
-![Bar chart of fit times measured inside one job for four splits.](../../../assets/block-calibration/R223-3-time-same-job.png)
+![Bar chart of fit times measured inside one job for four splits.](../../assets/block-calibration/R223-3-time-same-job.png)
 
 <p class="figcap"><b>Timed inside one job:</b> the joint fit takes 99—216 s, the median method's 10 passes 51—632 s, and the order flips between machines. Neither fit is shown faster. Both take minutes; a calibration round with reconstruction takes hours of farm time. The speed of the procedure is the pair table.</p>
 
@@ -635,7 +635,7 @@ Three questions: how well the reference energy of Compton scattering is known, h
 
 The **tagger** assigns each beam photon the energy of the counter that fired: the microscope (fine counters, 8—9 GeV) and the hodoscope (9—11.5 GeV), about 215 counters. A counter-by-counter tagger error shows as a step between neighbouring counters; the calorimeter's own non-linearity shows as a smooth trend, since the calorimeter cannot know which counter fired. For each counter: the median of E/E<sub>miss</sub> of Compton-scattering photons in the crystals (collaboration's reconstruction, no correction), 97 fit runs, 1000—4000 photons per counter. The energy assigned to a counter moves by up to about 9 MeV (0.1%) between run groups, so counters are matched across runs before they are added.
 
-![Median E over E_miss per tagger counter for early and late runs with a smooth quadratic and residuals showing two dips.](../../../assets/block-calibration/TAG-1-tagger-counters.png)
+![Median E over E_miss per tagger counter for early and late runs with a smooth quadratic and residuals showing two dips.](../../assets/block-calibration/TAG-1-tagger-counters.png)
 
 <p class="figcap"><b>No tagger counter steps out.</b> Top: one point per counter with a smooth quadratic fitted outside the shaded regions; bottom: the residuals. 0 of 213 (early) and 0 of 204 (late) neighbour steps beyond 3σ; χ²/ndf 0.65 outside the shaded regions; scatter beyond statistics 0.05% early, 0 late. Two local dips in early and late runs: where the microscope and hodoscope meet (8.85—9.25 GeV, 26 counters, 8% of the photons) −0.28 ± 0.04% early and −0.24 ± 0.07% late; at the top end (above 11.3 GeV, 1.5% of the photons) −0.15 ± 0.07% and −0.40 ± 0.13%. The smooth trend from 8 to 11.5 GeV is +0.15—0.19% (uncorrected energies).</p>
 
@@ -643,13 +643,13 @@ The tagger is good enough for this calibration. The dips shift 8% of the photons
 
 The **recoil proton** enters through its kinetic energy, about 0.1 GeV. Against the proton's momentum the median of E/E<sub>miss</sub> falls by 2.9% from 0.25 to 1.0 GeV/c in early and late runs. That alone cannot separate the proton from the calorimeter: at a fixed beam energy two-body kinematics tie the proton's momentum to the photon's angle, so a faster proton also means a photon farther from the beam line, where the uncorrected crystals read lower.
 
-![Median E over E_miss against recoil proton momentum, falling by about 2.9 percent.](../../../assets/block-calibration/TAG-2-proton.png)
+![Median E over E_miss against recoil proton momentum, falling by about 2.9 percent.](../../assets/block-calibration/TAG-2-proton.png)
 
 <p class="figcap"><b>Against the recoil proton's momentum</b> (crystals, uncorrected): slope −4.8% (early) and −5.0% (late) per GeV/c. Photon position and proton momentum are tied together here, so the next test removes the calorimeter.</p>
 
 The clean test uses no calorimeter energy. Two-body Compton kinematics give the photon energy from the beam energy and the photon angle alone, E<sub>θ</sub> = E<sub>beam</sub> / (1 + (E<sub>beam</sub>/m<sub>p</sub>)(1 − cos θ)), which is compared with E<sub>miss</sub>, the energy that uses the proton.
 
-![Median and width of E_miss over E_theta against proton momentum, flat median, width rising from 0.045 to 0.2 percent.](../../../assets/block-calibration/TAG-3-proton-kinematics.png)
+![Median and width of E_miss over E_theta against proton momentum, flat median, width rising from 0.045 to 0.2 percent.](../../assets/block-calibration/TAG-3-proton-kinematics.png)
 
 <p class="figcap"><b>The proton is a good reference.</b> The two references agree within 0.03% from 0.3 to 1.2 GeV/c (median 0.99993—1.00024, early and late runs); their spread grows from 0.045% to 0.20% with the proton's momentum, as the momentum resolution does. The 2.9% trend of the previous figure is the calorimeter's response against position, which the block table removes.</p>
 

@@ -49,7 +49,7 @@ The forward calorimeter's simulation compared with real data while the tuning lo
 
 The comparison table has 53 lines (hits, timing, showers, reference decays), split into 543 rows: crystals and lead glass apart, and bins of energy or region. A row passes when data and simulation agree within the line's tolerance including twice the error, and fails when they differ by more than the tolerance plus three errors; the rest are inconclusive. The tolerances were frozen on 7 December before they were read. Here the table is read on the 20 locked runs: real-data runs that no step of the loop looked at, kept for this one final read. Each family has two bars: the simulation as released (hatched) and the current one.
 
-![Stacked bars of pass, inconclusive, fail and not-filled rows for four families, as released and now](../../../assets/simulation-against-data/ECAL-66-scorecard.png)
+![Stacked bars of pass, inconclusive, fail and not-filled rows for four families, as released and now](../../assets/simulation-against-data/ECAL-66-scorecard.png)
 
 <p class="figcap">ECAL-66. Rows of the comparison table per family and verdict, against the 20 locked real-data runs and the matching fifth of the simulation (150 000 events). Hatched: the simulation as released; plain: the current one (accepted in batch 3: crystal readout threshold 24 MeV, a per-block crystal gain map from data, crystal and glass energy scales). Grey: rows not filled.</p>
 
@@ -59,7 +59,7 @@ On the locked runs, passing rows went from 93 to 125 of 413 (the 543-row table l
 
 22 of the 53 lines are required: the tuning would be complete only when all of them pass. A 23rd, the largest-block share of a shower, is the same number as the largest-block share of a photon and is counted once. For each, the figure shows the distance of the simulation from data in units of the line's tolerance: the difference divided by the tolerance, as the median over the line's bins. At 1 the simulation sits exactly at the tolerance; the shaded side is inside it. The open grey point is the simulation as released, the filled blue point the current one, joined by an arrow when it moved. Crystals, glass and pairs with one photon in each are separate rows. The barrel program draws the same figure for its lines.
 
-![Dot chart: for each required line and detector part, distance from data in tolerance units, as released and now, on a logarithmic axis](../../../assets/simulation-against-data/ECAL-67-distance-to-data.png)
+![Dot chart: for each required line and detector part, distance from data in tolerance units, as released and now, on a logarithmic axis](../../assets/simulation-against-data/ECAL-67-distance-to-data.png)
 
 <p class="figcap">ECAL-67. Distance from real data in tolerances (logarithmic axis), the 20 locked real-data runs against the matching part of the simulation. Right: today's verdict and how many of the line's bins pass. Three required lines are not drawn: showers lost to the reconstruction's time cut (the event records do not hold them), the π⁰ mass spread per block (the per-block fit was never run on the simulation, so there is nothing to compare) and the random-trigger line (random-trigger runs exist for the tuning runs only). The largest-block share of a shower is drawn once, as the largest-block share of a photon: the two are the same number. A median over bins can sit inside the tolerance while single bins fail, so the verdict on the right is the one that counts.</p>
 
@@ -272,7 +272,7 @@ Before any new change to the simulation, the new rules ask for measurements that
 
 **The energy correction.** The collaboration's reconstruction does not report a shower's energy as the plain sum of its blocks: it multiplies the sum by a correction that depends on energy, read from the calibration database. The simulation and the data read different entries of that database. The figure compares, shower by shower, the correction actually applied in data with the one applied in simulation. If both sides applied the same correction, every point would sit on the dashed line.
 
-![Ratio of the energy correction applied in data to that applied in simulation, against shower energy, for crystals and lead glass](../../../assets/simulation-against-data/DIAG1-1-applied-correction.png)
+![Ratio of the energy correction applied in data to that applied in simulation, against shower energy, for crystals and lead glass](../../assets/simulation-against-data/DIAG1-1-applied-correction.png)
 
 <p class="figcap">What: for every in-time shower, corrected energy over the sum of its block energies; the median per energy bin in data divided by the same in simulation. Left the crystal insert, right the lead-glass wall (interior blocks; the edges give the same numbers). How to read: +2.4% means the data's reconstruction raises a shower 2.4% more than the simulation's does. Limits: the error bar is the histogram bin (0.25%); tuning runs only.</p>
 
@@ -293,7 +293,7 @@ The first change to try is therefore not to the detector: the simulated events s
 
 **Where the simulation's two energy factors come from.** The simulation knows each photon's true energy, so its measured energy can be compared with the truth directly. With the two factors applied, the simulation's corrected energy equals the true energy to within 0.3% over 1-4 GeV, where most π⁰ photons are. The factors that would make it exactly equal there are 1.050 for crystals and 0.987 for glass, against the fitted 1.0525 and 0.9871. So the two factors, first found by matching the π⁰ peak to data, are the simulation's own calibration to its true energies: a source outside the comparison table. What a constant cannot fix is visible too: the simulated crystal energy still rises 3% from 1 to 8 GeV.
 
-![Simulated measured energy over true energy against true energy, crystals and glass, before and after the reconstruction's correction](../../../assets/simulation-against-data/DIAG1-2-simulation-truth.png)
+![Simulated measured energy over true energy against true energy, crystals and glass, before and after the reconstruction's correction](../../assets/simulation-against-data/DIAG1-2-simulation-truth.png)
 
 <p class="figcap">What: for each simulated photon matched to a reconstructed shower, the measured energy divided by its true energy; blue after the reconstruction's correction, orange the plain sum of block energies. Grey band: 1-4 GeV, where most π⁰ photons are. How to read: on the dotted line the energy is right. Limits: the current simulation with its two factors; median per bin; error bar the histogram bin.</p>
 
@@ -301,7 +301,7 @@ Put together with the first figure: the data's reconstruction raises real shower
 
 **Why the shower counts are swapped between crystals and glass.** Selecting the simulated events with a proton, as the data were, does not remove the swap (crystals 1.69 against 1.04 showers per event, glass 1.19 against 1.62). The angles show why: simulated photons fly more forward than real ones, so more of them land in the crystal insert, which covers only the inner 4.3°. The simulated protons go out at larger angles (median 70° against 54°). Both point to the mix of events: the simulation has three clean reactions with little momentum transfer, while the data's sample keeps every reaction with a proton and calorimeter energy.
 
-![Polar angle distribution of photons in data and simulation](../../../assets/simulation-against-data/DIAG1-3-photon-angle.png)
+![Polar angle distribution of photons in data and simulation](../../assets/simulation-against-data/DIAG1-3-photon-angle.png)
 
 <p class="figcap">What: polar angle of in-time photons above 0.5 GeV in events with a proton candidate; data (blue, 68 tuning runs) and simulation (orange dashed, 225 tasks), each normalised to one. The dotted line is the edge of the crystal insert. Limits: the data sample is not restricted to one reaction; the comparison in clean events of one reaction is the next step.</p>
 
@@ -311,7 +311,7 @@ That check is now done. In clean γp → π⁰p events, selected the same way on
 
 **Where the late energy comes from.** In real events about a third of the crystal energy arrives more than 10 ns away from the event, and the simulation has almost none. The plain explanation would be accidental beam particles from other beam bunches. Random triggers, which record the detector at random moments in the same runs, measure exactly that background. Both samples see the same beam rate (63 tagged beam photons per event).
 
-![Late energy per event in triggered and random events, and its time structure in triggered events](../../../assets/simulation-against-data/DIAG1-4-late-energy.png)
+![Late energy per event in triggered and random events, and its time structure in triggered events](../../assets/simulation-against-data/DIAG1-4-late-energy.png)
 
 <p class="figcap">What: left, energy per event outside the event's 20 ns window, all hits and hits above 1 GeV, triggered events (68 tuning runs, 2.7 million events) against random triggers of the same runs (115 000); right, the time structure of the triggered events' energy in hits above 0.3 GeV. How to read: the bold factors under the bars are triggered over random. Limits: random triggers have no event, so their time reference is arbitrary and only their totals are compared.</p>
 
@@ -319,7 +319,7 @@ Triggered events carry 2.9 times (crystals) and 1.9 times (glass) the hard late 
 
 **The glass response photon by photon.** Using the clean two-photon events again, every combination of the two photons' detectors and energies gives the product of their two responses (data over simulation); solving all 34 combinations together gives each photon's response separately. The π⁰ peak of each combination is now fitted (a Gaussian on a straight-line background), in data and simulation apart, in place of the mean mass in a fixed window used first.
 
-![Per-photon energy response, data over simulation, against photon energy for lead glass and crystals](../../../assets/simulation-against-data/DIAG1-5-photon-response.png)
+![Per-photon energy response, data over simulation, against photon energy for lead glass and crystals](../../assets/simulation-against-data/DIAG1-5-photon-response.png)
 
 <p class="figcap">What: the energy response of one photon in real data divided by the same in simulation, per detector and energy bin, from fitted π⁰ peaks in clean γp → π⁰p events (68 tuning runs against 225 simulated tasks). How to read: 1.046 means a real glass photon of 0.3-0.5 GeV gives 4.6% more measured energy, relative to its true energy, than a simulated one. Horizontal bars: the energy bin. Error bars: statistical, scaled up by 2.3 because the fit of all combinations is not perfect (χ² 92 for 17 degrees of freedom). The crystal value at 4-8 GeV is set by events with both crystal photons at 4-8 GeV, where data and simulation peak at the same mass.</p>
 
@@ -356,7 +356,7 @@ The figures below show the starting point, before any change: where the gaps wer
 
 The π⁰ decays to two photons. Their combined mass shows how well the calorimeter measures energy. Below are the exclusive π⁰ events used in the physics analyses (one proton, beam photons of at least 8 GeV), split by where the two photons land. Each panel shows its own fit; compare the numbers across a row.
 
-![Six panels of two-photon mass spectra: data and simulation for crystals, lead glass and one photon in each](../../../assets/simulation-against-data/pi0-peaks.png)
+![Six panels of two-photon mass spectra: data and simulation for crystals, lead glass and one photon in each](../../assets/simulation-against-data/pi0-peaks.png)
 
 <p class="figcap">Two-photon mass of exclusive π⁰ candidates, left real data (68 runs), right simulation (the tuning part of 300 000 generated π⁰), with a Gaussian plus a straight line fitted. Errors are statistical; the data errors are below 0.01 MeV. The dotted line is the π⁰ mass, 135.0 MeV. Not shown: per-run variation (0.3% in data).</p>
 
@@ -366,7 +366,7 @@ Crystals: 137.06 against 131.11 MeV (+4.5%), width 3.86 against 2.44 MeV. Lead g
 
 Three reference decays are compared: π⁰ → γγ, η → γγ and η → 3π⁰ (six photons). Each bar is the relative difference of data from simulation. The grey band is the tolerance.
 
-![Bars of peak position and peak width differences for seven decay and photon-location combinations](../../../assets/simulation-against-data/decay-summary.png)
+![Bars of peak position and peak width differences for seven decay and photon-location combinations](../../assets/simulation-against-data/decay-summary.png)
 
 <p class="figcap">Peak position (top) and width (bottom), data over simulation minus one, in percent, with errors from resampling runs. Dark blue: both photons in the crystals; light blue: one in each; grey: lead glass, or all photons for η → 3π⁰. Grey bands: tolerances ±0.5% (position) and ±5% (width).</p>
 
@@ -376,7 +376,7 @@ Every decay with photons in the crystals comes out 2-4.5% too light and 20-70% t
 
 If the simulated crystals were simply miscalibrated by one factor, the gap would be the same at every photon energy. Splitting the π⁰ by the energy of its softer photon tests that.
 
-![Two panels: relative peak difference against photon energy for crystals and lead glass](../../../assets/simulation-against-data/pi0-position-vs-energy.png)
+![Two panels: relative peak difference against photon energy for crystals and lead glass](../../assets/simulation-against-data/pi0-position-vs-energy.png)
 
 <p class="figcap">π⁰ peak, data over simulation minus one, against the energy of the softer photon (bins 0.5-1, 1-2, 2-4 and above 4 GeV), crystals (top) and lead glass (bottom). Errors from resampling runs; the crystal errors are smaller than the markers. Grey band: tolerance ±1%.</p>
 
@@ -386,7 +386,7 @@ The crystal gap grows from +4.1% to +4.8% with energy, so a fix needs an energy-
 
 The beam arrives in bunches 4 ns apart. The readout records far longer than one bunch, so a real event also holds energy from other bunches. Today's simulation has one bunch. Its hit times come from a time-response table fitted to data at the earlier calibration.
 
-![Hit-time widths against hit energy for crystals and glass, and bars of the out-of-time energy share](../../../assets/simulation-against-data/timing.png)
+![Hit-time widths against hit energy for crystals and glass, and bars of the out-of-time energy share](../../assets/simulation-against-data/timing.png)
 
 <p class="figcap">Top two panels: width of the in-time peak of hit times against hit energy (bins 0-30 MeV, 30-100 MeV, 0.1-0.3, 0.3-1, above 1 GeV), data and simulation. Bottom: share of all hit energy more than 10 ns from the event's beam bunch. Data: 68 runs. The simulation's 6% in the crystals comes mostly from events where the reconstruction picked a wrong bunch: 12.0% of simulated events have no bunch vote, against 0.3% in data.</p>
 

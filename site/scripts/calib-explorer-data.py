@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Data files of the calibration explorer page (site/src/content/docs/internal/calibration-explorer.mdx).
+"""Data files of the calibration explorer page (site/src/content/docs/calibration-explorer.mdx).
 
 Reads the program's per-block energy-scale tables and gain files (Phase 15 pipeline) and writes static JSON into
 site/public/calib-explorer/:

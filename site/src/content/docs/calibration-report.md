@@ -57,23 +57,23 @@ The standard check is the π⁰ meson, which decays into two photons with a know
 
 The collaboration's monitoring pass fills, for every run, the two-photon mass against the block of each photon (plugin <span class="ref">cal_cal</span>, histograms <span class="ref">ecal_mgg_v_blk</span> and <span class="ref">fcal_mgg_v_blk</span>). ECAL summed these histograms over the early runs (78) and the late runs (26, after the crystal gains changed at run 133526), fitted the π⁰ peak per block, and mapped the result. Only pairs with both photons in one detector are used. The calibration behind these histograms is the one the monitoring pass used (<span class="ref">mon_ver26</span>), not ECAL's repaired database copies.
 
-![Map of the fitted π⁰ mass per crystal block, early and late runs; most blocks near 135 MeV, edge blocks blue (low)](../../../assets/calibration-report/PB-ecal-map.png)
+![Map of the fitted π⁰ mass per crystal block, early and late runs; most blocks near 135 MeV, edge blocks blue (low)](../../assets/calibration-report/PB-ecal-map.png)
 
 <p class="figcap">π⁰ mass per crystal block, early runs (left) and late runs (right); white: too few pairs or no fit; the hole in the middle is the beam opening. How to read: grey is the right mass, red high, blue low. Fitted blocks: 1486 and 1440 of 1600.</p>
 
-![Map of the fitted π⁰ mass per lead-glass block, early and late runs, scattered red and blue blocks at the outer edge](../../../assets/calibration-report/PB-fcal-map.png)
+![Map of the fitted π⁰ mass per lead-glass block, early and late runs, scattered red and blue blocks at the outer edge](../../assets/calibration-report/PB-fcal-map.png)
 
 <p class="figcap">The same for the lead glass (the crystal insert is the empty square). Fitted blocks: 1990 and 1858 of 2800 in the drawn grid. The outer ring has few pairs and wider fits.</p>
 
 In the crystals the interior is flat; the outermost columns and rows come out low (median of edge blocks 129.2 MeV early, 127.8 MeV late, against 134.6 MeV inside): a shower there loses energy over the edge, and the gain cannot put it back. The lead glass shows single high or low blocks scattered over the face, more at its outer edge.
 
-![Histograms of block π⁰ mass over the detector median: crystals 0.93% early and 1.23% late, glass 1.13% and 1.58%](../../../assets/calibration-report/PB-spread.png)
+![Histograms of block π⁰ mass over the detector median: crystals 0.93% early and 1.23% late, glass 1.13% and 1.58%](../../assets/calibration-report/PB-spread.png)
 
 <p class="figcap">Distribution of each block's π⁰ mass relative to the median of its detector. The printed spread is half the 16-84% range for interior blocks (every neighbour present), with the statistical error of the fits removed in quadrature. Values beyond ±10% are drawn at the edge.</p>
 
 Block-to-block spread, interior blocks: crystals 0.93% (early) and 1.23% (late), glass 1.13% and 1.58%. The fit errors are 0.13-0.30%, so almost all of the spread is real miscalibration of single blocks. Blocks more than 2% off: 81 crystals and 280 glass blocks early, 161 and 404 late; more than 5% off: 1 and 108 early.
 
-![Histogram of late over early π⁰ mass per crystal block, median -0.07%, spread 0.95%](../../../assets/calibration-report/PB-ecal-late-over-early.png)
+![Histogram of late over early π⁰ mass per crystal block, median -0.07%, spread 0.95%](../../assets/calibration-report/PB-ecal-late-over-early.png)
 
 <p class="figcap">Per crystal block, the late runs' π⁰ mass over the early runs' (1403 blocks fitted in both). The crystal gains were set again for the late runs.</p>
 
@@ -83,13 +83,13 @@ The new late-run gains keep the average (median −0.07%) but move single blocks
 
 A well calibrated detector puts the π⁰ peak at the same mass in every run. This is measured on ECAL's own reconstruction of the 68 tuning runs, with the final database copies.
 
-![π⁰ peak per tuning run in four panels, early and late runs with their means; run 133599 high in the crystals](../../../assets/calibration-report/CAL-2-pi0-per-run.png)
+![π⁰ peak per tuning run in four panels, early and late runs with their means; run 133599 high in the crystals](../../assets/calibration-report/CAL-2-pi0-per-run.png)
 
 <p class="figcap">CAL-2. Fitted π⁰ peak per tuning run, both photons in one detector, bins of the softer photon's energy. Lines: weighted mean of each period. Error bars: statistical.</p>
 
 The two periods differ by 0.3% or less. Inside a period runs scatter by 0.3-0.4%, four to eight times their errors. Run 133599 sits 0.75% high in the crystals; its cause is open.
 
-![Scatter plots of per-run peak shifts: crystal energy bins move together, crystals and glass do not](../../../assets/calibration-report/CAL-3-run-correlation.png)
+![Scatter plots of per-run peak shifts: crystal energy bins move together, crystals and glass do not](../../assets/calibration-report/CAL-3-run-correlation.png)
 
 <p class="figcap">CAL-3. Each point one run: the peak shift in two groups of photon pairs. Left two crystal energy bins (correlation 0.89), right crystals against glass (−0.01). Noise level of a correlation from statistics alone: 0.13.</p>
 
@@ -97,13 +97,13 @@ Each calorimeter drifts on its own: a cause common to the whole event (beam ener
 
 The database holds one energy scale per run for each calorimeter. A scale that follows a real change of the detector leaves the corrected peak flat; a scale that moves without a real change behind it moves the peak one for one.
 
-![Glass peak shift rises with the per-run glass scale (slope 0.62); crystal peak flat against the crystal scale (slope 0.03)](../../../assets/calibration-report/CAL-4-glass-scale.png)
+![Glass peak shift rises with the per-run glass scale (slope 0.62); crystal peak flat against the crystal scale (slope 0.03)](../../assets/calibration-report/CAL-4-glass-scale.png)
 
 <p class="figcap">CAL-4. Each point one tuning run: database scale of the run (shift from its period mean) against the π⁰ peak shift, softer photon 1-2 GeV. Line: straight-line fit.</p>
 
 The glass peak follows the glass scale with slope 0.62 ± 0.08 (68 runs; error by resampling blocks of consecutive runs); the crystal peak does not follow the crystal scale (0.03 ± 0.04 at 1-2 GeV), which there corrects real change. Run order says the same: the crystal scale changes smoothly from run to run like a slow drift, the glass scale jumps like noise, and the glass peak left after the scale drifts slowly.
 
-![Left: glass peak against glass scale for early runs, aluminium-radiator runs high on both; right: glass slope 0.6 in three measurements and three energy bins](../../../assets/calibration-report/CAL-5-glass-scale-tests.png)
+![Left: glass peak against glass scale for early runs, aluminium-radiator runs high on both; right: glass slope 0.6 in three measurements and three energy bins](../../assets/calibration-report/CAL-5-glass-scale-tests.png)
 
 <p class="figcap">CAL-5. Left: early tuning runs only (slope 0.56 here; 0.62 with both periods), diamond-radiator runs (blue) and aluminium-radiator runs, which are also the high-current runs (orange). Right: the glass slope per energy bin from the first per-run fit, the same events with the background subtracted from side bands, and an independent sample of clean single-π⁰ events (100-1000 times fewer pairs per run). Errors: resampling over runs.</p>
 
@@ -113,7 +113,7 @@ The slope is about 0.6 in every measurement (clean events pooled 0.58 ± 0.10), 
 
 Each tuning run's π⁰ pairs were cut into ten consecutive parts of equal size, and the peak fitted in each part. If nothing changed within a run, the parts would scatter by their statistical errors alone.
 
-![Per tuning run, the change of the π⁰ peak from the first to the last tenth of the run: crystals scatter ±0.3-0.9% around zero, glass mostly positive](../../../assets/calibration-report/CAL-6-within-run.png)
+![Per tuning run, the change of the π⁰ peak from the first to the last tenth of the run: crystals scatter ±0.3-0.9% around zero, glass mostly positive](../../assets/calibration-report/CAL-6-within-run.png)
 
 <p class="figcap">CAL-6. Each point one tuning run: the π⁰ peak change from the first to the last tenth of its pairs (a straight line through the ten parts), both photons in the crystals (left, 66 runs) or in the glass (right, 68 runs), photons above 0.5 GeV. Error bars: statistical. Limits: the pairs are taken in the order the records were read (file after file, events in time order within a file); this order was not checked against event time stamps, and no temperature or current was read.</p>
 
@@ -123,7 +123,7 @@ Crystals: the ten parts of a run scatter 3.0 times their errors (χ² 5787 for 5
 
 The two runs with the smoothest trends (132355 rising, 132290 falling) were compared with the forward-calorimeter darkroom's temperature sensors in the EPICS archive (16 channels: <span class="ref">FC:i::FCAL_Darkroom-FC_RTD_0..10</span>, <span class="ref">FC_Temp_1..4</span>, <span class="ref">FCAL_DARKROOM_TEMP</span>). Each sensor was averaged over the same tenths of the run (run start and end from the run database) and set against the crystal π⁰ peak of that tenth.
 
-![Two scatter plots: crystal π⁰ peak per tenth of the run against darkroom sensor FC_RTD_6; both runs on a rising line, correlation 0.96 and 0.87](../../../assets/calibration-report/CAL-7-peak-vs-temperature.png)
+![Two scatter plots: crystal π⁰ peak per tenth of the run against darkroom sensor FC_RTD_6; both runs on a rising line, correlation 0.96 and 0.87](../../assets/calibration-report/CAL-7-peak-vs-temperature.png)
 
 <p class="figcap">CAL-7. Each point one tenth of the run, numbered in order: the crystal π⁰ peak against the darkroom sensor <span class="ref">FC_RTD_6</span> averaged over the same tenth. Line: straight-line fit. Limits: two runs; the sensor's position relative to the crystal insert is not known here; the tenths are cut in the order the records were read, mapped to time by the run's start and end.</p>
 
@@ -149,7 +149,7 @@ Across the tuning runs: 44 of 66 have the sensor's reading in every tenth of the
 
 The darkroom sensor's whole history over the run period (392 705 readings, May to September 2025) was matched to the runs through the archived run number (<span class="ref">HD:coda:daq:run_number</span>). For each of 1134 production runs, the change of FC\_RTD\_6 from the start of the run to the start of the next one was taken (5-minute medians at both ends).
 
-![Left: darkroom sensor over June-September 2025 with dips of about 2 °C between runs and the tuning runs marked; right: run 133528, crystal peak falling as the sensor rises](../../../assets/calibration-report/CAL-8-temperature-swings.png)
+![Left: darkroom sensor over June-September 2025 with dips of about 2 °C between runs and the tuning runs marked; right: run 133528, crystal peak falling as the sensor rises](../../assets/calibration-report/CAL-8-temperature-swings.png)
 
 <p class="figcap">CAL-8. Left: FC_RTD_6 from June to early September 2025. The dips of 1-2 °C fall between runs (beam stops, hall accesses); the level steps up by about 1.5 °C at the start of August. Blue: starts of the tuning runs; red ticks: the five runs with the largest change in their window, 132899 (development run, not reconstructed here, −1.35 °C), 132468 (locked, −0.90 °C), 132361 (selection, −0.70 °C), 132940 (development, −0.55 °C), 132178 (not on the development list, −0.50 °C). Right: run 133528, the tuning run with the largest change (+0.2 °C), crystal π⁰ peak per tenth against the sensor.</p>
 
@@ -159,13 +159,13 @@ Swings of 0.5 °C or more inside a run window are rare (5 of 1134 runs; median c
 
 For every production run of the 2025 period (1128 of 1154 with a sensor reading and at least 10 minutes long), the sensor FC\_RTD\_6 between the run's own start and end from the run database.
 
-![Histograms over 1128 production runs: start-to-end temperature change mostly 0 or 0.1 °C, one run at 0.55 °C; range inside runs median 0.1 °C](../../../assets/calibration-report/CAL-10-run-swing-histogram.png)
+![Histograms over 1128 production runs: start-to-end temperature change mostly 0 or 0.1 °C, one run at 0.55 °C; range inside runs median 0.1 °C](../../assets/calibration-report/CAL-10-run-swing-histogram.png)
 
 <p class="figcap">CAL-10. Left: the change of FC_RTD_6 from the start to the end of each run (5-minute medians at both ends). Right: the range inside the run (highest minus lowest reading). Logarithmic vertical axis; the sensor reports in steps of 0.1 °C.</p>
 
 Inside runs the temperature hardly moves: 912 runs show no change, 195 a change of about 0.1 °C, 21 runs 0.15-0.35 °C and one run 0.55 °C (132940, a development run). The four runs with 0.3 °C or more (132940, 133066, 132945, 132799) have no data on disk (no raw files, calibration skims or monitoring histograms on the cache), so their π⁰ peak cannot be read without tape.
 
-![Temperature around run 132899: flat during the run, air dip and spike around 10:00-11:00, slow fall of the sensor from 31 to 29.4 °C until 14:00](../../../assets/calibration-report/CAL-9-run132899-temperature.png)
+![Temperature around run 132899: flat during the run, air dip and spike around 10:00-11:00, slow fall of the sensor from 31 to 29.4 °C until 14:00](../../assets/calibration-report/CAL-9-run132899-temperature.png)
 
 <p class="figcap">CAL-9. Darkroom sensors around run 132899 (shaded, 06:00-07:01 on 23 July 2025): FC_RTD_6 above, darkroom air below.</p>
 
@@ -175,7 +175,7 @@ Large swings happen between runs: around run 132899 the darkroom air dips to 16.
 
 Across runs the darkroom level changes by more than inside any run (0.7 °C in the early tuning runs, 1.4 °C in the late ones). The database's per-run crystal scale is the per-run correction of the crystal energies; if the crystals' response depends on temperature and the scale corrects it, the scale should follow the run's mean temperature with the opposite sign.
 
-![Two scatter plots of the crystal response the per-run scale removes against run-mean temperature: early runs rise +4.9% per °C (r 0.83), late runs fall -2.0% per °C (r -0.88)](../../../assets/calibration-report/CAL-11-scale-vs-temperature.png)
+![Two scatter plots of the crystal response the per-run scale removes against run-mean temperature: early runs rise +4.9% per °C (r 0.83), late runs fall -2.0% per °C (r -0.88)](../../assets/calibration-report/CAL-11-scale-vs-temperature.png)
 
 <p class="figcap">CAL-11. Each point one tuning run: the crystal response the database's per-run scale removes (minus the scale's shift from its period mean) against FC_RTD_6 averaged over the run. Line: straight-line fit. Limits: a correlation over runs; the late-period slope rests mostly on 2-4 runs at lower temperature after a cold spell; time order and temperature are not separated.</p>
 
@@ -187,15 +187,15 @@ Beam stops and hall access: the tuning runs cannot test whether runs after long 
 
 After summing a shower's blocks, the reconstruction multiplies by a correction that depends on energy. Data and simulation read different entries of the database for it.
 
-![Ratio of the correction applied in data to that in simulation against shower energy: crystals 1-3% above, glass 6-9% above](../../../assets/calibration-report/DIAG1-1-applied-correction.png)
+![Ratio of the correction applied in data to that in simulation against shower energy: crystals 1-3% above, glass 6-9% above](../../assets/calibration-report/DIAG1-1-applied-correction.png)
 
 <p class="figcap">Correction applied in data over that in simulation, per shower energy; median per bin, tuning runs against the matching simulation.</p>
 
-![Simulated measured energy over true energy: within 0.3% over 1-4 GeV after correction](../../../assets/calibration-report/DIAG1-2-simulation-truth.png)
+![Simulated measured energy over true energy: within 0.3% over 1-4 GeV after correction](../../assets/calibration-report/DIAG1-2-simulation-truth.png)
 
 <p class="figcap">The simulation's measured energy over its true energy, after (blue) and before (orange) the correction. Grey band: 1-4 GeV, where most π⁰ photons are.</p>
 
-![Per-photon response data over simulation: glass +6% at 0.2 GeV falling to -2.4% at 4-8 GeV; crystals a 1-1.4% dip at 0.8-3 GeV](../../../assets/calibration-report/DIAG1-5-photon-response.png)
+![Per-photon response data over simulation: glass +6% at 0.2 GeV falling to -2.4% at 4-8 GeV; crystals a 1-1.4% dip at 0.8-3 GeV](../../assets/calibration-report/DIAG1-5-photon-response.png)
 
 <p class="figcap">Energy response of one photon, data over simulation, from fitted π⁰ peaks in clean γp → π⁰p events solved for each photon's response (68 tuning runs against 225 simulated tasks). Errors scaled by 2.3 for the fit quality.</p>
 
