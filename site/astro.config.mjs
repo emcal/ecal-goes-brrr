@@ -59,6 +59,7 @@ export default defineConfig({
           items: [
             { label: 'Simulation', slug: 'comparison' },
             { label: 'Real data', slug: 'internal/methods-compared' },
+            { label: 'Real data, calibration of 24 December', slug: 'internal/ecal2-phase1' },
             { label: 'Extra π⁰ and η decays', slug: 'internal/extra-mesons' },
           ],
         },

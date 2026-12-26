@@ -11,7 +11,6 @@ tableOfContents:
 .sl-markdown-content .r-ecal2p1 p, .sl-markdown-content .r-ecal2p1 li {max-width:72ch}
 .sl-markdown-content .r-ecal2p1 .answer {background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--acc);border-radius:8px;padding:14px 18px;display:flex;flex-direction:column;gap:9px}
 .sl-markdown-content .r-ecal2p1 .answer p {max-width:none;margin:0}
-.sl-markdown-content .r-ecal2p1 .internal {background:var(--warn-bg);color:var(--warn-fg);border-radius:8px;padding:8px 14px;font-size:.92rem}
 .sl-markdown-content .r-ecal2p1 img {width:100%;height:auto;background:#fff;border-radius:4px;border:1px solid var(--line)}
 .sl-markdown-content .r-ecal2p1 .figcap {font-size:.9rem;color:var(--muted);margin-top:4px}
 .sl-markdown-content .r-ecal2p1 .tw {overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
@@ -30,7 +29,7 @@ tableOfContents:
 
 <div class="report r-ecal2p1">
 
-<p class="internal"><strong>Hall D internal.</strong> Real-data results; do not share outside the GlueX collaboration. Report of 25 December 2026.</p>
+<p class="ref">Report of 25 December 2026.</p>
 
 <div class="answer">
 <p><strong>Asked.</strong> The calorimeter was recalibrated on 24 December 2026. Do the photon-finding networks, taken as they are and never retrained, measure photons better than ILRECO and the collaboration's reconstruction on real data with the new constants?</p>
@@ -40,16 +39,7 @@ tableOfContents:
 <p><strong>Not verified.</strong> Why three runs lose 10% of the pairs of two networks (a hypothesis: extra low-energy network photons; no lost pair was traced); whether hit-time handling explains the network with hit times; how much the networks' peak shape, which differs from ILRECO's, moves a Gaussian width. A "point" here is a percentage point of a relative width.</p>
 </div>
 
-## The idea
-
-The forward calorimeter is a wall of blocks that light up when a photon hits them: lead-tungstate crystals in the middle (ECAL), lead glass around them (FCAL). A photon spreads its energy over several neighbouring blocks, a *shower*. **Reconstruction** is the step that turns the lit blocks ("hits") of one event into a list of photons, each with an energy and a position. When two photons land close together their showers overlap, and the methods differ in how they divide the shared blocks.
-
-Three kinds of reconstruction read the same hits here. The **collaboration's reconstruction** is the default of halld_recon. **ILRECO** is an island algorithm: it fits known shower shapes to each group of touching blocks. The **networks** are small neural networks that read all hits of an event at once; they were trained on simulated photons, and five of them were then tuned on real photons. Their designs are on [Networks](../../networks/).
-
-Two reference processes tell how well a method measures photons, without knowing the truth of any single event:
-
-- **Compton scattering** (γp → γp): one photon in the calorimeter whose energy is fixed by the beam energy and the angles. The measure is the width of the ratio of measured to predicted energy: narrower means better energy resolution.
-- **π⁰ → γγ and η → γγ**: two photons whose invariant mass must come out at the meson mass (134.977 and 547.86 MeV). The measure is the width of the mass peak divided by its position, and the number of mesons in the peak.
+## Setup
 
 <div class="flow">
 <div><b>1. Hits</b>one event, the blocks that lit up, with the calibration of 24 December 2026</div>
@@ -59,7 +49,24 @@ Two reference processes tell how well a method measures photons, without knowing
 <div><b>5. Measures</b>peak width, peak position, mesons found, by detector region and photon energy</div>
 </div>
 
-**The energy curve.** A network's raw energy is off by a few percent, differently in crystals and glass and at different energies. A curve (one factor per energy, nine points per detector) corrects it. The curve is tuned on one set of runs so that the network's π⁰ peak sits on the π⁰ mass in every energy bin, and judged on other runs.
+**Energy curve.** A network's energy is multiplied by a curve (one factor per energy, nine points per detector), tuned on the 93 tuning runs so that the network's π⁰ peak sits on the π⁰ mass in every energy bin, and judged on other runs. Network designs: [Networks](../../networks/).
+
+## Default calibration
+
+The default calibration is the collaboration's database before the load of 23 December 2026. It was measured for the collaboration's reconstruction only, by the calibration program on the 96 calibration fit runs, same events for both calibrations ([blog, 22-23 December](../../blog/2026-12-23/)). These runs fitted the gains, so the comparison is in sample; it comes from another measurement chain than the tables below. ILRECO and the networks were not measured on the default calibration, and the 13 comparison runs were not read with it.
+
+<table>
+<thead><tr><th>Collaboration's reconstruction, 96 fit runs</th><th>Default calibration</th><th>Calibration of 24 December</th></tr></thead>
+<tbody>
+<tr><td>π⁰ → γγ relative width, crystals</td><td>2.94%</td><td>2.40%</td></tr>
+<tr><td>π⁰ → γγ position, crystals</td><td>138.35 MeV</td><td>135.00 MeV</td></tr>
+<tr><td>π⁰ → γγ relative width, lead glass</td><td>5.99%</td><td>5.56%</td></tr>
+<tr><td>Compton relative width, crystals</td><td>3.10%</td><td>2.14%</td></tr>
+<tr><td>Compton relative width, lead glass</td><td>5.35%</td><td>4.74%</td></tr>
+</tbody>
+</table>
+
+The calibration moves the crystal Compton width by 0.96 point and the crystal π⁰ width by 0.54 point. The largest difference between methods on one calibration is 0.21 point (Compton, crystals), and between ILRECO and the best network 0.13 point (π⁰, lead glass).
 
 ## Results
 
@@ -203,16 +210,5 @@ On the 93 tuning runs the differences to ILRECO are: Compton +0.005, +0.228, +0.
 <p class="ref">scripts: scripts/ecal2/140_table.py, 160_figures.py, 170_curve_refit.py, 173_compare_hists.py, 180_reading.py, 181 to 183 (checks), 182_core_width.py (second width estimate)</p>
 <p class="ref">records: space-ecal2/phase1/reading.md, expectations.md, expectations-refit.md, expectations-mass.md, expectations-mass-addendum.md, claims-fit-runs.yaml, cold-review.md, external-review/ · decisions E2-D-22 to E2-D-30 in space-ecal2/notes/DECISIONS.md · farm jobs in space-ecal2/farm-budget.yaml</p>
 </details>
-
-## Glossary
-
-- **Compton scattering (γp → γp):** a beam photon scatters off a proton; the scattered photon's energy follows from the beam energy and the angle, so it tests the calorimeter's energy measurement.
-- **π⁰ → γγ, η → γγ:** mesons that decay into two photons; the two photons' invariant mass shows a peak at the meson mass.
-- **Relative width:** the width (Gaussian σ) of a peak divided by its position, in percent. **Point:** a percentage point of it.
-- **ILRECO:** the island reconstruction for the calorimeter, merged into halld_recon.
-- **Energy curve:** a factor per photon energy that scales a network's energy; tuned on the 93 tuning runs.
-- **Comparison runs:** 13 runs kept out of every fit, used only to judge.
-- **Softer photon:** the lower-energy photon of a pair; pairs are binned by its energy.
-- **Block width:** the side of one calorimeter block (about 2 cm for a crystal, 4 cm for lead glass).
 
 </div>
