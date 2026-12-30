@@ -1,0 +1,101 @@
+panel,series,x_low,x_high,y,error
+at boundary,data,0.09,0.092,21,4.58258
+at boundary,data,0.092,0.094,23,4.79583
+at boundary,data,0.094,0.096,17,4.12311
+at boundary,data,0.096,0.098,29,5.38516
+at boundary,data,0.098,0.1,35,5.91608
+at boundary,data,0.1,0.102,29,5.38516
+at boundary,data,0.102,0.104,40,6.32456
+at boundary,data,0.104,0.106,40,6.32456
+at boundary,data,0.106,0.108,52,7.2111
+at boundary,data,0.108,0.11,61,7.81025
+at boundary,data,0.11,0.112,69,8.30662
+at boundary,data,0.112,0.114,82,9.05539
+at boundary,data,0.114,0.116,140,11.8322
+at boundary,data,0.116,0.118,241,15.5242
+at boundary,data,0.118,0.12,350,18.7083
+at boundary,data,0.12,0.122,646,25.4165
+at boundary,data,0.122,0.124,1184,34.4093
+at boundary,data,0.124,0.126,1919,43.8064
+at boundary,data,0.126,0.128,3276,57.2364
+at boundary,data,0.128,0.13,4810,69.3542
+at boundary,data,0.13,0.132,6291,79.3158
+at boundary,data,0.132,0.134,7113,84.3386
+at boundary,data,0.134,0.136,7341,85.6796
+at boundary,data,0.136,0.138,6513,80.7032
+at boundary,data,0.138,0.14,5530,74.364
+at boundary,data,0.14,0.142,4365,66.0681
+at boundary,data,0.142,0.144,3424,58.515
+at boundary,data,0.144,0.146,2753,52.469
+at boundary,data,0.146,0.148,2084,45.6508
+at boundary,data,0.148,0.15,1535,39.1791
+at boundary,data,0.15,0.152,1103,33.2114
+at boundary,data,0.152,0.154,803,28.3373
+at boundary,data,0.154,0.156,594,24.3721
+at boundary,data,0.156,0.158,462,21.4942
+at boundary,data,0.158,0.16,323,17.9722
+at boundary,data,0.16,0.162,217,14.7309
+at boundary,data,0.162,0.164,156,12.49
+at boundary,data,0.164,0.166,127,11.2694
+at boundary,data,0.166,0.168,95,9.74679
+at boundary,data,0.168,0.17,77,8.77496
+at boundary,data,0.17,0.172,59,7.68115
+at boundary,data,0.172,0.174,51,7.14143
+at boundary,data,0.174,0.176,45,6.7082
+at boundary,data,0.176,0.178,42,6.48074
+at boundary,data,0.178,0.18,34,5.83095
+at boundary,data,0.18,0.182,23,4.79583
+at boundary,data,0.182,0.184,29,5.38516
+at boundary,data,0.184,0.186,19,4.3589
+at boundary,data,0.186,0.188,26,5.09902
+at boundary,data,0.188,0.19,17,4.12311
+at boundary,after wave 1,0.09,0.092,0,5.58726
+at boundary,after wave 1,0.092,0.094,11.1745,7.90159
+at boundary,after wave 1,0.094,0.096,5.58726,5.58726
+at boundary,after wave 1,0.096,0.098,16.7618,9.67743
+at boundary,after wave 1,0.098,0.1,27.9363,12.4935
+at boundary,after wave 1,0.1,0.102,0,5.58726
+at boundary,after wave 1,0.102,0.104,11.1745,7.90159
+at boundary,after wave 1,0.104,0.106,16.7618,9.67743
+at boundary,after wave 1,0.106,0.108,11.1745,7.90159
+at boundary,after wave 1,0.108,0.11,50.2854,16.7618
+at boundary,after wave 1,0.11,0.112,16.7618,9.67743
+at boundary,after wave 1,0.112,0.114,89.3962,22.3491
+at boundary,after wave 1,0.114,0.116,89.3962,22.3491
+at boundary,after wave 1,0.116,0.118,111.745,24.987
+at boundary,after wave 1,0.118,0.12,430.219,49.028
+at boundary,after wave 1,0.12,0.122,692.821,62.2171
+at boundary,after wave 1,0.122,0.124,1223.61,82.684
+at boundary,after wave 1,0.124,0.126,2017,106.158
+at boundary,after wave 1,0.126,0.128,2788.04,124.81
+at boundary,after wave 1,0.128,0.13,3922.26,148.036
+at boundary,after wave 1,0.13,0.132,5252.03,171.302
+at boundary,after wave 1,0.132,0.134,6777.35,194.594
+at boundary,after wave 1,0.134,0.136,7788.65,208.608
+at boundary,after wave 1,0.136,0.138,8274.74,215.019
+at boundary,after wave 1,0.138,0.14,7436.65,203.839
+at boundary,after wave 1,0.14,0.142,5447.58,174.462
+at boundary,after wave 1,0.142,0.144,3950.2,148.562
+at boundary,after wave 1,0.144,0.146,2419.29,116.263
+at boundary,after wave 1,0.146,0.148,1737.64,98.5325
+at boundary,after wave 1,0.148,0.15,1273.9,84.3658
+at boundary,after wave 1,0.15,0.152,642.535,59.9167
+at boundary,after wave 1,0.152,0.154,620.186,58.8655
+at boundary,after wave 1,0.154,0.156,296.125,40.6759
+at boundary,after wave 1,0.156,0.158,240.252,36.6381
+at boundary,after wave 1,0.158,0.16,178.792,31.6063
+at boundary,after wave 1,0.16,0.162,100.571,23.7048
+at boundary,after wave 1,0.162,0.164,117.333,25.6041
+at boundary,after wave 1,0.164,0.166,67.0472,19.3549
+at boundary,after wave 1,0.166,0.168,39.1109,14.7825
+at boundary,after wave 1,0.168,0.17,16.7618,9.67743
+at boundary,after wave 1,0.17,0.172,33.5236,13.6859
+at boundary,after wave 1,0.172,0.174,11.1745,7.90159
+at boundary,after wave 1,0.174,0.176,16.7618,9.67743
+at boundary,after wave 1,0.176,0.178,16.7618,9.67743
+at boundary,after wave 1,0.178,0.18,11.1745,7.90159
+at boundary,after wave 1,0.18,0.182,5.58726,5.58726
+at boundary,after wave 1,0.182,0.184,0,5.58726
+at boundary,after wave 1,0.184,0.186,5.58726,5.58726
+at boundary,after wave 1,0.186,0.188,0,5.58726
+at boundary,after wave 1,0.188,0.19,5.58726,5.58726

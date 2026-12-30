@@ -1,0 +1,13 @@
+criterion,series,bin,value,error
+T05-C,data,"crystals, 30-100 MeV",-0.82713,0.00130026
+T05-C,before,"crystals, 30-100 MeV",-0.168875,0.0020486
+T05-C,with fix,"crystals, 30-100 MeV",-0.440965,0.00187445
+T05-C,data,"crystals, 0.1-0.3 GeV",-0.511664,0.000595797
+T05-C,before,"crystals, 0.1-0.3 GeV",-0.155324,0.0014987
+T05-C,with fix,"crystals, 0.1-0.3 GeV",-0.480764,0.00154498
+T05-C,data,"crystals, 0.3-1 GeV",-0.283126,0.000539093
+T05-C,before,"crystals, 0.3-1 GeV",-0.11706,0.00176925
+T05-C,with fix,"crystals, 0.3-1 GeV",-0.324162,0.00144166
+T05-C,data,"crystals, above 1 GeV",-0.121611,0.000817011
+T05-C,before,"crystals, above 1 GeV",-0.0673726,0.00260203
+T05-C,with fix,"crystals, above 1 GeV",-0.129799,0.0022485

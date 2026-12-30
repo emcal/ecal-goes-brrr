@@ -1,0 +1,25 @@
+criterion,series,bin,value,error
+T01-G,data,"glass, 30-100 MeV",1.86768,0.00598945
+T01-G,before,"glass, 30-100 MeV",1.71674,0.00119841
+T01-G,with fix,"glass, 30-100 MeV",1.71294,0.00195937
+T01-G,data,"glass, 0.1-0.3 GeV",1.62527,0.00562263
+T01-G,before,"glass, 0.1-0.3 GeV",1.69824,0.00215689
+T01-G,with fix,"glass, 0.1-0.3 GeV",1.70131,0.00266848
+T01-G,data,"glass, 0.3-1 GeV",1.71025,0.00545988
+T01-G,before,"glass, 0.3-1 GeV",1.80336,0.00425285
+T01-G,with fix,"glass, 0.3-1 GeV",1.80528,0.00430991
+T01-G,data,"glass, above 1 GeV",1.51866,0.0058769
+T01-G,before,"glass, above 1 GeV",1.84124,0.00208122
+T01-G,with fix,"glass, above 1 GeV",1.84219,0.00248784
+T02-G,data,"glass, 30-100 MeV",1.21813,0.00190847
+T02-G,before,"glass, 30-100 MeV",0.448264,0.00143526
+T02-G,with fix,"glass, 30-100 MeV",0.983417,0.00336239
+T02-G,data,"glass, 0.1-0.3 GeV",0.740615,0.00141058
+T02-G,before,"glass, 0.1-0.3 GeV",0.454837,0.00193695
+T02-G,with fix,"glass, 0.1-0.3 GeV",0.639637,0.00412504
+T02-G,data,"glass, 0.3-1 GeV",0.594777,0.001587
+T02-G,before,"glass, 0.3-1 GeV",0.483926,0.00209208
+T02-G,with fix,"glass, 0.3-1 GeV",0.501357,0.00231009
+T02-G,data,"glass, above 1 GeV",0.454434,0.00126239
+T02-G,before,"glass, above 1 GeV",0.447549,0.00114588
+T02-G,with fix,"glass, above 1 GeV",0.470823,0.00133042

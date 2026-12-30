@@ -1,0 +1,7 @@
+criterion,series,bin,value,error
+E01,data,all,2.42227e-05,3.24628e-06
+E01,before,all,0,0.00529101
+E01,after wave 1,all,0,0.00440529
+E02,data,all,1.16281,0.000737396
+E02,before,all,1.57143,0.0534728
+E02,after wave 1,all,1.84581,0.100961

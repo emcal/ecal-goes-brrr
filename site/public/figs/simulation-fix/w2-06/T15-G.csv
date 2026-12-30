@@ -1,0 +1,445 @@
+panel,series,x_low,x_high,y,error
+"inner, 0.5-1 GeV",data,-3,-2.84,1,1
+"inner, 0.5-1 GeV",data,-2.84,-2.68,2,1.41421
+"inner, 0.5-1 GeV",data,-2.68,-2.52,3,1.73205
+"inner, 0.5-1 GeV",data,-2.52,-2.36,1,1
+"inner, 0.5-1 GeV",data,-2.36,-2.2,7,3
+"inner, 0.5-1 GeV",data,-2.2,-2.04,4,2
+"inner, 0.5-1 GeV",data,-2.04,-1.88,6,3.4641
+"inner, 0.5-1 GeV",data,-1.88,-1.72,18,4.69042
+"inner, 0.5-1 GeV",data,-1.72,-1.56,34,6.32456
+"inner, 0.5-1 GeV",data,-1.56,-1.4,55,7.68115
+"inner, 0.5-1 GeV",data,-1.4,-1.24,108,10.8628
+"inner, 0.5-1 GeV",data,-1.24,-1.08,230,15.2971
+"inner, 0.5-1 GeV",data,-1.08,-0.92,376,19.6469
+"inner, 0.5-1 GeV",data,-0.92,-0.76,658,26
+"inner, 0.5-1 GeV",data,-0.76,-0.6,984,31.8119
+"inner, 0.5-1 GeV",data,-0.6,-0.44,1424,38.0789
+"inner, 0.5-1 GeV",data,-0.44,-0.28,1874,43.6807
+"inner, 0.5-1 GeV",data,-0.28,-0.12,2421,49.7695
+"inner, 0.5-1 GeV",data,-0.12,0.04,2672,52.2877
+"inner, 0.5-1 GeV",data,0.04,0.2,2402,49.7795
+"inner, 0.5-1 GeV",data,0.2,0.36,1719,41.9881
+"inner, 0.5-1 GeV",data,0.36,0.52,884,30.0998
+"inner, 0.5-1 GeV",data,0.52,0.68,386,20.0998
+"inner, 0.5-1 GeV",data,0.68,0.84,131,11.7047
+"inner, 0.5-1 GeV",data,0.84,1,36,6
+"inner, 0.5-1 GeV",data,1,1.16,40,6.48074
+"inner, 0.5-1 GeV",data,1.16,1.32,31,5.74456
+"inner, 0.5-1 GeV",data,1.32,1.48,28,5.2915
+"inner, 0.5-1 GeV",data,1.48,1.64,24,4.89898
+"inner, 0.5-1 GeV",data,1.64,1.8,13,3.60555
+"inner, 0.5-1 GeV",data,1.8,1.96,7,2.64575
+"inner, 0.5-1 GeV",data,1.96,2.12,4,2
+"inner, 0.5-1 GeV",data,2.12,2.28,1,1
+"inner, 0.5-1 GeV",data,2.28,2.44,0,1
+"inner, 0.5-1 GeV",data,2.44,2.6,0,1
+"inner, 0.5-1 GeV",data,2.6,2.76,0,1
+"inner, 0.5-1 GeV",data,2.76,2.92,1,1
+"inner, 0.5-1 GeV",before,-3,-2.84,0,5.80504
+"inner, 0.5-1 GeV",before,-2.84,-2.68,0,5.80504
+"inner, 0.5-1 GeV",before,-2.68,-2.52,0,5.80504
+"inner, 0.5-1 GeV",before,-2.52,-2.36,0,5.80504
+"inner, 0.5-1 GeV",before,-2.36,-2.2,0,5.80504
+"inner, 0.5-1 GeV",before,-2.2,-2.04,0,5.80504
+"inner, 0.5-1 GeV",before,-2.04,-1.88,0,5.80504
+"inner, 0.5-1 GeV",before,-1.88,-1.72,0,5.80504
+"inner, 0.5-1 GeV",before,-1.72,-1.56,0,5.80504
+"inner, 0.5-1 GeV",before,-1.56,-1.4,0,5.80504
+"inner, 0.5-1 GeV",before,-1.4,-1.24,0,5.80504
+"inner, 0.5-1 GeV",before,-1.24,-1.08,23.2202,11.6101
+"inner, 0.5-1 GeV",before,-1.08,-0.92,58.0504,18.3571
+"inner, 0.5-1 GeV",before,-0.92,-0.76,208.981,35.7847
+"inner, 0.5-1 GeV",before,-0.76,-0.6,557.284,57.467
+"inner, 0.5-1 GeV",before,-0.6,-0.44,1195.84,83.7215
+"inner, 0.5-1 GeV",before,-0.44,-0.28,2281.38,115.956
+"inner, 0.5-1 GeV",before,-0.28,-0.12,3256.63,137.74
+"inner, 0.5-1 GeV",before,-0.12,0.04,3274.04,138.106
+"inner, 0.5-1 GeV",before,0.04,0.2,2861.88,129.154
+"inner, 0.5-1 GeV",before,0.2,0.36,1758.93,101.381
+"inner, 0.5-1 GeV",before,0.36,0.52,743.045,65.6765
+"inner, 0.5-1 GeV",before,0.52,0.68,249.617,38.9414
+"inner, 0.5-1 GeV",before,0.68,0.84,92.8806,23.2202
+"inner, 0.5-1 GeV",before,0.84,1,17.4151,10.0546
+"inner, 0.5-1 GeV",before,1,1.16,5.80504,5.80504
+"inner, 0.5-1 GeV",before,1.16,1.32,0,5.80504
+"inner, 0.5-1 GeV",before,1.32,1.48,0,5.80504
+"inner, 0.5-1 GeV",before,1.48,1.64,0,5.80504
+"inner, 0.5-1 GeV",before,1.64,1.8,0,5.80504
+"inner, 0.5-1 GeV",before,1.8,1.96,0,5.80504
+"inner, 0.5-1 GeV",before,1.96,2.12,0,5.80504
+"inner, 0.5-1 GeV",before,2.12,2.28,0,5.80504
+"inner, 0.5-1 GeV",before,2.28,2.44,0,5.80504
+"inner, 0.5-1 GeV",before,2.44,2.6,0,5.80504
+"inner, 0.5-1 GeV",before,2.6,2.76,0,5.80504
+"inner, 0.5-1 GeV",before,2.76,2.92,0,5.80504
+"inner, 0.5-1 GeV",data,-3,-2.84,1,1
+"inner, 0.5-1 GeV",data,-2.84,-2.68,2,1.41421
+"inner, 0.5-1 GeV",data,-2.68,-2.52,3,1.73205
+"inner, 0.5-1 GeV",data,-2.52,-2.36,1,1
+"inner, 0.5-1 GeV",data,-2.36,-2.2,7,3
+"inner, 0.5-1 GeV",data,-2.2,-2.04,4,2
+"inner, 0.5-1 GeV",data,-2.04,-1.88,6,3.4641
+"inner, 0.5-1 GeV",data,-1.88,-1.72,18,4.69042
+"inner, 0.5-1 GeV",data,-1.72,-1.56,34,6.32456
+"inner, 0.5-1 GeV",data,-1.56,-1.4,55,7.68115
+"inner, 0.5-1 GeV",data,-1.4,-1.24,108,10.8628
+"inner, 0.5-1 GeV",data,-1.24,-1.08,230,15.2971
+"inner, 0.5-1 GeV",data,-1.08,-0.92,376,19.6469
+"inner, 0.5-1 GeV",data,-0.92,-0.76,658,26
+"inner, 0.5-1 GeV",data,-0.76,-0.6,984,31.8119
+"inner, 0.5-1 GeV",data,-0.6,-0.44,1424,38.0789
+"inner, 0.5-1 GeV",data,-0.44,-0.28,1874,43.6807
+"inner, 0.5-1 GeV",data,-0.28,-0.12,2421,49.7695
+"inner, 0.5-1 GeV",data,-0.12,0.04,2672,52.2877
+"inner, 0.5-1 GeV",data,0.04,0.2,2402,49.7795
+"inner, 0.5-1 GeV",data,0.2,0.36,1719,41.9881
+"inner, 0.5-1 GeV",data,0.36,0.52,884,30.0998
+"inner, 0.5-1 GeV",data,0.52,0.68,386,20.0998
+"inner, 0.5-1 GeV",data,0.68,0.84,131,11.7047
+"inner, 0.5-1 GeV",data,0.84,1,36,6
+"inner, 0.5-1 GeV",data,1,1.16,40,6.48074
+"inner, 0.5-1 GeV",data,1.16,1.32,31,5.74456
+"inner, 0.5-1 GeV",data,1.32,1.48,28,5.2915
+"inner, 0.5-1 GeV",data,1.48,1.64,24,4.89898
+"inner, 0.5-1 GeV",data,1.64,1.8,13,3.60555
+"inner, 0.5-1 GeV",data,1.8,1.96,7,2.64575
+"inner, 0.5-1 GeV",data,1.96,2.12,4,2
+"inner, 0.5-1 GeV",data,2.12,2.28,1,1
+"inner, 0.5-1 GeV",data,2.28,2.44,0,1
+"inner, 0.5-1 GeV",data,2.44,2.6,0,1
+"inner, 0.5-1 GeV",data,2.6,2.76,0,1
+"inner, 0.5-1 GeV",data,2.76,2.92,1,1
+"inner, 0.5-1 GeV",with fix,-3,-2.84,0,5.80504
+"inner, 0.5-1 GeV",with fix,-2.84,-2.68,0,5.80504
+"inner, 0.5-1 GeV",with fix,-2.68,-2.52,0,5.80504
+"inner, 0.5-1 GeV",with fix,-2.52,-2.36,0,5.80504
+"inner, 0.5-1 GeV",with fix,-2.36,-2.2,0,5.80504
+"inner, 0.5-1 GeV",with fix,-2.2,-2.04,0,5.80504
+"inner, 0.5-1 GeV",with fix,-2.04,-1.88,0,5.80504
+"inner, 0.5-1 GeV",with fix,-1.88,-1.72,0,5.80504
+"inner, 0.5-1 GeV",with fix,-1.72,-1.56,0,5.80504
+"inner, 0.5-1 GeV",with fix,-1.56,-1.4,0,5.80504
+"inner, 0.5-1 GeV",with fix,-1.4,-1.24,5.80504,5.80504
+"inner, 0.5-1 GeV",with fix,-1.24,-1.08,23.2202,11.6101
+"inner, 0.5-1 GeV",with fix,-1.08,-0.92,179.956,33.3474
+"inner, 0.5-1 GeV",with fix,-0.92,-0.76,278.642,40.2185
+"inner, 0.5-1 GeV",with fix,-0.76,-0.6,719.825,65.1614
+"inner, 0.5-1 GeV",with fix,-0.6,-0.44,1387.4,91.2334
+"inner, 0.5-1 GeV",with fix,-0.44,-0.28,2002.74,108.136
+"inner, 0.5-1 GeV",with fix,-0.28,-0.12,3186.97,136.264
+"inner, 0.5-1 GeV",with fix,-0.12,0.04,2705.15,125.314
+"inner, 0.5-1 GeV",with fix,0.04,0.2,2652.9,124.098
+"inner, 0.5-1 GeV",with fix,0.2,0.36,1875.03,104.973
+"inner, 0.5-1 GeV",with fix,0.36,0.52,963.637,74.7927
+"inner, 0.5-1 GeV",with fix,0.52,0.68,394.743,48.5685
+"inner, 0.5-1 GeV",with fix,0.68,0.84,162.541,30.7174
+"inner, 0.5-1 GeV",with fix,0.84,1,29.0252,12.9805
+"inner, 0.5-1 GeV",with fix,1,1.16,5.80504,5.80504
+"inner, 0.5-1 GeV",with fix,1.16,1.32,11.6101,8.20957
+"inner, 0.5-1 GeV",with fix,1.32,1.48,0,5.80504
+"inner, 0.5-1 GeV",with fix,1.48,1.64,0,5.80504
+"inner, 0.5-1 GeV",with fix,1.64,1.8,0,5.80504
+"inner, 0.5-1 GeV",with fix,1.8,1.96,0,5.80504
+"inner, 0.5-1 GeV",with fix,1.96,2.12,0,5.80504
+"inner, 0.5-1 GeV",with fix,2.12,2.28,0,5.80504
+"inner, 0.5-1 GeV",with fix,2.28,2.44,0,5.80504
+"inner, 0.5-1 GeV",with fix,2.44,2.6,0,5.80504
+"inner, 0.5-1 GeV",with fix,2.6,2.76,0,5.80504
+"inner, 0.5-1 GeV",with fix,2.76,2.92,0,5.80504
+"inner, 2-4 GeV",data,-3,-2.84,4,2
+"inner, 2-4 GeV",data,-2.84,-2.68,2,1.41421
+"inner, 2-4 GeV",data,-2.68,-2.52,5,2.23607
+"inner, 2-4 GeV",data,-2.52,-2.36,5,2.23607
+"inner, 2-4 GeV",data,-2.36,-2.2,5,2.23607
+"inner, 2-4 GeV",data,-2.2,-2.04,3,2.23607
+"inner, 2-4 GeV",data,-2.04,-1.88,10,3.16228
+"inner, 2-4 GeV",data,-1.88,-1.72,13,4.12311
+"inner, 2-4 GeV",data,-1.72,-1.56,34,5.83095
+"inner, 2-4 GeV",data,-1.56,-1.4,39,7.4162
+"inner, 2-4 GeV",data,-1.4,-1.24,72,9.16515
+"inner, 2-4 GeV",data,-1.24,-1.08,106,10.8628
+"inner, 2-4 GeV",data,-1.08,-0.92,236,16
+"inner, 2-4 GeV",data,-0.92,-0.76,508,22.5832
+"inner, 2-4 GeV",data,-0.76,-0.6,1064,32.7414
+"inner, 2-4 GeV",data,-0.6,-0.44,2042,45.3652
+"inner, 2-4 GeV",data,-0.44,-0.28,3908,62.6897
+"inner, 2-4 GeV",data,-0.28,-0.12,6621,81.6395
+"inner, 2-4 GeV",data,-0.12,0.04,8898,94.6784
+"inner, 2-4 GeV",data,0.04,0.2,7698,88.0341
+"inner, 2-4 GeV",data,0.2,0.36,3748,61.5305
+"inner, 2-4 GeV",data,0.36,0.52,932,30.5941
+"inner, 2-4 GeV",data,0.52,0.68,133,11.619
+"inner, 2-4 GeV",data,0.68,0.84,22,4.69042
+"inner, 2-4 GeV",data,0.84,1,39,6.245
+"inner, 2-4 GeV",data,1,1.16,55,7.4162
+"inner, 2-4 GeV",data,1.16,1.32,88,9.38083
+"inner, 2-4 GeV",data,1.32,1.48,90,9.48683
+"inner, 2-4 GeV",data,1.48,1.64,57,7.54983
+"inner, 2-4 GeV",data,1.64,1.8,13,3.60555
+"inner, 2-4 GeV",data,1.8,1.96,2,1.41421
+"inner, 2-4 GeV",data,1.96,2.12,0,1
+"inner, 2-4 GeV",data,2.12,2.28,0,1
+"inner, 2-4 GeV",data,2.28,2.44,0,1
+"inner, 2-4 GeV",data,2.44,2.6,0,1
+"inner, 2-4 GeV",data,2.6,2.76,0,1
+"inner, 2-4 GeV",data,2.76,2.92,0,1
+"inner, 2-4 GeV",before,-3,-2.84,0,5.54909
+"inner, 2-4 GeV",before,-2.84,-2.68,0,5.54909
+"inner, 2-4 GeV",before,-2.68,-2.52,0,5.54909
+"inner, 2-4 GeV",before,-2.52,-2.36,0,5.54909
+"inner, 2-4 GeV",before,-2.36,-2.2,0,5.54909
+"inner, 2-4 GeV",before,-2.2,-2.04,0,5.54909
+"inner, 2-4 GeV",before,-2.04,-1.88,0,5.54909
+"inner, 2-4 GeV",before,-1.88,-1.72,0,5.54909
+"inner, 2-4 GeV",before,-1.72,-1.56,0,5.54909
+"inner, 2-4 GeV",before,-1.56,-1.4,0,5.54909
+"inner, 2-4 GeV",before,-1.4,-1.24,0,5.54909
+"inner, 2-4 GeV",before,-1.24,-1.08,11.0982,7.8476
+"inner, 2-4 GeV",before,-1.08,-0.92,55.4909,17.5478
+"inner, 2-4 GeV",before,-0.92,-0.76,321.847,42.2606
+"inner, 2-4 GeV",before,-0.76,-0.6,804.619,66.8199
+"inner, 2-4 GeV",before,-0.6,-0.44,2153.05,109.586
+"inner, 2-4 GeV",before,-0.44,-0.28,4594.65,159.868
+"inner, 2-4 GeV",before,-0.28,-0.12,7186.08,199.69
+"inner, 2-4 GeV",before,-0.12,0.04,8251.5,213.982
+"inner, 2-4 GeV",before,0.04,0.2,6731.05,193.265
+"inner, 2-4 GeV",before,0.2,0.36,3950.96,148.068
+"inner, 2-4 GeV",before,0.36,0.52,1670.28,96.5925
+"inner, 2-4 GeV",before,0.52,0.68,521.615,53.8005
+"inner, 2-4 GeV",before,0.68,0.84,166.473,30.3936
+"inner, 2-4 GeV",before,0.84,1,27.7455,12.4082
+"inner, 2-4 GeV",before,1,1.16,5.54909,5.54909
+"inner, 2-4 GeV",before,1.16,1.32,0,5.54909
+"inner, 2-4 GeV",before,1.32,1.48,0,5.54909
+"inner, 2-4 GeV",before,1.48,1.64,0,5.54909
+"inner, 2-4 GeV",before,1.64,1.8,0,5.54909
+"inner, 2-4 GeV",before,1.8,1.96,0,5.54909
+"inner, 2-4 GeV",before,1.96,2.12,0,5.54909
+"inner, 2-4 GeV",before,2.12,2.28,0,5.54909
+"inner, 2-4 GeV",before,2.28,2.44,0,5.54909
+"inner, 2-4 GeV",before,2.44,2.6,0,5.54909
+"inner, 2-4 GeV",before,2.6,2.76,0,5.54909
+"inner, 2-4 GeV",before,2.76,2.92,0,5.54909
+"inner, 2-4 GeV",data,-3,-2.84,4,2
+"inner, 2-4 GeV",data,-2.84,-2.68,2,1.41421
+"inner, 2-4 GeV",data,-2.68,-2.52,5,2.23607
+"inner, 2-4 GeV",data,-2.52,-2.36,5,2.23607
+"inner, 2-4 GeV",data,-2.36,-2.2,5,2.23607
+"inner, 2-4 GeV",data,-2.2,-2.04,3,2.23607
+"inner, 2-4 GeV",data,-2.04,-1.88,10,3.16228
+"inner, 2-4 GeV",data,-1.88,-1.72,13,4.12311
+"inner, 2-4 GeV",data,-1.72,-1.56,34,5.83095
+"inner, 2-4 GeV",data,-1.56,-1.4,39,7.4162
+"inner, 2-4 GeV",data,-1.4,-1.24,72,9.16515
+"inner, 2-4 GeV",data,-1.24,-1.08,106,10.8628
+"inner, 2-4 GeV",data,-1.08,-0.92,236,16
+"inner, 2-4 GeV",data,-0.92,-0.76,508,22.5832
+"inner, 2-4 GeV",data,-0.76,-0.6,1064,32.7414
+"inner, 2-4 GeV",data,-0.6,-0.44,2042,45.3652
+"inner, 2-4 GeV",data,-0.44,-0.28,3908,62.6897
+"inner, 2-4 GeV",data,-0.28,-0.12,6621,81.6395
+"inner, 2-4 GeV",data,-0.12,0.04,8898,94.6784
+"inner, 2-4 GeV",data,0.04,0.2,7698,88.0341
+"inner, 2-4 GeV",data,0.2,0.36,3748,61.5305
+"inner, 2-4 GeV",data,0.36,0.52,932,30.5941
+"inner, 2-4 GeV",data,0.52,0.68,133,11.619
+"inner, 2-4 GeV",data,0.68,0.84,22,4.69042
+"inner, 2-4 GeV",data,0.84,1,39,6.245
+"inner, 2-4 GeV",data,1,1.16,55,7.4162
+"inner, 2-4 GeV",data,1.16,1.32,88,9.38083
+"inner, 2-4 GeV",data,1.32,1.48,90,9.48683
+"inner, 2-4 GeV",data,1.48,1.64,57,7.54983
+"inner, 2-4 GeV",data,1.64,1.8,13,3.60555
+"inner, 2-4 GeV",data,1.8,1.96,2,1.41421
+"inner, 2-4 GeV",data,1.96,2.12,0,1
+"inner, 2-4 GeV",data,2.12,2.28,0,1
+"inner, 2-4 GeV",data,2.28,2.44,0,1
+"inner, 2-4 GeV",data,2.44,2.6,0,1
+"inner, 2-4 GeV",data,2.6,2.76,0,1
+"inner, 2-4 GeV",data,2.76,2.92,0,1
+"inner, 2-4 GeV",with fix,-3,-2.84,0,5.54909
+"inner, 2-4 GeV",with fix,-2.84,-2.68,0,5.54909
+"inner, 2-4 GeV",with fix,-2.68,-2.52,0,5.54909
+"inner, 2-4 GeV",with fix,-2.52,-2.36,0,5.54909
+"inner, 2-4 GeV",with fix,-2.36,-2.2,0,5.54909
+"inner, 2-4 GeV",with fix,-2.2,-2.04,0,5.54909
+"inner, 2-4 GeV",with fix,-2.04,-1.88,0,5.54909
+"inner, 2-4 GeV",with fix,-1.88,-1.72,0,5.54909
+"inner, 2-4 GeV",with fix,-1.72,-1.56,0,5.54909
+"inner, 2-4 GeV",with fix,-1.56,-1.4,0,5.54909
+"inner, 2-4 GeV",with fix,-1.4,-1.24,5.54909,5.54909
+"inner, 2-4 GeV",with fix,-1.24,-1.08,5.54909,5.54909
+"inner, 2-4 GeV",with fix,-1.08,-0.92,116.531,25.4291
+"inner, 2-4 GeV",with fix,-0.92,-0.76,360.691,44.7382
+"inner, 2-4 GeV",with fix,-0.76,-0.6,893.404,70.4101
+"inner, 2-4 GeV",with fix,-0.6,-0.44,2358.37,114.666
+"inner, 2-4 GeV",with fix,-0.44,-0.28,4561.36,159.289
+"inner, 2-4 GeV",with fix,-0.28,-0.12,7152.78,199.227
+"inner, 2-4 GeV",with fix,-0.12,0.04,7685.5,206.513
+"inner, 2-4 GeV",with fix,0.04,0.2,6503.54,189.97
+"inner, 2-4 GeV",with fix,0.2,0.36,4050.84,149.928
+"inner, 2-4 GeV",with fix,0.36,0.52,1831.2,101.109
+"inner, 2-4 GeV",with fix,0.52,0.68,632.597,59.2481
+"inner, 2-4 GeV",with fix,0.68,0.84,216.415,34.6541
+"inner, 2-4 GeV",with fix,0.84,1,66.5891,19.2226
+"inner, 2-4 GeV",with fix,1,1.16,11.0982,7.8476
+"inner, 2-4 GeV",with fix,1.16,1.32,0,5.54909
+"inner, 2-4 GeV",with fix,1.32,1.48,0,5.54909
+"inner, 2-4 GeV",with fix,1.48,1.64,0,5.54909
+"inner, 2-4 GeV",with fix,1.64,1.8,0,5.54909
+"inner, 2-4 GeV",with fix,1.8,1.96,0,5.54909
+"inner, 2-4 GeV",with fix,1.96,2.12,0,5.54909
+"inner, 2-4 GeV",with fix,2.12,2.28,0,5.54909
+"inner, 2-4 GeV",with fix,2.28,2.44,0,5.54909
+"inner, 2-4 GeV",with fix,2.44,2.6,0,5.54909
+"inner, 2-4 GeV",with fix,2.6,2.76,0,5.54909
+"inner, 2-4 GeV",with fix,2.76,2.92,0,5.54909
+"inner, above 4 GeV",data,-3,-2.84,3,1.73205
+"inner, above 4 GeV",data,-2.84,-2.68,8,2.82843
+"inner, above 4 GeV",data,-2.68,-2.52,5,2.23607
+"inner, above 4 GeV",data,-2.52,-2.36,5,2.23607
+"inner, above 4 GeV",data,-2.36,-2.2,4,2.82843
+"inner, above 4 GeV",data,-2.2,-2.04,10,3.4641
+"inner, above 4 GeV",data,-2.04,-1.88,22,4.69042
+"inner, above 4 GeV",data,-1.88,-1.72,28,5.65685
+"inner, above 4 GeV",data,-1.72,-1.56,50,7.07107
+"inner, above 4 GeV",data,-1.56,-1.4,73,9
+"inner, above 4 GeV",data,-1.4,-1.24,137,11.7898
+"inner, above 4 GeV",data,-1.24,-1.08,207,14.5945
+"inner, above 4 GeV",data,-1.08,-0.92,436,21.1187
+"inner, above 4 GeV",data,-0.92,-0.76,806,28.7054
+"inner, above 4 GeV",data,-0.76,-0.6,1660,40.8901
+"inner, above 4 GeV",data,-0.6,-0.44,3234,57.1489
+"inner, above 4 GeV",data,-0.44,-0.28,6208,79.1707
+"inner, above 4 GeV",data,-0.28,-0.12,10111,101.089
+"inner, above 4 GeV",data,-0.12,0.04,13073,114.817
+"inner, above 4 GeV",data,0.04,0.2,10634,103.74
+"inner, above 4 GeV",data,0.2,0.36,4892,70.2994
+"inner, above 4 GeV",data,0.36,0.52,1041,32.6037
+"inner, above 4 GeV",data,0.52,0.68,135,11.619
+"inner, above 4 GeV",data,0.68,0.84,35,5.91608
+"inner, above 4 GeV",data,0.84,1,49,7
+"inner, above 4 GeV",data,1,1.16,84,9.16515
+"inner, above 4 GeV",data,1.16,1.32,132,11.5758
+"inner, above 4 GeV",data,1.32,1.48,124,11.3137
+"inner, above 4 GeV",data,1.48,1.64,67,8.42615
+"inner, above 4 GeV",data,1.64,1.8,23,4.79583
+"inner, above 4 GeV",data,1.8,1.96,1,1
+"inner, above 4 GeV",data,1.96,2.12,0,1
+"inner, above 4 GeV",data,2.12,2.28,2,1.41421
+"inner, above 4 GeV",data,2.28,2.44,3,1.73205
+"inner, above 4 GeV",data,2.44,2.6,0,1
+"inner, above 4 GeV",data,2.6,2.76,1,1
+"inner, above 4 GeV",data,2.76,2.92,4,2
+"inner, above 4 GeV",before,-3,-2.84,0,5.69276
+"inner, above 4 GeV",before,-2.84,-2.68,0,5.69276
+"inner, above 4 GeV",before,-2.68,-2.52,0,5.69276
+"inner, above 4 GeV",before,-2.52,-2.36,0,5.69276
+"inner, above 4 GeV",before,-2.36,-2.2,0,5.69276
+"inner, above 4 GeV",before,-2.2,-2.04,0,5.69276
+"inner, above 4 GeV",before,-2.04,-1.88,0,5.69276
+"inner, above 4 GeV",before,-1.88,-1.72,0,5.69276
+"inner, above 4 GeV",before,-1.72,-1.56,0,5.69276
+"inner, above 4 GeV",before,-1.56,-1.4,0,5.69276
+"inner, above 4 GeV",before,-1.4,-1.24,5.69276,5.69276
+"inner, above 4 GeV",before,-1.24,-1.08,11.3855,8.05078
+"inner, above 4 GeV",before,-1.08,-0.92,119.548,26.0875
+"inner, above 4 GeV",before,-0.92,-0.76,296.023,41.0511
+"inner, above 4 GeV",before,-0.76,-0.6,967.769,75.0927
+"inner, above 4 GeV",before,-0.6,-0.44,3068.4,132.655
+"inner, above 4 GeV",before,-0.44,-0.28,6484.05,192.462
+"inner, above 4 GeV",before,-0.28,-0.12,10486.1,244.855
+"inner, above 4 GeV",before,-0.12,0.04,12045.9,262.361
+"inner, above 4 GeV",before,0.04,0.2,9808.62,236.575
+"inner, above 4 GeV",before,0.2,0.36,6142.49,187.516
+"inner, above 4 GeV",before,0.36,0.52,2834.99,127.039
+"inner, above 4 GeV",before,0.52,0.68,768.523,66.1439
+"inner, above 4 GeV",before,0.68,0.84,204.939,34.1566
+"inner, above 4 GeV",before,0.84,1,56.9276,18.0021
+"inner, above 4 GeV",before,1,1.16,5.69276,5.69276
+"inner, above 4 GeV",before,1.16,1.32,0,5.69276
+"inner, above 4 GeV",before,1.32,1.48,0,5.69276
+"inner, above 4 GeV",before,1.48,1.64,0,5.69276
+"inner, above 4 GeV",before,1.64,1.8,0,5.69276
+"inner, above 4 GeV",before,1.8,1.96,0,5.69276
+"inner, above 4 GeV",before,1.96,2.12,0,5.69276
+"inner, above 4 GeV",before,2.12,2.28,0,5.69276
+"inner, above 4 GeV",before,2.28,2.44,0,5.69276
+"inner, above 4 GeV",before,2.44,2.6,0,5.69276
+"inner, above 4 GeV",before,2.6,2.76,0,5.69276
+"inner, above 4 GeV",before,2.76,2.92,0,5.69276
+"inner, above 4 GeV",data,-3,-2.84,3,1.73205
+"inner, above 4 GeV",data,-2.84,-2.68,8,2.82843
+"inner, above 4 GeV",data,-2.68,-2.52,5,2.23607
+"inner, above 4 GeV",data,-2.52,-2.36,5,2.23607
+"inner, above 4 GeV",data,-2.36,-2.2,4,2.82843
+"inner, above 4 GeV",data,-2.2,-2.04,10,3.4641
+"inner, above 4 GeV",data,-2.04,-1.88,22,4.69042
+"inner, above 4 GeV",data,-1.88,-1.72,28,5.65685
+"inner, above 4 GeV",data,-1.72,-1.56,50,7.07107
+"inner, above 4 GeV",data,-1.56,-1.4,73,9
+"inner, above 4 GeV",data,-1.4,-1.24,137,11.7898
+"inner, above 4 GeV",data,-1.24,-1.08,207,14.5945
+"inner, above 4 GeV",data,-1.08,-0.92,436,21.1187
+"inner, above 4 GeV",data,-0.92,-0.76,806,28.7054
+"inner, above 4 GeV",data,-0.76,-0.6,1660,40.8901
+"inner, above 4 GeV",data,-0.6,-0.44,3234,57.1489
+"inner, above 4 GeV",data,-0.44,-0.28,6208,79.1707
+"inner, above 4 GeV",data,-0.28,-0.12,10111,101.089
+"inner, above 4 GeV",data,-0.12,0.04,13073,114.817
+"inner, above 4 GeV",data,0.04,0.2,10634,103.74
+"inner, above 4 GeV",data,0.2,0.36,4892,70.2994
+"inner, above 4 GeV",data,0.36,0.52,1041,32.6037
+"inner, above 4 GeV",data,0.52,0.68,135,11.619
+"inner, above 4 GeV",data,0.68,0.84,35,5.91608
+"inner, above 4 GeV",data,0.84,1,49,7
+"inner, above 4 GeV",data,1,1.16,84,9.16515
+"inner, above 4 GeV",data,1.16,1.32,132,11.5758
+"inner, above 4 GeV",data,1.32,1.48,124,11.3137
+"inner, above 4 GeV",data,1.48,1.64,67,8.42615
+"inner, above 4 GeV",data,1.64,1.8,23,4.79583
+"inner, above 4 GeV",data,1.8,1.96,1,1
+"inner, above 4 GeV",data,1.96,2.12,0,1
+"inner, above 4 GeV",data,2.12,2.28,2,1.41421
+"inner, above 4 GeV",data,2.28,2.44,3,1.73205
+"inner, above 4 GeV",data,2.44,2.6,0,1
+"inner, above 4 GeV",data,2.6,2.76,1,1
+"inner, above 4 GeV",data,2.76,2.92,4,2
+"inner, above 4 GeV",with fix,-3,-2.84,0,5.69276
+"inner, above 4 GeV",with fix,-2.84,-2.68,0,5.69276
+"inner, above 4 GeV",with fix,-2.68,-2.52,0,5.69276
+"inner, above 4 GeV",with fix,-2.52,-2.36,0,5.69276
+"inner, above 4 GeV",with fix,-2.36,-2.2,0,5.69276
+"inner, above 4 GeV",with fix,-2.2,-2.04,0,5.69276
+"inner, above 4 GeV",with fix,-2.04,-1.88,0,5.69276
+"inner, above 4 GeV",with fix,-1.88,-1.72,0,5.69276
+"inner, above 4 GeV",with fix,-1.72,-1.56,0,5.69276
+"inner, above 4 GeV",with fix,-1.56,-1.4,5.69276,5.69276
+"inner, above 4 GeV",with fix,-1.4,-1.24,5.69276,5.69276
+"inner, above 4 GeV",with fix,-1.24,-1.08,34.1566,13.9444
+"inner, above 4 GeV",with fix,-1.08,-0.92,130.933,27.3015
+"inner, above 4 GeV",with fix,-0.92,-0.76,466.806,51.5501
+"inner, above 4 GeV",with fix,-0.76,-0.6,1269.49,85.7701
+"inner, above 4 GeV",with fix,-0.6,-0.44,3432.73,140.255
+"inner, above 4 GeV",with fix,-0.44,-0.28,6518.21,193.135
+"inner, above 4 GeV",with fix,-0.28,-0.12,10047.7,239.57
+"inner, above 4 GeV",with fix,-0.12,0.04,11100.9,251.772
+"inner, above 4 GeV",with fix,0.04,0.2,9341.82,231.031
+"inner, above 4 GeV",with fix,0.2,0.36,6193.72,188.292
+"inner, above 4 GeV",with fix,0.36,0.52,3239.18,135.793
+"inner, above 4 GeV",with fix,0.52,0.68,1081.62,78.4693
+"inner, above 4 GeV",with fix,0.68,0.84,296.023,41.0511
+"inner, above 4 GeV",with fix,0.84,1,119.548,26.0875
+"inner, above 4 GeV",with fix,1,1.16,22.771,11.3855
+"inner, above 4 GeV",with fix,1.16,1.32,0,5.69276
+"inner, above 4 GeV",with fix,1.32,1.48,0,5.69276
+"inner, above 4 GeV",with fix,1.48,1.64,0,5.69276
+"inner, above 4 GeV",with fix,1.64,1.8,0,5.69276
+"inner, above 4 GeV",with fix,1.8,1.96,0,5.69276
+"inner, above 4 GeV",with fix,1.96,2.12,0,5.69276
+"inner, above 4 GeV",with fix,2.12,2.28,0,5.69276
+"inner, above 4 GeV",with fix,2.28,2.44,0,5.69276
+"inner, above 4 GeV",with fix,2.44,2.6,0,5.69276
+"inner, above 4 GeV",with fix,2.6,2.76,0,5.69276
+"inner, above 4 GeV",with fix,2.76,2.92,0,5.69276

@@ -1,0 +1,121 @@
+panel,series,x_low,x_high,y,error
+"crystals, above 1 GeV",data,-3,-2.9,5,2.23607
+"crystals, above 1 GeV",data,-2.9,-2.8,4,2
+"crystals, above 1 GeV",data,-2.8,-2.7,3,1.73205
+"crystals, above 1 GeV",data,-2.7,-2.6,4,2.44949
+"crystals, above 1 GeV",data,-2.6,-2.5,4,2.82843
+"crystals, above 1 GeV",data,-2.5,-2.4,2,1.41421
+"crystals, above 1 GeV",data,-2.4,-2.3,8,3.16228
+"crystals, above 1 GeV",data,-2.3,-2.2,4,2
+"crystals, above 1 GeV",data,-2.2,-2.1,12,3.74166
+"crystals, above 1 GeV",data,-2.1,-2,10,3.4641
+"crystals, above 1 GeV",data,-2,-1.9,13,3.60555
+"crystals, above 1 GeV",data,-1.9,-1.8,12,3.4641
+"crystals, above 1 GeV",data,-1.8,-1.7,17,5
+"crystals, above 1 GeV",data,-1.7,-1.6,41,6.85565
+"crystals, above 1 GeV",data,-1.6,-1.5,61,7.93725
+"crystals, above 1 GeV",data,-1.5,-1.4,89,9.64365
+"crystals, above 1 GeV",data,-1.4,-1.3,128,11.4891
+"crystals, above 1 GeV",data,-1.3,-1.2,151,12.3693
+"crystals, above 1 GeV",data,-1.2,-1.1,143,12.0416
+"crystals, above 1 GeV",data,-1.1,-1,110,10.583
+"crystals, above 1 GeV",data,-1,-0.9,103,10.1489
+"crystals, above 1 GeV",data,-0.9,-0.8,156,12.5698
+"crystals, above 1 GeV",data,-0.8,-0.7,242,15.6205
+"crystals, above 1 GeV",data,-0.7,-0.6,373,19.4165
+"crystals, above 1 GeV",data,-0.6,-0.5,934,30.8545
+"crystals, above 1 GeV",data,-0.5,-0.4,2600,51.1664
+"crystals, above 1 GeV",data,-0.4,-0.3,7010,84.1071
+"crystals, above 1 GeV",data,-0.3,-0.2,17744,133.724
+"crystals, above 1 GeV",data,-0.2,-0.1,40952,203.081
+"crystals, above 1 GeV",data,-0.1,0,68001,261.853
+"crystals, above 1 GeV",data,0,0.1,76891,278.649
+"crystals, above 1 GeV",data,0.1,0.2,67430,260.96
+"crystals, above 1 GeV",data,0.2,0.3,47265,218.392
+"crystals, above 1 GeV",data,0.3,0.4,35029,188.167
+"crystals, above 1 GeV",data,0.4,0.5,29709,173.248
+"crystals, above 1 GeV",data,0.5,0.6,18532,137.069
+"crystals, above 1 GeV",data,0.6,0.7,5359,73.858
+"crystals, above 1 GeV",data,0.7,0.8,538,23.4947
+"crystals, above 1 GeV",data,0.8,0.9,131,11.619
+"crystals, above 1 GeV",data,0.9,1,142,11.9164
+"crystals, above 1 GeV",data,1,1.1,175,13.2288
+"crystals, above 1 GeV",data,1.1,1.2,319,17.8606
+"crystals, above 1 GeV",data,1.2,1.3,641,25.4755
+"crystals, above 1 GeV",data,1.3,1.4,802,28.3549
+"crystals, above 1 GeV",data,1.4,1.5,704,26.6833
+"crystals, above 1 GeV",data,1.5,1.6,558,23.6643
+"crystals, above 1 GeV",data,1.6,1.7,392,20.0499
+"crystals, above 1 GeV",data,1.7,1.8,360,19.0263
+"crystals, above 1 GeV",data,1.8,1.9,255,16.0312
+"crystals, above 1 GeV",data,1.9,2,107,10.4403
+"crystals, above 1 GeV",data,2,2.1,17,4.12311
+"crystals, above 1 GeV",data,2.1,2.2,1,1
+"crystals, above 1 GeV",data,2.2,2.3,3,1.73205
+"crystals, above 1 GeV",data,2.3,2.4,1,1
+"crystals, above 1 GeV",data,2.4,2.5,0,1
+"crystals, above 1 GeV",data,2.5,2.6,2,1.41421
+"crystals, above 1 GeV",data,2.6,2.7,1,1
+"crystals, above 1 GeV",data,2.7,2.8,1,1
+"crystals, above 1 GeV",data,2.8,2.9,2,1.41421
+"crystals, above 1 GeV",data,2.9,3,1,1
+"crystals, above 1 GeV",after wave 1,-3,-2.9,0,6.09746
+"crystals, above 1 GeV",after wave 1,-2.9,-2.8,0,6.09746
+"crystals, above 1 GeV",after wave 1,-2.8,-2.7,0,6.09746
+"crystals, above 1 GeV",after wave 1,-2.7,-2.6,0,6.09746
+"crystals, above 1 GeV",after wave 1,-2.6,-2.5,0,6.09746
+"crystals, above 1 GeV",after wave 1,-2.5,-2.4,0,6.09746
+"crystals, above 1 GeV",after wave 1,-2.4,-2.3,0,6.09746
+"crystals, above 1 GeV",after wave 1,-2.3,-2.2,0,6.09746
+"crystals, above 1 GeV",after wave 1,-2.2,-2.1,0,6.09746
+"crystals, above 1 GeV",after wave 1,-2.1,-2,0,6.09746
+"crystals, above 1 GeV",after wave 1,-2,-1.9,0,6.09746
+"crystals, above 1 GeV",after wave 1,-1.9,-1.8,0,6.09746
+"crystals, above 1 GeV",after wave 1,-1.8,-1.7,0,6.09746
+"crystals, above 1 GeV",after wave 1,-1.7,-1.6,0,6.09746
+"crystals, above 1 GeV",after wave 1,-1.6,-1.5,0,6.09746
+"crystals, above 1 GeV",after wave 1,-1.5,-1.4,0,6.09746
+"crystals, above 1 GeV",after wave 1,-1.4,-1.3,0,6.09746
+"crystals, above 1 GeV",after wave 1,-1.3,-1.2,0,6.09746
+"crystals, above 1 GeV",after wave 1,-1.2,-1.1,6.09746,6.09746
+"crystals, above 1 GeV",after wave 1,-1.1,-1,0,6.09746
+"crystals, above 1 GeV",after wave 1,-1,-0.9,24.3898,12.1949
+"crystals, above 1 GeV",after wave 1,-0.9,-0.8,121.949,27.2687
+"crystals, above 1 GeV",after wave 1,-0.8,-0.7,408.53,51.3781
+"crystals, above 1 GeV",after wave 1,-0.7,-0.6,1036.57,79.5012
+"crystals, above 1 GeV",after wave 1,-0.6,-0.5,3487.75,145.83
+"crystals, above 1 GeV",after wave 1,-0.5,-0.4,8816.93,231.864
+"crystals, above 1 GeV",after wave 1,-0.4,-0.3,21005.8,358.093
+"crystals, above 1 GeV",after wave 1,-0.3,-0.2,43383.4,514.829
+"crystals, above 1 GeV",after wave 1,-0.2,-0.1,68005,644.401
+"crystals, above 1 GeV",after wave 1,-0.1,0,87273,730.348
+"crystals, above 1 GeV",after wave 1,0,0.1,82681.6,711.028
+"crystals, above 1 GeV",after wave 1,0.1,0.2,59383.2,601.922
+"crystals, above 1 GeV",after wave 1,0.2,0.3,31798.3,440.581
+"crystals, above 1 GeV",after wave 1,0.3,0.4,12688.8,278.555
+"crystals, above 1 GeV",after wave 1,0.4,0.5,3359.7,143.128
+"crystals, above 1 GeV",after wave 1,0.5,0.6,719.5,66.2354
+"crystals, above 1 GeV",after wave 1,0.6,0.7,79.267,21.9847
+"crystals, above 1 GeV",after wave 1,0.7,0.8,18.2924,10.5611
+"crystals, above 1 GeV",after wave 1,0.8,0.9,0,6.09746
+"crystals, above 1 GeV",after wave 1,0.9,1,6.09746,6.09746
+"crystals, above 1 GeV",after wave 1,1,1.1,0,6.09746
+"crystals, above 1 GeV",after wave 1,1.1,1.2,0,6.09746
+"crystals, above 1 GeV",after wave 1,1.2,1.3,0,6.09746
+"crystals, above 1 GeV",after wave 1,1.3,1.4,0,6.09746
+"crystals, above 1 GeV",after wave 1,1.4,1.5,0,6.09746
+"crystals, above 1 GeV",after wave 1,1.5,1.6,0,6.09746
+"crystals, above 1 GeV",after wave 1,1.6,1.7,0,6.09746
+"crystals, above 1 GeV",after wave 1,1.7,1.8,0,6.09746
+"crystals, above 1 GeV",after wave 1,1.8,1.9,0,6.09746
+"crystals, above 1 GeV",after wave 1,1.9,2,0,6.09746
+"crystals, above 1 GeV",after wave 1,2,2.1,0,6.09746
+"crystals, above 1 GeV",after wave 1,2.1,2.2,0,6.09746
+"crystals, above 1 GeV",after wave 1,2.2,2.3,0,6.09746
+"crystals, above 1 GeV",after wave 1,2.3,2.4,0,6.09746
+"crystals, above 1 GeV",after wave 1,2.4,2.5,0,6.09746
+"crystals, above 1 GeV",after wave 1,2.5,2.6,0,6.09746
+"crystals, above 1 GeV",after wave 1,2.6,2.7,0,6.09746
+"crystals, above 1 GeV",after wave 1,2.7,2.8,0,6.09746
+"crystals, above 1 GeV",after wave 1,2.8,2.9,0,6.09746
+"crystals, above 1 GeV",after wave 1,2.9,3,0,6.09746

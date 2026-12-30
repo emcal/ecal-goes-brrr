@@ -1,0 +1,397 @@
+panel,series,x_low,x_high,y,error
+"both photons in crystals, 0.5-1 GeV",data,0.09,0.093,48,6.9282
+"both photons in crystals, 0.5-1 GeV",data,0.093,0.096,33,5.74456
+"both photons in crystals, 0.5-1 GeV",data,0.096,0.099,37,6.08276
+"both photons in crystals, 0.5-1 GeV",data,0.099,0.102,45,6.7082
+"both photons in crystals, 0.5-1 GeV",data,0.102,0.105,44,6.63325
+"both photons in crystals, 0.5-1 GeV",data,0.105,0.108,61,7.81025
+"both photons in crystals, 0.5-1 GeV",data,0.108,0.111,60,7.74597
+"both photons in crystals, 0.5-1 GeV",data,0.111,0.114,70,8.3666
+"both photons in crystals, 0.5-1 GeV",data,0.114,0.117,95,9.74679
+"both photons in crystals, 0.5-1 GeV",data,0.117,0.12,145,12.0416
+"both photons in crystals, 0.5-1 GeV",data,0.12,0.123,298,17.2627
+"both photons in crystals, 0.5-1 GeV",data,0.123,0.126,617,24.8395
+"both photons in crystals, 0.5-1 GeV",data,0.126,0.129,1447,38.0395
+"both photons in crystals, 0.5-1 GeV",data,0.129,0.132,2804,52.9528
+"both photons in crystals, 0.5-1 GeV",data,0.132,0.135,4134,64.2962
+"both photons in crystals, 0.5-1 GeV",data,0.135,0.138,3749,61.2291
+"both photons in crystals, 0.5-1 GeV",data,0.138,0.141,2318,48.1456
+"both photons in crystals, 0.5-1 GeV",data,0.141,0.144,945,30.7409
+"both photons in crystals, 0.5-1 GeV",data,0.144,0.147,329,18.1384
+"both photons in crystals, 0.5-1 GeV",data,0.147,0.15,104,10.198
+"both photons in crystals, 0.5-1 GeV",data,0.15,0.153,38,6.16441
+"both photons in crystals, 0.5-1 GeV",data,0.153,0.156,29,5.38516
+"both photons in crystals, 0.5-1 GeV",data,0.156,0.159,27,5.19615
+"both photons in crystals, 0.5-1 GeV",data,0.159,0.162,29,5.38516
+"both photons in crystals, 0.5-1 GeV",data,0.162,0.165,19,4.3589
+"both photons in crystals, 0.5-1 GeV",data,0.165,0.168,26,5.09902
+"both photons in crystals, 0.5-1 GeV",data,0.168,0.171,21,4.58258
+"both photons in crystals, 0.5-1 GeV",data,0.171,0.174,17,4.12311
+"both photons in crystals, 0.5-1 GeV",data,0.174,0.177,11,3.31662
+"both photons in crystals, 0.5-1 GeV",data,0.177,0.18,14,3.74166
+"both photons in crystals, 0.5-1 GeV",data,0.18,0.183,19,4.3589
+"both photons in crystals, 0.5-1 GeV",data,0.183,0.186,6,2.44949
+"both photons in crystals, 0.5-1 GeV",data,0.186,0.189,13,3.60555
+"both photons in crystals, 0.5-1 GeV",before,0.09,0.093,12.7084,8.98621
+"both photons in crystals, 0.5-1 GeV",before,0.093,0.096,6.35421,6.35421
+"both photons in crystals, 0.5-1 GeV",before,0.096,0.099,19.0626,11.0058
+"both photons in crystals, 0.5-1 GeV",before,0.099,0.102,6.35421,6.35421
+"both photons in crystals, 0.5-1 GeV",before,0.102,0.105,12.7084,8.98621
+"both photons in crystals, 0.5-1 GeV",before,0.105,0.108,44.4795,16.8117
+"both photons in crystals, 0.5-1 GeV",before,0.108,0.111,25.4168,12.7084
+"both photons in crystals, 0.5-1 GeV",before,0.111,0.114,57.1879,19.0626
+"both photons in crystals, 0.5-1 GeV",before,0.114,0.117,25.4168,12.7084
+"both photons in crystals, 0.5-1 GeV",before,0.117,0.12,95.3132,24.6098
+"both photons in crystals, 0.5-1 GeV",before,0.12,0.123,133.438,29.1187
+"both photons in crystals, 0.5-1 GeV",before,0.123,0.126,317.711,44.9311
+"both photons in crystals, 0.5-1 GeV",before,0.126,0.129,997.611,79.618
+"both photons in crystals, 0.5-1 GeV",before,0.129,0.132,2789.5,133.136
+"both photons in crystals, 0.5-1 GeV",before,0.132,0.135,4752.95,173.785
+"both photons in crystals, 0.5-1 GeV",before,0.135,0.138,4536.91,169.789
+"both photons in crystals, 0.5-1 GeV",before,0.138,0.141,2668.77,130.223
+"both photons in crystals, 0.5-1 GeV",before,0.141,0.144,908.652,75.9853
+"both photons in crystals, 0.5-1 GeV",before,0.144,0.147,139.793,29.8039
+"both photons in crystals, 0.5-1 GeV",before,0.147,0.15,19.0626,11.0058
+"both photons in crystals, 0.5-1 GeV",before,0.15,0.153,25.4168,12.7084
+"both photons in crystals, 0.5-1 GeV",before,0.153,0.156,25.4168,12.7084
+"both photons in crystals, 0.5-1 GeV",before,0.156,0.159,6.35421,6.35421
+"both photons in crystals, 0.5-1 GeV",before,0.159,0.162,0,6.35421
+"both photons in crystals, 0.5-1 GeV",before,0.162,0.165,6.35421,6.35421
+"both photons in crystals, 0.5-1 GeV",before,0.165,0.168,12.7084,8.98621
+"both photons in crystals, 0.5-1 GeV",before,0.168,0.171,0,6.35421
+"both photons in crystals, 0.5-1 GeV",before,0.171,0.174,6.35421,6.35421
+"both photons in crystals, 0.5-1 GeV",before,0.174,0.177,0,6.35421
+"both photons in crystals, 0.5-1 GeV",before,0.177,0.18,0,6.35421
+"both photons in crystals, 0.5-1 GeV",before,0.18,0.183,0,6.35421
+"both photons in crystals, 0.5-1 GeV",before,0.183,0.186,0,6.35421
+"both photons in crystals, 0.5-1 GeV",before,0.186,0.189,0,6.35421
+"both photons in crystals, 0.5-1 GeV",data,0.09,0.093,48,6.9282
+"both photons in crystals, 0.5-1 GeV",data,0.093,0.096,33,5.74456
+"both photons in crystals, 0.5-1 GeV",data,0.096,0.099,37,6.08276
+"both photons in crystals, 0.5-1 GeV",data,0.099,0.102,45,6.7082
+"both photons in crystals, 0.5-1 GeV",data,0.102,0.105,44,6.63325
+"both photons in crystals, 0.5-1 GeV",data,0.105,0.108,61,7.81025
+"both photons in crystals, 0.5-1 GeV",data,0.108,0.111,60,7.74597
+"both photons in crystals, 0.5-1 GeV",data,0.111,0.114,70,8.3666
+"both photons in crystals, 0.5-1 GeV",data,0.114,0.117,95,9.74679
+"both photons in crystals, 0.5-1 GeV",data,0.117,0.12,145,12.0416
+"both photons in crystals, 0.5-1 GeV",data,0.12,0.123,298,17.2627
+"both photons in crystals, 0.5-1 GeV",data,0.123,0.126,617,24.8395
+"both photons in crystals, 0.5-1 GeV",data,0.126,0.129,1447,38.0395
+"both photons in crystals, 0.5-1 GeV",data,0.129,0.132,2804,52.9528
+"both photons in crystals, 0.5-1 GeV",data,0.132,0.135,4134,64.2962
+"both photons in crystals, 0.5-1 GeV",data,0.135,0.138,3749,61.2291
+"both photons in crystals, 0.5-1 GeV",data,0.138,0.141,2318,48.1456
+"both photons in crystals, 0.5-1 GeV",data,0.141,0.144,945,30.7409
+"both photons in crystals, 0.5-1 GeV",data,0.144,0.147,329,18.1384
+"both photons in crystals, 0.5-1 GeV",data,0.147,0.15,104,10.198
+"both photons in crystals, 0.5-1 GeV",data,0.15,0.153,38,6.16441
+"both photons in crystals, 0.5-1 GeV",data,0.153,0.156,29,5.38516
+"both photons in crystals, 0.5-1 GeV",data,0.156,0.159,27,5.19615
+"both photons in crystals, 0.5-1 GeV",data,0.159,0.162,29,5.38516
+"both photons in crystals, 0.5-1 GeV",data,0.162,0.165,19,4.3589
+"both photons in crystals, 0.5-1 GeV",data,0.165,0.168,26,5.09902
+"both photons in crystals, 0.5-1 GeV",data,0.168,0.171,21,4.58258
+"both photons in crystals, 0.5-1 GeV",data,0.171,0.174,17,4.12311
+"both photons in crystals, 0.5-1 GeV",data,0.174,0.177,11,3.31662
+"both photons in crystals, 0.5-1 GeV",data,0.177,0.18,14,3.74166
+"both photons in crystals, 0.5-1 GeV",data,0.18,0.183,19,4.3589
+"both photons in crystals, 0.5-1 GeV",data,0.183,0.186,6,2.44949
+"both photons in crystals, 0.5-1 GeV",data,0.186,0.189,13,3.60555
+"both photons in crystals, 0.5-1 GeV",with fix,0.09,0.093,19.0079,10.9742
+"both photons in crystals, 0.5-1 GeV",with fix,0.093,0.096,6.33597,6.33597
+"both photons in crystals, 0.5-1 GeV",with fix,0.096,0.099,19.0079,10.9742
+"both photons in crystals, 0.5-1 GeV",with fix,0.099,0.102,6.33597,6.33597
+"both photons in crystals, 0.5-1 GeV",with fix,0.102,0.105,12.6719,8.96041
+"both photons in crystals, 0.5-1 GeV",with fix,0.105,0.108,44.3518,16.7634
+"both photons in crystals, 0.5-1 GeV",with fix,0.108,0.111,31.6798,14.1676
+"both photons in crystals, 0.5-1 GeV",with fix,0.111,0.114,50.6877,17.9208
+"both photons in crystals, 0.5-1 GeV",with fix,0.114,0.117,25.3439,12.6719
+"both photons in crystals, 0.5-1 GeV",with fix,0.117,0.12,95.0395,24.5391
+"both photons in crystals, 0.5-1 GeV",with fix,0.12,0.123,133.055,29.035
+"both photons in crystals, 0.5-1 GeV",with fix,0.123,0.126,297.79,43.4372
+"both photons in crystals, 0.5-1 GeV",with fix,0.126,0.129,988.411,79.1362
+"both photons in crystals, 0.5-1 GeV",with fix,0.129,0.132,2629.43,129.073
+"both photons in crystals, 0.5-1 GeV",with fix,0.132,0.135,4732.97,173.17
+"both photons in crystals, 0.5-1 GeV",with fix,0.135,0.138,4580.9,170.366
+"both photons in crystals, 0.5-1 GeV",with fix,0.138,0.141,2775.15,132.602
+"both photons in crystals, 0.5-1 GeV",with fix,0.141,0.144,950.395,77.5994
+"both photons in crystals, 0.5-1 GeV",with fix,0.144,0.147,152.063,31.0398
+"both photons in crystals, 0.5-1 GeV",with fix,0.147,0.15,19.0079,10.9742
+"both photons in crystals, 0.5-1 GeV",with fix,0.15,0.153,31.6798,14.1676
+"both photons in crystals, 0.5-1 GeV",with fix,0.153,0.156,19.0079,10.9742
+"both photons in crystals, 0.5-1 GeV",with fix,0.156,0.159,6.33597,6.33597
+"both photons in crystals, 0.5-1 GeV",with fix,0.159,0.162,0,6.33597
+"both photons in crystals, 0.5-1 GeV",with fix,0.162,0.165,6.33597,6.33597
+"both photons in crystals, 0.5-1 GeV",with fix,0.165,0.168,12.6719,8.96041
+"both photons in crystals, 0.5-1 GeV",with fix,0.168,0.171,0,6.33597
+"both photons in crystals, 0.5-1 GeV",with fix,0.171,0.174,6.33597,6.33597
+"both photons in crystals, 0.5-1 GeV",with fix,0.174,0.177,0,6.33597
+"both photons in crystals, 0.5-1 GeV",with fix,0.177,0.18,0,6.33597
+"both photons in crystals, 0.5-1 GeV",with fix,0.18,0.183,0,6.33597
+"both photons in crystals, 0.5-1 GeV",with fix,0.183,0.186,0,6.33597
+"both photons in crystals, 0.5-1 GeV",with fix,0.186,0.189,0,6.33597
+"both photons in crystals, 1-2 GeV",data,0.09,0.093,17,4.12311
+"both photons in crystals, 1-2 GeV",data,0.093,0.096,20,4.47214
+"both photons in crystals, 1-2 GeV",data,0.096,0.099,20,4.47214
+"both photons in crystals, 1-2 GeV",data,0.099,0.102,30,5.47723
+"both photons in crystals, 1-2 GeV",data,0.102,0.105,33,5.74456
+"both photons in crystals, 1-2 GeV",data,0.105,0.108,31,5.56776
+"both photons in crystals, 1-2 GeV",data,0.108,0.111,64,8
+"both photons in crystals, 1-2 GeV",data,0.111,0.114,82,9.05539
+"both photons in crystals, 1-2 GeV",data,0.114,0.117,102,10.0995
+"both photons in crystals, 1-2 GeV",data,0.117,0.12,167,12.9228
+"both photons in crystals, 1-2 GeV",data,0.12,0.123,314,17.72
+"both photons in crystals, 1-2 GeV",data,0.123,0.126,841,29
+"both photons in crystals, 1-2 GeV",data,0.126,0.129,2964,54.4426
+"both photons in crystals, 1-2 GeV",data,0.129,0.132,7553,86.908
+"both photons in crystals, 1-2 GeV",data,0.132,0.135,12847,113.345
+"both photons in crystals, 1-2 GeV",data,0.135,0.138,11640,107.889
+"both photons in crystals, 1-2 GeV",data,0.138,0.141,5797,76.138
+"both photons in crystals, 1-2 GeV",data,0.141,0.144,1642,40.5216
+"both photons in crystals, 1-2 GeV",data,0.144,0.147,285,16.8819
+"both photons in crystals, 1-2 GeV",data,0.147,0.15,84,9.16515
+"both photons in crystals, 1-2 GeV",data,0.15,0.153,30,5.47723
+"both photons in crystals, 1-2 GeV",data,0.153,0.156,20,4.47214
+"both photons in crystals, 1-2 GeV",data,0.156,0.159,16,4
+"both photons in crystals, 1-2 GeV",data,0.159,0.162,19,4.3589
+"both photons in crystals, 1-2 GeV",data,0.162,0.165,19,4.3589
+"both photons in crystals, 1-2 GeV",data,0.165,0.168,18,4.24264
+"both photons in crystals, 1-2 GeV",data,0.168,0.171,19,4.3589
+"both photons in crystals, 1-2 GeV",data,0.171,0.174,15,3.87298
+"both photons in crystals, 1-2 GeV",data,0.174,0.177,17,4.12311
+"both photons in crystals, 1-2 GeV",data,0.177,0.18,18,4.24264
+"both photons in crystals, 1-2 GeV",data,0.18,0.183,9,3
+"both photons in crystals, 1-2 GeV",data,0.183,0.186,12,3.4641
+"both photons in crystals, 1-2 GeV",data,0.186,0.189,10,3.16228
+"both photons in crystals, 1-2 GeV",before,0.09,0.093,0,6.24459
+"both photons in crystals, 1-2 GeV",before,0.093,0.096,6.24459,6.24459
+"both photons in crystals, 1-2 GeV",before,0.096,0.099,12.4892,8.83119
+"both photons in crystals, 1-2 GeV",before,0.099,0.102,18.7338,10.816
+"both photons in crystals, 1-2 GeV",before,0.102,0.105,24.9784,12.4892
+"both photons in crystals, 1-2 GeV",before,0.105,0.108,12.4892,8.83119
+"both photons in crystals, 1-2 GeV",before,0.108,0.111,24.9784,12.4892
+"both photons in crystals, 1-2 GeV",before,0.111,0.114,74.9351,21.6319
+"both photons in crystals, 1-2 GeV",before,0.114,0.117,62.4459,19.7471
+"both photons in crystals, 1-2 GeV",before,0.117,0.12,174.849,33.0433
+"both photons in crystals, 1-2 GeV",before,0.12,0.123,224.805,37.4676
+"both photons in crystals, 1-2 GeV",before,0.123,0.126,424.632,51.4942
+"both photons in crystals, 1-2 GeV",before,0.126,0.129,1723.51,103.743
+"both photons in crystals, 1-2 GeV",before,0.129,0.132,6244.59,197.471
+"both photons in crystals, 1-2 GeV",before,0.132,0.135,12920.1,284.043
+"both photons in crystals, 1-2 GeV",before,0.135,0.138,13519.5,290.558
+"both photons in crystals, 1-2 GeV",before,0.138,0.141,7293.68,213.415
+"both photons in crystals, 1-2 GeV",before,0.141,0.144,1767.22,105.05
+"both photons in crystals, 1-2 GeV",before,0.144,0.147,174.849,33.0433
+"both photons in crystals, 1-2 GeV",before,0.147,0.15,18.7338,10.816
+"both photons in crystals, 1-2 GeV",before,0.15,0.153,6.24459,6.24459
+"both photons in crystals, 1-2 GeV",before,0.153,0.156,6.24459,6.24459
+"both photons in crystals, 1-2 GeV",before,0.156,0.159,6.24459,6.24459
+"both photons in crystals, 1-2 GeV",before,0.159,0.162,6.24459,6.24459
+"both photons in crystals, 1-2 GeV",before,0.162,0.165,0,6.24459
+"both photons in crystals, 1-2 GeV",before,0.165,0.168,0,6.24459
+"both photons in crystals, 1-2 GeV",before,0.168,0.171,6.24459,6.24459
+"both photons in crystals, 1-2 GeV",before,0.171,0.174,0,6.24459
+"both photons in crystals, 1-2 GeV",before,0.174,0.177,0,6.24459
+"both photons in crystals, 1-2 GeV",before,0.177,0.18,0,6.24459
+"both photons in crystals, 1-2 GeV",before,0.18,0.183,0,6.24459
+"both photons in crystals, 1-2 GeV",before,0.183,0.186,0,6.24459
+"both photons in crystals, 1-2 GeV",before,0.186,0.189,0,6.24459
+"both photons in crystals, 1-2 GeV",data,0.09,0.093,17,4.12311
+"both photons in crystals, 1-2 GeV",data,0.093,0.096,20,4.47214
+"both photons in crystals, 1-2 GeV",data,0.096,0.099,20,4.47214
+"both photons in crystals, 1-2 GeV",data,0.099,0.102,30,5.47723
+"both photons in crystals, 1-2 GeV",data,0.102,0.105,33,5.74456
+"both photons in crystals, 1-2 GeV",data,0.105,0.108,31,5.56776
+"both photons in crystals, 1-2 GeV",data,0.108,0.111,64,8
+"both photons in crystals, 1-2 GeV",data,0.111,0.114,82,9.05539
+"both photons in crystals, 1-2 GeV",data,0.114,0.117,102,10.0995
+"both photons in crystals, 1-2 GeV",data,0.117,0.12,167,12.9228
+"both photons in crystals, 1-2 GeV",data,0.12,0.123,314,17.72
+"both photons in crystals, 1-2 GeV",data,0.123,0.126,841,29
+"both photons in crystals, 1-2 GeV",data,0.126,0.129,2964,54.4426
+"both photons in crystals, 1-2 GeV",data,0.129,0.132,7553,86.908
+"both photons in crystals, 1-2 GeV",data,0.132,0.135,12847,113.345
+"both photons in crystals, 1-2 GeV",data,0.135,0.138,11640,107.889
+"both photons in crystals, 1-2 GeV",data,0.138,0.141,5797,76.138
+"both photons in crystals, 1-2 GeV",data,0.141,0.144,1642,40.5216
+"both photons in crystals, 1-2 GeV",data,0.144,0.147,285,16.8819
+"both photons in crystals, 1-2 GeV",data,0.147,0.15,84,9.16515
+"both photons in crystals, 1-2 GeV",data,0.15,0.153,30,5.47723
+"both photons in crystals, 1-2 GeV",data,0.153,0.156,20,4.47214
+"both photons in crystals, 1-2 GeV",data,0.156,0.159,16,4
+"both photons in crystals, 1-2 GeV",data,0.159,0.162,19,4.3589
+"both photons in crystals, 1-2 GeV",data,0.162,0.165,19,4.3589
+"both photons in crystals, 1-2 GeV",data,0.165,0.168,18,4.24264
+"both photons in crystals, 1-2 GeV",data,0.168,0.171,19,4.3589
+"both photons in crystals, 1-2 GeV",data,0.171,0.174,15,3.87298
+"both photons in crystals, 1-2 GeV",data,0.174,0.177,17,4.12311
+"both photons in crystals, 1-2 GeV",data,0.177,0.18,18,4.24264
+"both photons in crystals, 1-2 GeV",data,0.18,0.183,9,3
+"both photons in crystals, 1-2 GeV",data,0.183,0.186,12,3.4641
+"both photons in crystals, 1-2 GeV",data,0.186,0.189,10,3.16228
+"both photons in crystals, 1-2 GeV",with fix,0.09,0.093,0,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.093,0.096,6.24721,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.096,0.099,12.4944,8.83489
+"both photons in crystals, 1-2 GeV",with fix,0.099,0.102,18.7416,10.8205
+"both photons in crystals, 1-2 GeV",with fix,0.102,0.105,24.9888,12.4944
+"both photons in crystals, 1-2 GeV",with fix,0.105,0.108,12.4944,8.83489
+"both photons in crystals, 1-2 GeV",with fix,0.108,0.111,24.9888,12.4944
+"both photons in crystals, 1-2 GeV",with fix,0.111,0.114,68.7193,20.7196
+"both photons in crystals, 1-2 GeV",with fix,0.114,0.117,81.2137,22.5246
+"both photons in crystals, 1-2 GeV",with fix,0.117,0.12,174.922,33.0571
+"both photons in crystals, 1-2 GeV",with fix,0.12,0.123,199.911,35.3395
+"both photons in crystals, 1-2 GeV",with fix,0.123,0.126,418.563,51.1356
+"both photons in crystals, 1-2 GeV",with fix,0.126,0.129,1686.75,102.652
+"both photons in crystals, 1-2 GeV",with fix,0.129,0.132,6009.81,193.764
+"both photons in crystals, 1-2 GeV",with fix,0.132,0.135,12700.6,281.679
+"both photons in crystals, 1-2 GeV",with fix,0.135,0.138,13656.4,292.086
+"both photons in crystals, 1-2 GeV",with fix,0.138,0.141,7534.13,216.95
+"both photons in crystals, 1-2 GeV",with fix,0.141,0.144,1867.92,108.024
+"both photons in crystals, 1-2 GeV",with fix,0.144,0.147,193.663,34.783
+"both photons in crystals, 1-2 GeV",with fix,0.147,0.15,24.9888,12.4944
+"both photons in crystals, 1-2 GeV",with fix,0.15,0.153,6.24721,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.153,0.156,18.7416,10.8205
+"both photons in crystals, 1-2 GeV",with fix,0.156,0.159,0,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.159,0.162,6.24721,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.162,0.165,0,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.165,0.168,6.24721,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.168,0.171,0,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.171,0.174,0,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.174,0.177,0,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.177,0.18,0,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.18,0.183,0,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.183,0.186,0,6.24721
+"both photons in crystals, 1-2 GeV",with fix,0.186,0.189,0,6.24721
+"both photons in crystals, 2-4 GeV",data,0.09,0.093,14,3.74166
+"both photons in crystals, 2-4 GeV",data,0.093,0.096,21,4.58258
+"both photons in crystals, 2-4 GeV",data,0.096,0.099,21,4.58258
+"both photons in crystals, 2-4 GeV",data,0.099,0.102,20,4.47214
+"both photons in crystals, 2-4 GeV",data,0.102,0.105,25,5
+"both photons in crystals, 2-4 GeV",data,0.105,0.108,41,6.40312
+"both photons in crystals, 2-4 GeV",data,0.108,0.111,47,6.85565
+"both photons in crystals, 2-4 GeV",data,0.111,0.114,67,8.18535
+"both photons in crystals, 2-4 GeV",data,0.114,0.117,114,10.6771
+"both photons in crystals, 2-4 GeV",data,0.117,0.12,205,14.3178
+"both photons in crystals, 2-4 GeV",data,0.12,0.123,466,21.587
+"both photons in crystals, 2-4 GeV",data,0.123,0.126,1503,38.7685
+"both photons in crystals, 2-4 GeV",data,0.126,0.129,5491,74.1013
+"both photons in crystals, 2-4 GeV",data,0.129,0.132,16829,129.727
+"both photons in crystals, 2-4 GeV",data,0.132,0.135,30713,175.251
+"both photons in crystals, 2-4 GeV",data,0.135,0.138,28520,168.879
+"both photons in crystals, 2-4 GeV",data,0.138,0.141,13507,116.22
+"both photons in crystals, 2-4 GeV",data,0.141,0.144,3154,56.1605
+"both photons in crystals, 2-4 GeV",data,0.144,0.147,421,20.5183
+"both photons in crystals, 2-4 GeV",data,0.147,0.15,76,8.7178
+"both photons in crystals, 2-4 GeV",data,0.15,0.153,42,6.48074
+"both photons in crystals, 2-4 GeV",data,0.153,0.156,30,5.47723
+"both photons in crystals, 2-4 GeV",data,0.156,0.159,19,4.3589
+"both photons in crystals, 2-4 GeV",data,0.159,0.162,21,4.58258
+"both photons in crystals, 2-4 GeV",data,0.162,0.165,28,5.2915
+"both photons in crystals, 2-4 GeV",data,0.165,0.168,37,6.08276
+"both photons in crystals, 2-4 GeV",data,0.168,0.171,32,5.65685
+"both photons in crystals, 2-4 GeV",data,0.171,0.174,28,5.2915
+"both photons in crystals, 2-4 GeV",data,0.174,0.177,29,5.38516
+"both photons in crystals, 2-4 GeV",data,0.177,0.18,26,5.09902
+"both photons in crystals, 2-4 GeV",data,0.18,0.183,15,3.87298
+"both photons in crystals, 2-4 GeV",data,0.183,0.186,15,3.87298
+"both photons in crystals, 2-4 GeV",data,0.186,0.189,11,3.31662
+"both photons in crystals, 2-4 GeV",before,0.09,0.093,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.093,0.096,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.096,0.099,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.099,0.102,12.7263,8.99888
+"both photons in crystals, 2-4 GeV",before,0.102,0.105,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.105,0.108,12.7263,8.99888
+"both photons in crystals, 2-4 GeV",before,0.108,0.111,31.8158,14.2285
+"both photons in crystals, 2-4 GeV",before,0.111,0.114,38.179,15.5865
+"both photons in crystals, 2-4 GeV",before,0.114,0.117,57.2685,19.0895
+"both photons in crystals, 2-4 GeV",before,0.117,0.12,139.99,29.8459
+"both photons in crystals, 2-4 GeV",before,0.12,0.123,279.979,42.2085
+"both photons in crystals, 2-4 GeV",before,0.123,0.126,999.018,79.7303
+"both photons in crystals, 2-4 GeV",before,0.126,0.129,3754.27,154.561
+"both photons in crystals, 2-4 GeV",before,0.129,0.132,12490.9,281.925
+"both photons in crystals, 2-4 GeV",before,0.132,0.135,30339.6,439.381
+"both photons in crystals, 2-4 GeV",before,0.135,0.138,32598.5,455.445
+"both photons in crystals, 2-4 GeV",before,0.138,0.141,16951.5,328.428
+"both photons in crystals, 2-4 GeV",before,0.141,0.144,3563.37,150.58
+"both photons in crystals, 2-4 GeV",before,0.144,0.147,273.616,41.7261
+"both photons in crystals, 2-4 GeV",before,0.147,0.15,25.4527,12.7263
+"both photons in crystals, 2-4 GeV",before,0.15,0.153,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.153,0.156,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.156,0.159,6.36317,6.36317
+"both photons in crystals, 2-4 GeV",before,0.159,0.162,6.36317,6.36317
+"both photons in crystals, 2-4 GeV",before,0.162,0.165,6.36317,6.36317
+"both photons in crystals, 2-4 GeV",before,0.165,0.168,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.168,0.171,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.171,0.174,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.174,0.177,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.177,0.18,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.18,0.183,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.183,0.186,0,6.36317
+"both photons in crystals, 2-4 GeV",before,0.186,0.189,0,6.36317
+"both photons in crystals, 2-4 GeV",data,0.09,0.093,14,3.74166
+"both photons in crystals, 2-4 GeV",data,0.093,0.096,21,4.58258
+"both photons in crystals, 2-4 GeV",data,0.096,0.099,21,4.58258
+"both photons in crystals, 2-4 GeV",data,0.099,0.102,20,4.47214
+"both photons in crystals, 2-4 GeV",data,0.102,0.105,25,5
+"both photons in crystals, 2-4 GeV",data,0.105,0.108,41,6.40312
+"both photons in crystals, 2-4 GeV",data,0.108,0.111,47,6.85565
+"both photons in crystals, 2-4 GeV",data,0.111,0.114,67,8.18535
+"both photons in crystals, 2-4 GeV",data,0.114,0.117,114,10.6771
+"both photons in crystals, 2-4 GeV",data,0.117,0.12,205,14.3178
+"both photons in crystals, 2-4 GeV",data,0.12,0.123,466,21.587
+"both photons in crystals, 2-4 GeV",data,0.123,0.126,1503,38.7685
+"both photons in crystals, 2-4 GeV",data,0.126,0.129,5491,74.1013
+"both photons in crystals, 2-4 GeV",data,0.129,0.132,16829,129.727
+"both photons in crystals, 2-4 GeV",data,0.132,0.135,30713,175.251
+"both photons in crystals, 2-4 GeV",data,0.135,0.138,28520,168.879
+"both photons in crystals, 2-4 GeV",data,0.138,0.141,13507,116.22
+"both photons in crystals, 2-4 GeV",data,0.141,0.144,3154,56.1605
+"both photons in crystals, 2-4 GeV",data,0.144,0.147,421,20.5183
+"both photons in crystals, 2-4 GeV",data,0.147,0.15,76,8.7178
+"both photons in crystals, 2-4 GeV",data,0.15,0.153,42,6.48074
+"both photons in crystals, 2-4 GeV",data,0.153,0.156,30,5.47723
+"both photons in crystals, 2-4 GeV",data,0.156,0.159,19,4.3589
+"both photons in crystals, 2-4 GeV",data,0.159,0.162,21,4.58258
+"both photons in crystals, 2-4 GeV",data,0.162,0.165,28,5.2915
+"both photons in crystals, 2-4 GeV",data,0.165,0.168,37,6.08276
+"both photons in crystals, 2-4 GeV",data,0.168,0.171,32,5.65685
+"both photons in crystals, 2-4 GeV",data,0.171,0.174,28,5.2915
+"both photons in crystals, 2-4 GeV",data,0.174,0.177,29,5.38516
+"both photons in crystals, 2-4 GeV",data,0.177,0.18,26,5.09902
+"both photons in crystals, 2-4 GeV",data,0.18,0.183,15,3.87298
+"both photons in crystals, 2-4 GeV",data,0.183,0.186,15,3.87298
+"both photons in crystals, 2-4 GeV",data,0.186,0.189,11,3.31662
+"both photons in crystals, 2-4 GeV",with fix,0.09,0.093,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.093,0.096,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.096,0.099,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.099,0.102,12.6985,8.9792
+"both photons in crystals, 2-4 GeV",with fix,0.102,0.105,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.105,0.108,12.6985,8.9792
+"both photons in crystals, 2-4 GeV",with fix,0.108,0.111,25.397,12.6985
+"both photons in crystals, 2-4 GeV",with fix,0.111,0.114,44.4447,16.7985
+"both photons in crystals, 2-4 GeV",with fix,0.114,0.117,57.1432,19.0478
+"both photons in crystals, 2-4 GeV",with fix,0.117,0.12,126.985,28.3947
+"both photons in crystals, 2-4 GeV",with fix,0.12,0.123,273.018,41.6348
+"both photons in crystals, 2-4 GeV",with fix,0.123,0.126,920.641,76.4551
+"both photons in crystals, 2-4 GeV",with fix,0.126,0.129,3714.31,153.568
+"both photons in crystals, 2-4 GeV",with fix,0.129,0.132,12082.6,276.976
+"both photons in crystals, 2-4 GeV",with fix,0.132,0.135,29930.4,435.93
+"both photons in crystals, 2-4 GeV",with fix,0.135,0.138,32857.4,456.749
+"both photons in crystals, 2-4 GeV",with fix,0.138,0.141,17390.6,332.291
+"both photons in crystals, 2-4 GeV",with fix,0.141,0.144,3777.8,154.875
+"both photons in crystals, 2-4 GeV",with fix,0.144,0.147,317.462,44.896
+"both photons in crystals, 2-4 GeV",with fix,0.147,0.15,25.397,12.6985
+"both photons in crystals, 2-4 GeV",with fix,0.15,0.153,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.153,0.156,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.156,0.159,12.6985,8.9792
+"both photons in crystals, 2-4 GeV",with fix,0.159,0.162,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.162,0.165,6.34925,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.165,0.168,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.168,0.171,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.171,0.174,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.174,0.177,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.177,0.18,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.18,0.183,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.183,0.186,0,6.34925
+"both photons in crystals, 2-4 GeV",with fix,0.186,0.189,0,6.34925

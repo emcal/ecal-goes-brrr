@@ -1,0 +1,10 @@
+criterion,series,bin,value,error
+T14-G,data,"glass, 0.5-1 GeV",0.51398,0.00582344
+T14-G,before,"glass, 0.5-1 GeV",0.444007,0.00943961
+T14-G,after wave 1,"glass, 0.5-1 GeV",0.413951,0.00934875
+T14-G,data,"glass, 1-2 GeV",0.440872,0.0040316
+T14-G,before,"glass, 1-2 GeV",0.425005,0.00459154
+T14-G,after wave 1,"glass, 1-2 GeV",0.396225,0.00503164
+T14-G,data,"glass, 2-4 GeV",0.398989,0.00220845
+T14-G,before,"glass, 2-4 GeV",0.417693,0.00591546
+T14-G,after wave 1,"glass, 2-4 GeV",0.389944,0.00567708

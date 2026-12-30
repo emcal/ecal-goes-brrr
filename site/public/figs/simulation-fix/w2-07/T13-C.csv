@@ -1,0 +1,41 @@
+panel,series,x_low,x_high,y,error
+"crystals, 10-100 MeV",data,-0.5,0.5,0,1
+"crystals, 10-100 MeV",data,0.5,1.5,3.97055e+07,6301.23
+"crystals, 10-100 MeV",data,1.5,2.5,752882,867.688
+"crystals, 10-100 MeV",data,2.5,3.5,20023,141.503
+"crystals, 10-100 MeV",data,3.5,4.5,0,1
+"crystals, 10-100 MeV",before,-0.5,0.5,0,12737.1
+"crystals, 10-100 MeV",before,0.5,1.5,3.98925e+07,712821
+"crystals, 10-100 MeV",before,1.5,2.5,573168,85442.9
+"crystals, 10-100 MeV",before,2.5,3.5,12737.1,12737.1
+"crystals, 10-100 MeV",before,3.5,4.5,0,12737.1
+"crystals, 10-100 MeV",data,-0.5,0.5,0,1
+"crystals, 10-100 MeV",data,0.5,1.5,3.97055e+07,6301.23
+"crystals, 10-100 MeV",data,1.5,2.5,752882,867.688
+"crystals, 10-100 MeV",data,2.5,3.5,20023,141.503
+"crystals, 10-100 MeV",data,3.5,4.5,0,1
+"crystals, 10-100 MeV",with fix,-0.5,0.5,0,12697.1
+"crystals, 10-100 MeV",with fix,0.5,1.5,3.98943e+07,711718
+"crystals, 10-100 MeV",with fix,1.5,2.5,571370,85174.9
+"crystals, 10-100 MeV",with fix,2.5,3.5,12697.1,12697.1
+"crystals, 10-100 MeV",with fix,3.5,4.5,0,12697.1
+"crystals, above 100 MeV",data,-0.5,0.5,0,1
+"crystals, above 100 MeV",data,0.5,1.5,1.28933e+07,3590.73
+"crystals, above 100 MeV",data,1.5,2.5,2.10058e+06,1449.34
+"crystals, above 100 MeV",data,2.5,3.5,193051,439.376
+"crystals, above 100 MeV",data,3.5,4.5,0,1
+"crystals, above 100 MeV",before,-0.5,0.5,0,14127.4
+"crystals, above 100 MeV",before,0.5,1.5,1.47631e+07,456689
+"crystals, above 100 MeV",before,1.5,2.5,423822,77378.9
+"crystals, above 100 MeV",before,2.5,3.5,0,14127.4
+"crystals, above 100 MeV",before,3.5,4.5,0,14127.4
+"crystals, above 100 MeV",data,-0.5,0.5,0,1
+"crystals, above 100 MeV",data,0.5,1.5,1.28933e+07,3590.73
+"crystals, above 100 MeV",data,1.5,2.5,2.10058e+06,1449.34
+"crystals, above 100 MeV",data,2.5,3.5,193051,439.376
+"crystals, above 100 MeV",data,3.5,4.5,0,1
+"crystals, above 100 MeV",with fix,-0.5,0.5,0,14075
+"crystals, above 100 MeV",with fix,0.5,1.5,1.36105e+07,437686
+"crystals, above 100 MeV",with fix,1.5,2.5,1.56233e+06,148290
+"crystals, above 100 MeV",with fix,2.5,3.5,14075,14075
+"crystals, above 100 MeV",with fix,3.5,4.5,0,14075

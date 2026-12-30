@@ -1,0 +1,105 @@
+panel,series,x_low,x_high,y,error
+both photons in crystals,data,0.42,0.425,12,3.4641
+both photons in crystals,data,0.425,0.43,18,4.24264
+both photons in crystals,data,0.43,0.435,23,4.79583
+both photons in crystals,data,0.435,0.44,16,4
+both photons in crystals,data,0.44,0.445,13,3.60555
+both photons in crystals,data,0.445,0.45,18,4.24264
+both photons in crystals,data,0.45,0.455,13,3.60555
+both photons in crystals,data,0.455,0.46,9,3
+both photons in crystals,data,0.46,0.465,13,3.60555
+both photons in crystals,data,0.465,0.47,11,3.31662
+both photons in crystals,data,0.47,0.475,6,2.44949
+both photons in crystals,data,0.475,0.48,11,3.31662
+both photons in crystals,data,0.48,0.485,16,4
+both photons in crystals,data,0.485,0.49,11,3.31662
+both photons in crystals,data,0.49,0.495,10,3.16228
+both photons in crystals,data,0.495,0.5,8,2.82843
+both photons in crystals,data,0.5,0.505,13,3.60555
+both photons in crystals,data,0.505,0.51,15,3.87298
+both photons in crystals,data,0.51,0.515,15,3.87298
+both photons in crystals,data,0.515,0.52,38,6.16441
+both photons in crystals,data,0.52,0.525,51,7.14143
+both photons in crystals,data,0.525,0.53,105,10.247
+both photons in crystals,data,0.53,0.535,123,11.0905
+both photons in crystals,data,0.535,0.54,199,14.1067
+both photons in crystals,data,0.54,0.545,225,15
+both photons in crystals,data,0.545,0.55,179,13.3791
+both photons in crystals,data,0.55,0.555,163,12.7671
+both photons in crystals,data,0.555,0.56,136,11.6619
+both photons in crystals,data,0.56,0.565,60,7.74597
+both photons in crystals,data,0.565,0.57,51,7.14143
+both photons in crystals,data,0.57,0.575,19,4.3589
+both photons in crystals,data,0.575,0.58,9,3
+both photons in crystals,data,0.58,0.585,5,2.23607
+both photons in crystals,data,0.585,0.59,2,1.41421
+both photons in crystals,data,0.59,0.595,7,2.64575
+both photons in crystals,data,0.595,0.6,5,2.23607
+both photons in crystals,data,0.6,0.605,4,2
+both photons in crystals,data,0.605,0.61,2,1.41421
+both photons in crystals,data,0.61,0.615,3,1.73205
+both photons in crystals,data,0.615,0.62,4,2
+both photons in crystals,data,0.62,0.625,6,2.44949
+both photons in crystals,data,0.625,0.63,3,1.73205
+both photons in crystals,data,0.63,0.635,5,2.23607
+both photons in crystals,data,0.635,0.64,3,1.73205
+both photons in crystals,data,0.64,0.645,3,1.73205
+both photons in crystals,data,0.645,0.65,5,2.23607
+both photons in crystals,data,0.65,0.655,3,1.73205
+both photons in crystals,data,0.655,0.66,4,2
+both photons in crystals,data,0.66,0.665,1,1
+both photons in crystals,data,0.665,0.67,2,1.41421
+both photons in crystals,data,0.67,0.675,1,1
+both photons in crystals,data,0.675,0.68,0,1
+both photons in crystals,after wave 1,0.42,0.425,1.50674,1.50674
+both photons in crystals,after wave 1,0.425,0.43,0,1.50674
+both photons in crystals,after wave 1,0.43,0.435,0,1.50674
+both photons in crystals,after wave 1,0.435,0.44,1.50674,1.50674
+both photons in crystals,after wave 1,0.44,0.445,0,1.50674
+both photons in crystals,after wave 1,0.445,0.45,0,1.50674
+both photons in crystals,after wave 1,0.45,0.455,0,1.50674
+both photons in crystals,after wave 1,0.455,0.46,0,1.50674
+both photons in crystals,after wave 1,0.46,0.465,0,1.50674
+both photons in crystals,after wave 1,0.465,0.47,0,1.50674
+both photons in crystals,after wave 1,0.47,0.475,0,1.50674
+both photons in crystals,after wave 1,0.475,0.48,1.50674,1.50674
+both photons in crystals,after wave 1,0.48,0.485,1.50674,1.50674
+both photons in crystals,after wave 1,0.485,0.49,1.50674,1.50674
+both photons in crystals,after wave 1,0.49,0.495,1.50674,1.50674
+both photons in crystals,after wave 1,0.495,0.5,1.50674,1.50674
+both photons in crystals,after wave 1,0.5,0.505,4.52022,2.60975
+both photons in crystals,after wave 1,0.505,0.51,7.53369,3.36917
+both photons in crystals,after wave 1,0.51,0.515,19.5876,5.43262
+both photons in crystals,after wave 1,0.515,0.52,15.0674,4.76473
+both photons in crystals,after wave 1,0.52,0.525,27.1213,6.39255
+both photons in crystals,after wave 1,0.525,0.53,60.2695,9.52945
+both photons in crystals,after wave 1,0.53,0.535,117.526,13.3072
+both photons in crystals,after wave 1,0.535,0.54,200.396,17.3766
+both photons in crystals,after wave 1,0.54,0.545,283.267,20.6594
+both photons in crystals,after wave 1,0.545,0.55,275.733,20.3828
+both photons in crystals,after wave 1,0.55,0.555,206.423,17.6359
+both photons in crystals,after wave 1,0.555,0.56,171.768,16.0876
+both photons in crystals,after wave 1,0.56,0.565,128.073,13.8914
+both photons in crystals,after wave 1,0.565,0.57,100.951,12.3332
+both photons in crystals,after wave 1,0.57,0.575,34.655,7.22606
+both photons in crystals,after wave 1,0.575,0.58,12.0539,4.2617
+both photons in crystals,after wave 1,0.58,0.585,1.50674,1.50674
+both photons in crystals,after wave 1,0.585,0.59,0,1.50674
+both photons in crystals,after wave 1,0.59,0.595,0,1.50674
+both photons in crystals,after wave 1,0.595,0.6,0,1.50674
+both photons in crystals,after wave 1,0.6,0.605,0,1.50674
+both photons in crystals,after wave 1,0.605,0.61,0,1.50674
+both photons in crystals,after wave 1,0.61,0.615,0,1.50674
+both photons in crystals,after wave 1,0.615,0.62,0,1.50674
+both photons in crystals,after wave 1,0.62,0.625,0,1.50674
+both photons in crystals,after wave 1,0.625,0.63,0,1.50674
+both photons in crystals,after wave 1,0.63,0.635,0,1.50674
+both photons in crystals,after wave 1,0.635,0.64,0,1.50674
+both photons in crystals,after wave 1,0.64,0.645,0,1.50674
+both photons in crystals,after wave 1,0.645,0.65,0,1.50674
+both photons in crystals,after wave 1,0.65,0.655,0,1.50674
+both photons in crystals,after wave 1,0.655,0.66,0,1.50674
+both photons in crystals,after wave 1,0.66,0.665,0,1.50674
+both photons in crystals,after wave 1,0.665,0.67,0,1.50674
+both photons in crystals,after wave 1,0.67,0.675,0,1.50674
+both photons in crystals,after wave 1,0.675,0.68,0,1.50674

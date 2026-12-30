@@ -1,0 +1,321 @@
+panel,series,x_low,x_high,y,error
+"crystals, 30-100 MeV",data,-6,-5.7,5252,72.7324
+"crystals, 30-100 MeV",data,-5.7,-5.4,3157,56.4181
+"crystals, 30-100 MeV",data,-5.4,-5.1,1818,42.8486
+"crystals, 30-100 MeV",data,-5.1,-4.8,1119,33.6303
+"crystals, 30-100 MeV",data,-4.8,-4.5,1055,32.6343
+"crystals, 30-100 MeV",data,-4.5,-4.2,1562,39.7995
+"crystals, 30-100 MeV",data,-4.2,-3.9,2687,52.3546
+"crystals, 30-100 MeV",data,-3.9,-3.6,4557,67.9485
+"crystals, 30-100 MeV",data,-3.6,-3.3,7720,88.3176
+"crystals, 30-100 MeV",data,-3.3,-3,12262,111.418
+"crystals, 30-100 MeV",data,-3,-2.7,20310,143.332
+"crystals, 30-100 MeV",data,-2.7,-2.4,33911,185.157
+"crystals, 30-100 MeV",data,-2.4,-2.1,55490,236.939
+"crystals, 30-100 MeV",data,-2.1,-1.8,91804,304.851
+"crystals, 30-100 MeV",data,-1.8,-1.5,149754,389.042
+"crystals, 30-100 MeV",data,-1.5,-1.2,232360,484.716
+"crystals, 30-100 MeV",data,-1.2,-0.9,318944,567.794
+"crystals, 30-100 MeV",data,-0.9,-0.6,355468,599.493
+"crystals, 30-100 MeV",data,-0.6,-0.3,306033,556.335
+"crystals, 30-100 MeV",data,-0.3,0,207342,457.952
+"crystals, 30-100 MeV",data,0,0.3,119456,347.549
+"crystals, 30-100 MeV",data,0.3,0.6,62337,251.04
+"crystals, 30-100 MeV",data,0.6,0.9,31588,178.706
+"crystals, 30-100 MeV",data,0.9,1.2,15703,126.123
+"crystals, 30-100 MeV",data,1.2,1.5,7960,89.5545
+"crystals, 30-100 MeV",data,1.5,1.8,4166,64.9153
+"crystals, 30-100 MeV",data,1.8,2.1,2284,48.0208
+"crystals, 30-100 MeV",data,2.1,2.4,1320,36.524
+"crystals, 30-100 MeV",data,2.4,2.7,801,28.4429
+"crystals, 30-100 MeV",data,2.7,3,528,23.3238
+"crystals, 30-100 MeV",data,3,3.3,348,18.7617
+"crystals, 30-100 MeV",data,3.3,3.6,267,16.5831
+"crystals, 30-100 MeV",data,3.6,3.9,202,14.3527
+"crystals, 30-100 MeV",data,3.9,4.2,158,12.6491
+"crystals, 30-100 MeV",data,4.2,4.5,130,11.4891
+"crystals, 30-100 MeV",data,4.5,4.8,145,12.1244
+"crystals, 30-100 MeV",data,4.8,5.1,102,10.2956
+"crystals, 30-100 MeV",data,5.1,5.4,87,9.32738
+"crystals, 30-100 MeV",data,5.4,5.7,58,7.74597
+"crystals, 30-100 MeV",data,5.7,6,66,8.12404
+"crystals, 30-100 MeV",simulation,-6,-5.7,0,5.63587
+"crystals, 30-100 MeV",simulation,-5.7,-5.4,0,5.63587
+"crystals, 30-100 MeV",simulation,-5.4,-5.1,0,5.63587
+"crystals, 30-100 MeV",simulation,-5.1,-4.8,0,5.63587
+"crystals, 30-100 MeV",simulation,-4.8,-4.5,0,5.63587
+"crystals, 30-100 MeV",simulation,-4.5,-4.2,0,5.63587
+"crystals, 30-100 MeV",simulation,-4.2,-3.9,0,5.63587
+"crystals, 30-100 MeV",simulation,-3.9,-3.6,0,5.63587
+"crystals, 30-100 MeV",simulation,-3.6,-3.3,0,5.63587
+"crystals, 30-100 MeV",simulation,-3.3,-3,0,5.63587
+"crystals, 30-100 MeV",simulation,-3,-2.7,0,5.63587
+"crystals, 30-100 MeV",simulation,-2.7,-2.4,135.261,27.61
+"crystals, 30-100 MeV",simulation,-2.4,-2.1,693.212,62.5048
+"crystals, 30-100 MeV",simulation,-2.1,-1.8,4153.64,153.001
+"crystals, 30-100 MeV",simulation,-1.8,-1.5,16986.5,309.922
+"crystals, 30-100 MeV",simulation,-1.5,-1.2,54983.6,556.954
+"crystals, 30-100 MeV",simulation,-1.2,-0.9,136202,876.935
+"crystals, 30-100 MeV",simulation,-0.9,-0.6,253975,1197.65
+"crystals, 30-100 MeV",simulation,-0.6,-0.3,379441,1463.68
+"crystals, 30-100 MeV",simulation,-0.3,0,425114,1549.67
+"crystals, 30-100 MeV",simulation,0,0.3,362561,1430.86
+"crystals, 30-100 MeV",simulation,0.3,0.6,238713,1161.04
+"crystals, 30-100 MeV",simulation,0.6,0.9,120703,825.631
+"crystals, 30-100 MeV",simulation,0.9,1.2,47764,519.265
+"crystals, 30-100 MeV",simulation,1.2,1.5,13802.2,279.132
+"crystals, 30-100 MeV",simulation,1.5,1.8,3544.96,141.347
+"crystals, 30-100 MeV",simulation,1.8,2.1,721.391,63.7626
+"crystals, 30-100 MeV",simulation,2.1,2.4,236.707,36.5246
+"crystals, 30-100 MeV",simulation,2.4,2.7,73.2663,21.8276
+"crystals, 30-100 MeV",simulation,2.7,3,95.8098,23.2373
+"crystals, 30-100 MeV",simulation,3,3.3,61.9946,18.6921
+"crystals, 30-100 MeV",simulation,3.3,3.6,84.5381,21.8276
+"crystals, 30-100 MeV",simulation,3.6,3.9,33.8152,13.805
+"crystals, 30-100 MeV",simulation,3.9,4.2,28.1794,12.6022
+"crystals, 30-100 MeV",simulation,4.2,4.5,56.3587,17.8222
+"crystals, 30-100 MeV",simulation,4.5,4.8,50.7228,16.9076
+"crystals, 30-100 MeV",simulation,4.8,5.1,28.1794,12.6022
+"crystals, 30-100 MeV",simulation,5.1,5.4,22.5435,11.2717
+"crystals, 30-100 MeV",simulation,5.4,5.7,39.4511,14.9111
+"crystals, 30-100 MeV",simulation,5.7,6,5.63587,5.63587
+"crystals, 0.1-0.3 GeV",data,-6,-5.7,322,18
+"crystals, 0.1-0.3 GeV",data,-5.7,-5.4,125,11.1803
+"crystals, 0.1-0.3 GeV",data,-5.4,-5.1,41,6.40312
+"crystals, 0.1-0.3 GeV",data,-5.1,-4.8,9,3
+"crystals, 0.1-0.3 GeV",data,-4.8,-4.5,4,2
+"crystals, 0.1-0.3 GeV",data,-4.5,-4.2,10,3.16228
+"crystals, 0.1-0.3 GeV",data,-4.2,-3.9,33,5.74456
+"crystals, 0.1-0.3 GeV",data,-3.9,-3.6,72,8.48528
+"crystals, 0.1-0.3 GeV",data,-3.6,-3.3,163,12.7671
+"crystals, 0.1-0.3 GeV",data,-3.3,-3,387,19.7737
+"crystals, 0.1-0.3 GeV",data,-3,-2.7,703,26.8887
+"crystals, 0.1-0.3 GeV",data,-2.7,-2.4,1157,34.2199
+"crystals, 0.1-0.3 GeV",data,-2.4,-2.1,2126,46.5403
+"crystals, 0.1-0.3 GeV",data,-2.1,-1.8,4474,67.3647
+"crystals, 0.1-0.3 GeV",data,-1.8,-1.5,11128,106.123
+"crystals, 0.1-0.3 GeV",data,-1.5,-1.2,33023,182.787
+"crystals, 0.1-0.3 GeV",data,-1.2,-0.9,93311,307.342
+"crystals, 0.1-0.3 GeV",data,-0.9,-0.6,203924,454.156
+"crystals, 0.1-0.3 GeV",data,-0.6,-0.3,259334,511.939
+"crystals, 0.1-0.3 GeV",data,-0.3,0,170026,414.731
+"crystals, 0.1-0.3 GeV",data,0,0.3,61115,248.723
+"crystals, 0.1-0.3 GeV",data,0.3,0.6,13210,115.698
+"crystals, 0.1-0.3 GeV",data,0.6,0.9,2100,46.2169
+"crystals, 0.1-0.3 GeV",data,0.9,1.2,344,18.7083
+"crystals, 0.1-0.3 GeV",data,1.2,1.5,83,9.21954
+"crystals, 0.1-0.3 GeV",data,1.5,1.8,53,7.68115
+"crystals, 0.1-0.3 GeV",data,1.8,2.1,28,5.47723
+"crystals, 0.1-0.3 GeV",data,2.1,2.4,24,4.89898
+"crystals, 0.1-0.3 GeV",data,2.4,2.7,19,4.58258
+"crystals, 0.1-0.3 GeV",data,2.7,3,16,4
+"crystals, 0.1-0.3 GeV",data,3,3.3,16,4.24264
+"crystals, 0.1-0.3 GeV",data,3.3,3.6,14,3.74166
+"crystals, 0.1-0.3 GeV",data,3.6,3.9,10,3.16228
+"crystals, 0.1-0.3 GeV",data,3.9,4.2,15,3.87298
+"crystals, 0.1-0.3 GeV",data,4.2,4.5,14,3.74166
+"crystals, 0.1-0.3 GeV",data,4.5,4.8,14,3.74166
+"crystals, 0.1-0.3 GeV",data,4.8,5.1,20,4.47214
+"crystals, 0.1-0.3 GeV",data,5.1,5.4,9,3
+"crystals, 0.1-0.3 GeV",data,5.4,5.7,9,3
+"crystals, 0.1-0.3 GeV",data,5.7,6,3,1.73205
+"crystals, 0.1-0.3 GeV",simulation,-6,-5.7,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,-5.7,-5.4,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,-5.4,-5.1,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,-5.1,-4.8,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,-4.8,-4.5,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,-4.5,-4.2,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,-4.2,-3.9,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,-3.9,-3.6,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,-3.6,-3.3,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,-3.3,-3,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,-3,-2.7,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,-2.7,-2.4,16.7301,9.6591
+"crystals, 0.1-0.3 GeV",simulation,-2.4,-2.1,234.221,36.1411
+"crystals, 0.1-0.3 GeV",simulation,-2.1,-1.8,1405.32,88.5271
+"crystals, 0.1-0.3 GeV",simulation,-1.8,-1.5,6474.53,190.017
+"crystals, 0.1-0.3 GeV",simulation,-1.5,-1.2,21057.6,342.955
+"crystals, 0.1-0.3 GeV",simulation,-1.2,-0.9,54116.2,549.862
+"crystals, 0.1-0.3 GeV",simulation,-0.9,-0.6,103765,761.478
+"crystals, 0.1-0.3 GeV",simulation,-0.6,-0.3,156259,934.424
+"crystals, 0.1-0.3 GeV",simulation,-0.3,0,176937,994.591
+"crystals, 0.1-0.3 GeV",simulation,0,0.3,153777,927.224
+"crystals, 0.1-0.3 GeV",simulation,0.3,0.6,102873,758.45
+"crystals, 0.1-0.3 GeV",simulation,0.6,0.9,52309.3,540.565
+"crystals, 0.1-0.3 GeV",simulation,0.9,1.2,20427.4,337.7
+"crystals, 0.1-0.3 GeV",simulation,1.2,1.5,5972.63,182.503
+"crystals, 0.1-0.3 GeV",simulation,1.5,1.8,1528.01,92.3106
+"crystals, 0.1-0.3 GeV",simulation,1.8,2.1,239.798,36.5688
+"crystals, 0.1-0.3 GeV",simulation,2.1,2.4,55.7669,17.635
+"crystals, 0.1-0.3 GeV",simulation,2.4,2.7,22.3067,11.1534
+"crystals, 0.1-0.3 GeV",simulation,2.7,3,5.57669,5.57669
+"crystals, 0.1-0.3 GeV",simulation,3,3.3,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,3.3,3.6,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,3.6,3.9,5.57669,5.57669
+"crystals, 0.1-0.3 GeV",simulation,3.9,4.2,5.57669,5.57669
+"crystals, 0.1-0.3 GeV",simulation,4.2,4.5,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,4.5,4.8,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,4.8,5.1,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,5.1,5.4,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,5.4,5.7,0,5.57669
+"crystals, 0.1-0.3 GeV",simulation,5.7,6,0,5.57669
+"crystals, 0.3-1 GeV",data,-6,-5.7,59,7.81025
+"crystals, 0.3-1 GeV",data,-5.7,-5.4,39,6.245
+"crystals, 0.3-1 GeV",data,-5.4,-5.1,13,3.60555
+"crystals, 0.3-1 GeV",data,-5.1,-4.8,5,2.23607
+"crystals, 0.3-1 GeV",data,-4.8,-4.5,1,1
+"crystals, 0.3-1 GeV",data,-4.5,-4.2,0,1.41421
+"crystals, 0.3-1 GeV",data,-4.2,-3.9,2,1.41421
+"crystals, 0.3-1 GeV",data,-3.9,-3.6,3,1.73205
+"crystals, 0.3-1 GeV",data,-3.6,-3.3,10,3.4641
+"crystals, 0.3-1 GeV",data,-3.3,-3,19,4.3589
+"crystals, 0.3-1 GeV",data,-3,-2.7,36,6
+"crystals, 0.3-1 GeV",data,-2.7,-2.4,62,8.12404
+"crystals, 0.3-1 GeV",data,-2.4,-2.1,123,11.1803
+"crystals, 0.3-1 GeV",data,-2.1,-1.8,281,17
+"crystals, 0.3-1 GeV",data,-1.8,-1.5,748,27.6405
+"crystals, 0.3-1 GeV",data,-1.5,-1.2,2295,48.2183
+"crystals, 0.3-1 GeV",data,-1.2,-0.9,10954,105.281
+"crystals, 0.3-1 GeV",data,-0.9,-0.6,45941,215.576
+"crystals, 0.3-1 GeV",data,-0.6,-0.3,133368,367.222
+"crystals, 0.3-1 GeV",data,-0.3,0,152023,391.866
+"crystals, 0.3-1 GeV",data,0,0.3,53288,231.953
+"crystals, 0.3-1 GeV",data,0.3,0.6,7350,86.1626
+"crystals, 0.3-1 GeV",data,0.6,0.9,751,27.4408
+"crystals, 0.3-1 GeV",data,0.9,1.2,109,10.6301
+"crystals, 0.3-1 GeV",data,1.2,1.5,43,6.7082
+"crystals, 0.3-1 GeV",data,1.5,1.8,24,4.89898
+"crystals, 0.3-1 GeV",data,1.8,2.1,24,4.89898
+"crystals, 0.3-1 GeV",data,2.1,2.4,20,4.47214
+"crystals, 0.3-1 GeV",data,2.4,2.7,16,4
+"crystals, 0.3-1 GeV",data,2.7,3,7,2.64575
+"crystals, 0.3-1 GeV",data,3,3.3,7,2.64575
+"crystals, 0.3-1 GeV",data,3.3,3.6,1,1
+"crystals, 0.3-1 GeV",data,3.6,3.9,3,1.73205
+"crystals, 0.3-1 GeV",data,3.9,4.2,10,3.4641
+"crystals, 0.3-1 GeV",data,4.2,4.5,3,1.73205
+"crystals, 0.3-1 GeV",data,4.5,4.8,8,2.82843
+"crystals, 0.3-1 GeV",data,4.8,5.1,8,2.82843
+"crystals, 0.3-1 GeV",data,5.1,5.4,10,3.16228
+"crystals, 0.3-1 GeV",data,5.4,5.7,7,2.64575
+"crystals, 0.3-1 GeV",data,5.7,6,2,1.41421
+"crystals, 0.3-1 GeV",simulation,-6,-5.7,0,5.76119
+"crystals, 0.3-1 GeV",simulation,-5.7,-5.4,0,5.76119
+"crystals, 0.3-1 GeV",simulation,-5.4,-5.1,0,5.76119
+"crystals, 0.3-1 GeV",simulation,-5.1,-4.8,0,5.76119
+"crystals, 0.3-1 GeV",simulation,-4.8,-4.5,0,5.76119
+"crystals, 0.3-1 GeV",simulation,-4.5,-4.2,0,5.76119
+"crystals, 0.3-1 GeV",simulation,-4.2,-3.9,0,5.76119
+"crystals, 0.3-1 GeV",simulation,-3.9,-3.6,0,5.76119
+"crystals, 0.3-1 GeV",simulation,-3.6,-3.3,0,5.76119
+"crystals, 0.3-1 GeV",simulation,-3.3,-3,0,5.76119
+"crystals, 0.3-1 GeV",simulation,-3,-2.7,0,5.76119
+"crystals, 0.3-1 GeV",simulation,-2.7,-2.4,11.5224,8.14755
+"crystals, 0.3-1 GeV",simulation,-2.4,-2.1,92.179,23.0447
+"crystals, 0.3-1 GeV",simulation,-2.1,-1.8,645.253,61.5126
+"crystals, 0.3-1 GeV",simulation,-1.8,-1.5,2408.18,117.788
+"crystals, 0.3-1 GeV",simulation,-1.5,-1.2,8532.32,221.862
+"crystals, 0.3-1 GeV",simulation,-1.2,-0.9,23442.3,367.589
+"crystals, 0.3-1 GeV",simulation,-0.9,-0.6,47178.3,521.857
+"crystals, 0.3-1 GeV",simulation,-0.6,-0.3,71317.7,641.771
+"crystals, 0.3-1 GeV",simulation,-0.3,0,82978.4,692.038
+"crystals, 0.3-1 GeV",simulation,0,0.3,75725,661.358
+"crystals, 0.3-1 GeV",simulation,0.3,0.6,52709.1,551.541
+"crystals, 0.3-1 GeV",simulation,0.6,0.9,27348.3,397.355
+"crystals, 0.3-1 GeV",simulation,0.9,1.2,10756.1,248.934
+"crystals, 0.3-1 GeV",simulation,1.2,1.5,3450.95,141.002
+"crystals, 0.3-1 GeV",simulation,1.5,1.8,892.984,71.7262
+"crystals, 0.3-1 GeV",simulation,1.8,2.1,161.313,30.4853
+"crystals, 0.3-1 GeV",simulation,2.1,2.4,23.0447,11.5224
+"crystals, 0.3-1 GeV",simulation,2.4,2.7,0,5.76119
+"crystals, 0.3-1 GeV",simulation,2.7,3,0,5.76119
+"crystals, 0.3-1 GeV",simulation,3,3.3,0,5.76119
+"crystals, 0.3-1 GeV",simulation,3.3,3.6,0,5.76119
+"crystals, 0.3-1 GeV",simulation,3.6,3.9,0,5.76119
+"crystals, 0.3-1 GeV",simulation,3.9,4.2,0,5.76119
+"crystals, 0.3-1 GeV",simulation,4.2,4.5,0,5.76119
+"crystals, 0.3-1 GeV",simulation,4.5,4.8,0,5.76119
+"crystals, 0.3-1 GeV",simulation,4.8,5.1,0,5.76119
+"crystals, 0.3-1 GeV",simulation,5.1,5.4,0,5.76119
+"crystals, 0.3-1 GeV",simulation,5.4,5.7,0,5.76119
+"crystals, 0.3-1 GeV",simulation,5.7,6,0,5.76119
+"crystals, above 1 GeV",data,-6,-5.7,11,3.31662
+"crystals, above 1 GeV",data,-5.7,-5.4,2,1.41421
+"crystals, above 1 GeV",data,-5.4,-5.1,1,1
+"crystals, above 1 GeV",data,-5.1,-4.8,2,1.41421
+"crystals, above 1 GeV",data,-4.8,-4.5,0,1
+"crystals, above 1 GeV",data,-4.5,-4.2,0,1
+"crystals, above 1 GeV",data,-4.2,-3.9,0,1
+"crystals, above 1 GeV",data,-3.9,-3.6,2,1.41421
+"crystals, above 1 GeV",data,-3.6,-3.3,1,1
+"crystals, above 1 GeV",data,-3.3,-3,0,1
+"crystals, above 1 GeV",data,-3,-2.7,3,1.73205
+"crystals, above 1 GeV",data,-2.7,-2.4,5,2.23607
+"crystals, above 1 GeV",data,-2.4,-2.1,7,2.64575
+"crystals, above 1 GeV",data,-2.1,-1.8,7,3
+"crystals, above 1 GeV",data,-1.8,-1.5,25,5
+"crystals, above 1 GeV",data,-1.5,-1.2,94,9.69536
+"crystals, above 1 GeV",data,-1.2,-0.9,561,23.8537
+"crystals, above 1 GeV",data,-0.9,-0.6,4150,64.8074
+"crystals, above 1 GeV",data,-0.6,-0.3,21404,147.167
+"crystals, above 1 GeV",data,-0.3,0,55848,237.748
+"crystals, above 1 GeV",data,0,0.3,28748,170.452
+"crystals, above 1 GeV",data,0.3,0.6,4456,67.1565
+"crystals, above 1 GeV",data,0.6,0.9,534,23.1948
+"crystals, above 1 GeV",data,0.9,1.2,74,8.60233
+"crystals, above 1 GeV",data,1.2,1.5,13,3.60555
+"crystals, above 1 GeV",data,1.5,1.8,6,2.44949
+"crystals, above 1 GeV",data,1.8,2.1,5,2.23607
+"crystals, above 1 GeV",data,2.1,2.4,2,1.41421
+"crystals, above 1 GeV",data,2.4,2.7,6,2.44949
+"crystals, above 1 GeV",data,2.7,3,2,1.41421
+"crystals, above 1 GeV",data,3,3.3,4,2
+"crystals, above 1 GeV",data,3.3,3.6,1,1
+"crystals, above 1 GeV",data,3.6,3.9,2,1.41421
+"crystals, above 1 GeV",data,3.9,4.2,2,1.41421
+"crystals, above 1 GeV",data,4.2,4.5,1,1
+"crystals, above 1 GeV",data,4.5,4.8,0,1
+"crystals, above 1 GeV",data,4.8,5.1,0,1
+"crystals, above 1 GeV",data,5.1,5.4,0,1
+"crystals, above 1 GeV",data,5.4,5.7,5,2.23607
+"crystals, above 1 GeV",data,5.7,6,0,1
+"crystals, above 1 GeV",simulation,-6,-5.7,0,6.18219
+"crystals, above 1 GeV",simulation,-5.7,-5.4,0,6.18219
+"crystals, above 1 GeV",simulation,-5.4,-5.1,0,6.18219
+"crystals, above 1 GeV",simulation,-5.1,-4.8,0,6.18219
+"crystals, above 1 GeV",simulation,-4.8,-4.5,0,6.18219
+"crystals, above 1 GeV",simulation,-4.5,-4.2,0,6.18219
+"crystals, above 1 GeV",simulation,-4.2,-3.9,0,6.18219
+"crystals, above 1 GeV",simulation,-3.9,-3.6,0,6.18219
+"crystals, above 1 GeV",simulation,-3.6,-3.3,0,6.18219
+"crystals, above 1 GeV",simulation,-3.3,-3,0,6.18219
+"crystals, above 1 GeV",simulation,-3,-2.7,0,6.18219
+"crystals, above 1 GeV",simulation,-2.7,-2.4,0,6.18219
+"crystals, above 1 GeV",simulation,-2.4,-2.1,18.5466,10.7079
+"crystals, above 1 GeV",simulation,-2.1,-1.8,117.462,26.9475
+"crystals, above 1 GeV",simulation,-1.8,-1.5,587.308,60.2565
+"crystals, above 1 GeV",simulation,-1.5,-1.2,2324.5,119.877
+"crystals, above 1 GeV",simulation,-1.2,-0.9,5780.34,189.24
+"crystals, above 1 GeV",simulation,-0.9,-0.6,12141.8,273.976
+"crystals, above 1 GeV",simulation,-0.6,-0.3,18503.3,338.782
+"crystals, above 1 GeV",simulation,-0.3,0,23498.5,381.747
+"crystals, above 1 GeV",simulation,0,0.3,22830.8,375.997
+"crystals, above 1 GeV",simulation,0.3,0.6,16049,315.231
+"crystals, above 1 GeV",simulation,0.6,0.9,8655.06,231.646
+"crystals, above 1 GeV",simulation,0.9,1.2,3783.5,152.939
+"crystals, above 1 GeV",simulation,1.2,1.5,1230.26,87.2105
+"crystals, above 1 GeV",simulation,1.5,1.8,389.478,49.0696
+"crystals, above 1 GeV",simulation,1.8,2.1,55.6397,18.5466
+"crystals, above 1 GeV",simulation,2.1,2.4,18.5466,10.7079
+"crystals, above 1 GeV",simulation,2.4,2.7,0,6.18219
+"crystals, above 1 GeV",simulation,2.7,3,0,6.18219
+"crystals, above 1 GeV",simulation,3,3.3,0,6.18219
+"crystals, above 1 GeV",simulation,3.3,3.6,0,6.18219
+"crystals, above 1 GeV",simulation,3.6,3.9,0,6.18219
+"crystals, above 1 GeV",simulation,3.9,4.2,0,6.18219
+"crystals, above 1 GeV",simulation,4.2,4.5,0,6.18219
+"crystals, above 1 GeV",simulation,4.5,4.8,0,6.18219
+"crystals, above 1 GeV",simulation,4.8,5.1,0,6.18219
+"crystals, above 1 GeV",simulation,5.1,5.4,0,6.18219
+"crystals, above 1 GeV",simulation,5.4,5.7,0,6.18219
+"crystals, above 1 GeV",simulation,5.7,6,0,6.18219

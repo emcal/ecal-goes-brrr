@@ -1,0 +1,104 @@
+panel,series,x_low,x_high,y,error
+"crystals, 30-100 MeV",data,-150,-137,29669,172.247
+"crystals, 30-100 MeV",data,-137,-124,41105,202.744
+"crystals, 30-100 MeV",data,-124,-111,224722,474.049
+"crystals, 30-100 MeV",data,-111,-98,608769,780.237
+"crystals, 30-100 MeV",data,-98,-85,546183,739.042
+"crystals, 30-100 MeV",data,-85,-72,544588,737.962
+"crystals, 30-100 MeV",data,-72,-59,613807,783.458
+"crystals, 30-100 MeV",data,-59,-46,645574,803.476
+"crystals, 30-100 MeV",data,-46,-33,601513,775.573
+"crystals, 30-100 MeV",data,-33,-20,606319,778.665
+"crystals, 30-100 MeV",data,-20,-7,652633,807.857
+"crystals, 30-100 MeV",data,-7,6,1.27281e+07,3567.65
+"crystals, 30-100 MeV",data,6,19,672836,820.266
+"crystals, 30-100 MeV",data,19,32,618454,786.418
+"crystals, 30-100 MeV",data,32,45,648106,805.05
+"crystals, 30-100 MeV",data,45,58,658227,811.312
+"crystals, 30-100 MeV",data,58,71,570814,755.522
+"crystals, 30-100 MeV",data,71,84,547308,739.803
+"crystals, 30-100 MeV",data,84,97,570988,755.637
+"crystals, 30-100 MeV",data,97,110,600715,775.058
+"crystals, 30-100 MeV",data,110,123,541275,735.714
+"crystals, 30-100 MeV",data,123,136,527259,726.126
+"crystals, 30-100 MeV",data,136,149,553175,743.757
+"crystals, 30-100 MeV",data,149,162,596473,772.317
+"crystals, 30-100 MeV",data,162,175,538301,733.69
+"crystals, 30-100 MeV",data,175,188,516664,718.793
+"crystals, 30-100 MeV",data,188,201,538433,733.78
+"crystals, 30-100 MeV",data,201,214,577150,759.704
+"crystals, 30-100 MeV",data,214,227,430754,656.319
+"crystals, 30-100 MeV",data,227,240,95554,309.118
+"crystals, 30-100 MeV",data,240,253,26250,162.019
+"crystals, 30-100 MeV",data,253,266,13258,115.143
+"crystals, 30-100 MeV",data,266,279,4821,69.4334
+"crystals, 30-100 MeV",data,279,292,1125,33.541
+"crystals, 30-100 MeV",data,292,305,607,24.6374
+"crystals, 30-100 MeV",data,305,318,224,14.9666
+"crystals, 30-100 MeV",data,318,331,58,7.61577
+"crystals, 30-100 MeV",data,331,344,2,1.41421
+"crystals, 30-100 MeV",data,-150,-137,29669,172.247
+"crystals, 30-100 MeV",data,-137,-124,41105,202.744
+"crystals, 30-100 MeV",data,-124,-111,224722,474.049
+"crystals, 30-100 MeV",data,-111,-98,608769,780.237
+"crystals, 30-100 MeV",data,-98,-85,546183,739.042
+"crystals, 30-100 MeV",data,-85,-72,544588,737.962
+"crystals, 30-100 MeV",data,-72,-59,613807,783.458
+"crystals, 30-100 MeV",data,-59,-46,645574,803.476
+"crystals, 30-100 MeV",data,-46,-33,601513,775.573
+"crystals, 30-100 MeV",data,-33,-20,606319,778.665
+"crystals, 30-100 MeV",data,-20,-7,652633,807.857
+"crystals, 30-100 MeV",data,-7,6,1.27281e+07,3567.65
+"crystals, 30-100 MeV",data,6,19,672836,820.266
+"crystals, 30-100 MeV",data,19,32,618454,786.418
+"crystals, 30-100 MeV",data,32,45,648106,805.05
+"crystals, 30-100 MeV",data,45,58,658227,811.312
+"crystals, 30-100 MeV",data,58,71,570814,755.522
+"crystals, 30-100 MeV",data,71,84,547308,739.803
+"crystals, 30-100 MeV",data,84,97,570988,755.637
+"crystals, 30-100 MeV",data,97,110,600715,775.058
+"crystals, 30-100 MeV",data,110,123,541275,735.714
+"crystals, 30-100 MeV",data,123,136,527259,726.126
+"crystals, 30-100 MeV",data,136,149,553175,743.757
+"crystals, 30-100 MeV",data,149,162,596473,772.317
+"crystals, 30-100 MeV",data,162,175,538301,733.69
+"crystals, 30-100 MeV",data,175,188,516664,718.793
+"crystals, 30-100 MeV",data,188,201,538433,733.78
+"crystals, 30-100 MeV",data,201,214,577150,759.704
+"crystals, 30-100 MeV",data,214,227,430754,656.319
+"crystals, 30-100 MeV",data,227,240,95554,309.118
+"crystals, 30-100 MeV",data,240,253,26250,162.019
+"crystals, 30-100 MeV",data,253,266,13258,115.143
+"crystals, 30-100 MeV",data,266,279,4821,69.4334
+"crystals, 30-100 MeV",data,279,292,1125,33.541
+"crystals, 30-100 MeV",data,292,305,607,24.6374
+"crystals, 30-100 MeV",data,305,318,224,14.9666
+"crystals, 30-100 MeV",data,318,331,58,7.61577
+"crystals, 30-100 MeV",data,331,344,2,1.41421
+"crystals, 30-100 MeV",with fix,-124,-111,294594,64285.6
+"crystals, 30-100 MeV",with fix,-111,-98,729470,101159
+"crystals, 30-100 MeV",with fix,-98,-85,631272,94104.5
+"crystals, 30-100 MeV",with fix,-85,-72,603216,91989.5
+"crystals, 30-100 MeV",with fix,-72,-59,561131,88722.6
+"crystals, 30-100 MeV",with fix,-59,-46,715442,100182
+"crystals, 30-100 MeV",with fix,-46,-33,617244,93053
+"crystals, 30-100 MeV",with fix,-33,-20,673357,97190.7
+"crystals, 30-100 MeV",with fix,-20,-7,336678,68724.2
+"crystals, 30-100 MeV",with fix,-7,6,1.39722e+07,442725
+"crystals, 30-100 MeV",with fix,6,19,434876,78106.1
+"crystals, 30-100 MeV",with fix,19,32,476961,81798.2
+"crystals, 30-100 MeV",with fix,32,45,659329,96173
+"crystals, 30-100 MeV",with fix,45,58,420848,76836
+"crystals, 30-100 MeV",with fix,58,71,603216,91989.5
+"crystals, 30-100 MeV",with fix,71,84,392792,74230.6
+"crystals, 30-100 MeV",with fix,84,97,462933,80586.3
+"crystals, 30-100 MeV",with fix,97,110,462933,80586.3
+"crystals, 30-100 MeV",with fix,110,123,701414,99194.9
+"crystals, 30-100 MeV",with fix,123,136,505018,84169.6
+"crystals, 30-100 MeV",with fix,136,149,462933,80586.3
+"crystals, 30-100 MeV",with fix,149,162,743498,102127
+"crystals, 30-100 MeV",with fix,162,175,505018,84169.6
+"crystals, 30-100 MeV",with fix,175,188,434876,78106.1
+"crystals, 30-100 MeV",with fix,188,201,462933,80586.3
+"crystals, 30-100 MeV",with fix,201,214,490989,82992.4
+"crystals, 30-100 MeV",with fix,214,227,168339,48595.4

@@ -1,0 +1,9 @@
+criterion,series,bin,value,error
+T10-C,data,"crystals, 0.5-1 GeV",0.901819,0.00706184
+T10-C,simulation,"crystals, 0.5-1 GeV",1.39104,0.0153584
+T10-C,data,"crystals, 1-2 GeV",0.819712,0.0036647
+T10-C,simulation,"crystals, 1-2 GeV",1.35693,0.0112059
+T10-C,data,"crystals, 2-4 GeV",0.781139,0.00301037
+T10-C,simulation,"crystals, 2-4 GeV",1.38778,0.0100662
+T10-C,data,"crystals, above 4 GeV",0.779436,0.00274201
+T10-C,simulation,"crystals, above 4 GeV",1.36694,0.00556695

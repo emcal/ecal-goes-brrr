@@ -1,0 +1,9 @@
+criterion,series,bin,value,error
+T12-C,data,"crystals, 30-100 MeV",0.529238,0.00286289
+T12-C,simulation,"crystals, 30-100 MeV",0.00239234,0.00163535
+T12-C,data,"crystals, 0.1-0.3 GeV",0.402375,0.00203548
+T12-C,simulation,"crystals, 0.1-0.3 GeV",0,0.00290698
+T12-C,data,"crystals, 0.3-1 GeV",0.207409,0.000862066
+T12-C,simulation,"crystals, 0.3-1 GeV",0,0.00568182
+T12-C,data,"crystals, above 1 GeV",0.0921753,0.00304598
+T12-C,simulation,"crystals, above 1 GeV",0,0.00595238

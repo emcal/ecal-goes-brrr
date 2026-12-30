@@ -1,0 +1,13 @@
+criterion,series,bin,value,error
+T03-G,data,"glass, 30-100 MeV",0.1321,0.000818843
+T03-G,before,"glass, 30-100 MeV",6.62993e-05,2.53789e-05
+T03-G,with fix,"glass, 30-100 MeV",0.0563385,0.000430087
+T03-G,data,"glass, 0.1-0.3 GeV",0.0041717,0.000187944
+T03-G,before,"glass, 0.1-0.3 GeV",0,1.71972e-05
+T03-G,with fix,"glass, 0.1-0.3 GeV",0.000237151,0.0001032
+T03-G,data,"glass, 0.3-1 GeV",0.00256674,0.000145073
+T03-G,before,"glass, 0.3-1 GeV",0,2.98294e-05
+T03-G,with fix,"glass, 0.3-1 GeV",0,2.92937e-05
+T03-G,data,"glass, above 1 GeV",0.00220143,0.000119417
+T03-G,before,"glass, above 1 GeV",0,3.40959e-05
+T03-G,with fix,"glass, above 1 GeV",0,3.36916e-05

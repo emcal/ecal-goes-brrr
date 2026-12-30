@@ -1,0 +1,25 @@
+criterion,series,bin,value,error
+T01-C,data,"crystals, 30-100 MeV",0.72665,0.00240252
+T01-C,before,"crystals, 30-100 MeV",1.20904,0.00078369
+T01-C,after wave 1,"crystals, 30-100 MeV",1.21163,0.00141778
+T01-C,data,"crystals, 0.1-0.3 GeV",1.04136,0.00144646
+T01-C,before,"crystals, 0.1-0.3 GeV",1.22368,0.0012952
+T01-C,after wave 1,"crystals, 0.1-0.3 GeV",1.22541,0.00149676
+T01-C,data,"crystals, 0.3-1 GeV",1.27629,0.000905469
+T01-C,before,"crystals, 0.3-1 GeV",1.28515,0.00287354
+T01-C,after wave 1,"crystals, 0.3-1 GeV",1.28641,0.00147848
+T01-C,data,"crystals, above 1 GeV",1.48789,0.000854421
+T01-C,before,"crystals, above 1 GeV",1.35877,0.00146808
+T01-C,after wave 1,"crystals, above 1 GeV",1.36355,0.00105921
+T02-C,data,"crystals, 30-100 MeV",0.728535,0.00338328
+T02-C,before,"crystals, 30-100 MeV",0.422381,0.000751701
+T02-C,after wave 1,"crystals, 30-100 MeV",0.847036,0.00155167
+T02-C,data,"crystals, 0.1-0.3 GeV",0.368778,0.00115234
+T02-C,before,"crystals, 0.1-0.3 GeV",0.41998,0.00104522
+T02-C,after wave 1,"crystals, 0.1-0.3 GeV",0.390465,0.00106148
+T02-C,data,"crystals, 0.3-1 GeV",0.264712,0.000967024
+T02-C,before,"crystals, 0.3-1 GeV",0.424853,0.00159483
+T02-C,after wave 1,"crystals, 0.3-1 GeV",0.262651,0.000995174
+T02-C,data,"crystals, above 1 GeV",0.235378,0.000655068
+T02-C,before,"crystals, above 1 GeV",0.417278,0.00124972
+T02-C,after wave 1,"crystals, above 1 GeV",0.200967,0.000655867

@@ -1,0 +1,3 @@
+criterion,series,bin,value,error
+H06-C,data,all,8.66673,0.0818123
+H06-C,simulation,all,0.026455,0.0125057

@@ -1,0 +1,101 @@
+panel,series,x_low,x_high,y,error
+one photon on each side,data,0.09,0.092,25,5
+one photon on each side,data,0.092,0.094,23,4.79583
+one photon on each side,data,0.094,0.096,13,3.60555
+one photon on each side,data,0.096,0.098,30,5.47723
+one photon on each side,data,0.098,0.1,26,5.09902
+one photon on each side,data,0.1,0.102,41,6.40312
+one photon on each side,data,0.102,0.104,37,6.08276
+one photon on each side,data,0.104,0.106,49,7
+one photon on each side,data,0.106,0.108,54,7.34847
+one photon on each side,data,0.108,0.11,55,7.4162
+one photon on each side,data,0.11,0.112,71,8.42615
+one photon on each side,data,0.112,0.114,85,9.21954
+one photon on each side,data,0.114,0.116,149,12.2066
+one photon on each side,data,0.116,0.118,228,15.0997
+one photon on each side,data,0.118,0.12,388,19.6977
+one photon on each side,data,0.12,0.122,698,26.4197
+one photon on each side,data,0.122,0.124,1300,36.0555
+one photon on each side,data,0.124,0.126,2049,45.2659
+one photon on each side,data,0.126,0.128,3324,57.6541
+one photon on each side,data,0.128,0.13,4703,68.5784
+one photon on each side,data,0.13,0.132,6401,80.0062
+one photon on each side,data,0.132,0.134,7569,87
+one photon on each side,data,0.134,0.136,8219,90.6587
+one photon on each side,data,0.136,0.138,8243,90.791
+one photon on each side,data,0.138,0.14,7510,86.6603
+one photon on each side,data,0.14,0.142,6396,79.975
+one photon on each side,data,0.142,0.144,5202,72.1249
+one photon on each side,data,0.144,0.146,4055,63.6789
+one photon on each side,data,0.146,0.148,3081,55.5068
+one photon on each side,data,0.148,0.15,2166,46.5403
+one photon on each side,data,0.15,0.152,1556,39.4462
+one photon on each side,data,0.152,0.154,1068,32.6803
+one photon on each side,data,0.154,0.156,734,27.0924
+one photon on each side,data,0.156,0.158,554,23.5372
+one photon on each side,data,0.158,0.16,432,20.7846
+one photon on each side,data,0.16,0.162,276,16.6132
+one photon on each side,data,0.162,0.164,197,14.0357
+one photon on each side,data,0.164,0.166,158,12.5698
+one photon on each side,data,0.166,0.168,118,10.8628
+one photon on each side,data,0.168,0.17,100,10
+one photon on each side,data,0.17,0.172,63,7.93725
+one photon on each side,data,0.172,0.174,59,7.68115
+one photon on each side,data,0.174,0.176,61,7.81025
+one photon on each side,data,0.176,0.178,55,7.4162
+one photon on each side,data,0.178,0.18,52,7.2111
+one photon on each side,data,0.18,0.182,37,6.08276
+one photon on each side,data,0.182,0.184,39,6.245
+one photon on each side,data,0.184,0.186,34,5.83095
+one photon on each side,data,0.186,0.188,35,5.91608
+one photon on each side,data,0.188,0.19,28,5.2915
+one photon on each side,after wave 1,0.09,0.092,22.911,11.4555
+one photon on each side,after wave 1,0.092,0.094,17.1833,9.92077
+one photon on each side,after wave 1,0.094,0.096,5.72776,5.72776
+one photon on each side,after wave 1,0.096,0.098,11.4555,8.10028
+one photon on each side,after wave 1,0.098,0.1,22.911,11.4555
+one photon on each side,after wave 1,0.1,0.102,17.1833,9.92077
+one photon on each side,after wave 1,0.102,0.104,11.4555,8.10028
+one photon on each side,after wave 1,0.104,0.106,22.911,11.4555
+one photon on each side,after wave 1,0.106,0.108,11.4555,8.10028
+one photon on each side,after wave 1,0.108,0.11,57.2776,18.1128
+one photon on each side,after wave 1,0.11,0.112,45.8221,16.2006
+one photon on each side,after wave 1,0.112,0.114,85.9164,22.1835
+one photon on each side,after wave 1,0.114,0.116,154.65,29.7623
+one photon on each side,after wave 1,0.116,0.118,171.833,31.3722
+one photon on each side,after wave 1,0.118,0.12,435.31,49.9335
+one photon on each side,after wave 1,0.12,0.122,738.881,65.0549
+one photon on each side,after wave 1,0.122,0.124,1483.49,92.1796
+one photon on each side,after wave 1,0.124,0.126,2777.96,126.141
+one photon on each side,after wave 1,0.126,0.128,3952.16,150.456
+one photon on each side,after wave 1,0.128,0.13,5825.13,182.661
+one photon on each side,after wave 1,0.13,0.132,7463.27,206.756
+one photon on each side,after wave 1,0.132,0.134,8580.19,221.687
+one photon on each side,after wave 1,0.134,0.136,8763.47,224.043
+one photon on each side,after wave 1,0.136,0.138,8454.18,220.053
+one photon on each side,after wave 1,0.138,0.14,7543.46,207.863
+one photon on each side,after wave 1,0.14,0.142,5939.69,184.448
+one photon on each side,after wave 1,0.142,0.144,4639.49,163.015
+one photon on each side,after wave 1,0.144,0.146,3385.11,139.245
+one photon on each side,after wave 1,0.146,0.148,2256.74,113.693
+one photon on each side,after wave 1,0.148,0.15,1655.32,97.3719
+one photon on each side,after wave 1,0.15,0.152,996.63,75.5544
+one photon on each side,after wave 1,0.152,0.154,761.792,66.0558
+one photon on each side,after wave 1,0.154,0.156,452.493,50.9095
+one photon on each side,after wave 1,0.156,0.158,320.755,42.8626
+one photon on each side,after wave 1,0.158,0.16,246.294,37.5594
+one photon on each side,after wave 1,0.16,0.162,108.827,24.9667
+one photon on each side,after wave 1,0.162,0.164,108.827,24.9667
+one photon on each side,after wave 1,0.164,0.166,74.4609,20.6517
+one photon on each side,after wave 1,0.166,0.168,57.2776,18.1128
+one photon on each side,after wave 1,0.168,0.17,28.6388,12.8077
+one photon on each side,after wave 1,0.17,0.172,34.3666,14.0301
+one photon on each side,after wave 1,0.172,0.174,22.911,11.4555
+one photon on each side,after wave 1,0.174,0.176,22.911,11.4555
+one photon on each side,after wave 1,0.176,0.178,17.1833,9.92077
+one photon on each side,after wave 1,0.178,0.18,17.1833,9.92077
+one photon on each side,after wave 1,0.18,0.182,0,5.72776
+one photon on each side,after wave 1,0.182,0.184,0,5.72776
+one photon on each side,after wave 1,0.184,0.186,11.4555,8.10028
+one photon on each side,after wave 1,0.186,0.188,0,5.72776
+one photon on each side,after wave 1,0.188,0.19,11.4555,8.10028

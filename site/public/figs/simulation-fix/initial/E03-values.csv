@@ -1,0 +1,3 @@
+criterion,series,bin,value,error
+E03,data,all,1.98694,0.00120632
+E03,simulation,all,2.2328,0.125861

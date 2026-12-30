@@ -1,0 +1,81 @@
+panel,series,x_low,x_high,y,error
+"glass, 10-100 MeV",data,0,0.75,0,1
+"glass, 10-100 MeV",data,0.75,1.5,0,1
+"glass, 10-100 MeV",data,1.5,2.25,0,1
+"glass, 10-100 MeV",data,2.25,3,0,1
+"glass, 10-100 MeV",data,3,3.75,0,1
+"glass, 10-100 MeV",data,3.75,4.5,9,3
+"glass, 10-100 MeV",data,4.5,5.25,22,4.69042
+"glass, 10-100 MeV",data,5.25,6,152,12.3288
+"glass, 10-100 MeV",data,6,6.75,2272,47.6655
+"glass, 10-100 MeV",data,6.75,7.5,3048,55.2087
+"glass, 10-100 MeV",data,7.5,8.25,2762,52.5547
+"glass, 10-100 MeV",data,8.25,9,3272,57.2014
+"glass, 10-100 MeV",data,9,9.75,3580,59.8331
+"glass, 10-100 MeV",data,9.75,10.5,6156,78.4602
+"glass, 10-100 MeV",data,10.5,11.25,48096,219.308
+"glass, 10-100 MeV",data,11.25,12,454000,673.795
+"glass, 10-100 MeV",data,12,12.75,2.01359e+06,1419.01
+"glass, 10-100 MeV",data,12.75,13.5,3.87965e+06,1969.68
+"glass, 10-100 MeV",data,13.5,14.25,6.91906e+06,2630.41
+"glass, 10-100 MeV",data,14.25,15,1.58246e+07,3978.02
+"glass, 10-100 MeV",data,15,15.75,1.06924e+07,3269.93
+"glass, 10-100 MeV",data,15.75,16.5,2.31047e+06,1520.02
+"glass, 10-100 MeV",data,16.5,17.25,123347,351.208
+"glass, 10-100 MeV",data,17.25,18,18001,134.168
+"glass, 10-100 MeV",data,18,18.75,646,25.4165
+"glass, 10-100 MeV",data,18.75,19.5,3,1.73205
+"glass, 10-100 MeV",data,19.5,20.25,1,1
+"glass, 10-100 MeV",data,20.25,21,0,1
+"glass, 10-100 MeV",data,21,21.75,0,1
+"glass, 10-100 MeV",data,21.75,22.5,0,1
+"glass, 10-100 MeV",data,22.5,23.25,0,1
+"glass, 10-100 MeV",data,23.25,24,0,1
+"glass, 10-100 MeV",data,24,24.75,0,1
+"glass, 10-100 MeV",data,24.75,25.5,0,1
+"glass, 10-100 MeV",data,25.5,26.25,0,1
+"glass, 10-100 MeV",data,26.25,27,0,1
+"glass, 10-100 MeV",data,27,27.75,0,1
+"glass, 10-100 MeV",data,27.75,28.5,0,1
+"glass, 10-100 MeV",data,28.5,29.25,0,1
+"glass, 10-100 MeV",data,29.25,30,0,1
+"glass, above 100 MeV",data,0,0.75,0,1
+"glass, above 100 MeV",data,0.75,1.5,0,1
+"glass, above 100 MeV",data,1.5,2.25,0,1
+"glass, above 100 MeV",data,2.25,3,1,1
+"glass, above 100 MeV",data,3,3.75,1,1
+"glass, above 100 MeV",data,3.75,4.5,6,2.44949
+"glass, above 100 MeV",data,4.5,5.25,322,17.9444
+"glass, above 100 MeV",data,5.25,6,85432,292.288
+"glass, above 100 MeV",data,6,6.75,1.21917e+06,1104.16
+"glass, above 100 MeV",data,6.75,7.5,1.67583e+06,1294.54
+"glass, above 100 MeV",data,7.5,8.25,1.46364e+06,1209.81
+"glass, above 100 MeV",data,8.25,9,1.35103e+06,1162.34
+"glass, above 100 MeV",data,9,9.75,1.35115e+06,1162.39
+"glass, above 100 MeV",data,9.75,10.5,1.43664e+06,1198.6
+"glass, above 100 MeV",data,10.5,11.25,1.60379e+06,1266.41
+"glass, above 100 MeV",data,11.25,12,1.58477e+06,1258.87
+"glass, above 100 MeV",data,12,12.75,761694,872.751
+"glass, above 100 MeV",data,12.75,13.5,282503,531.51
+"glass, above 100 MeV",data,13.5,14.25,259354,509.268
+"glass, above 100 MeV",data,14.25,15,227045,476.492
+"glass, above 100 MeV",data,15,15.75,233240,482.949
+"glass, above 100 MeV",data,15.75,16.5,290346,538.838
+"glass, above 100 MeV",data,16.5,17.25,331615,575.86
+"glass, above 100 MeV",data,17.25,18,155544,394.391
+"glass, above 100 MeV",data,18,18.75,21164,145.479
+"glass, above 100 MeV",data,18.75,19.5,2921,54.0463
+"glass, above 100 MeV",data,19.5,20.25,1137,33.7194
+"glass, above 100 MeV",data,20.25,21,573,23.9374
+"glass, above 100 MeV",data,21,21.75,231,15.1987
+"glass, above 100 MeV",data,21.75,22.5,169,13
+"glass, above 100 MeV",data,22.5,23.25,145,12.0416
+"glass, above 100 MeV",data,23.25,24,93,9.64365
+"glass, above 100 MeV",data,24,24.75,83,9.11043
+"glass, above 100 MeV",data,24.75,25.5,78,8.83176
+"glass, above 100 MeV",data,25.5,26.25,67,8.18535
+"glass, above 100 MeV",data,26.25,27,61,7.81025
+"glass, above 100 MeV",data,27,27.75,50,7.07107
+"glass, above 100 MeV",data,27.75,28.5,60,7.74597
+"glass, above 100 MeV",data,28.5,29.25,61,7.81025
+"glass, above 100 MeV",data,29.25,30,49,7

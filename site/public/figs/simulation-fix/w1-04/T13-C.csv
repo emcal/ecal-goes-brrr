@@ -1,0 +1,17 @@
+panel,series,x_low,x_high,y,error
+"crystals, 10-100 MeV",data,-0.5,0.5,0,1
+"crystals, 10-100 MeV",data,0.5,1.5,3.97055e+07,6301.23
+"crystals, 10-100 MeV",data,1.5,2.5,752882,867.688
+"crystals, 10-100 MeV",data,2.5,3.5,20023,141.503
+"crystals, 10-100 MeV",before,-0.5,0.5,0,29163.1
+"crystals, 10-100 MeV",before,0.5,1.5,4.03909e+07,1.08532e+06
+"crystals, 10-100 MeV",before,1.5,2.5,87489.4,50512
+"crystals, 10-100 MeV",before,2.5,3.5,0,29163.1
+"crystals, 10-100 MeV",data,-0.5,0.5,0,1
+"crystals, 10-100 MeV",data,0.5,1.5,3.97055e+07,6301.23
+"crystals, 10-100 MeV",data,1.5,2.5,752882,867.688
+"crystals, 10-100 MeV",data,2.5,3.5,20023,141.503
+"crystals, 10-100 MeV",with fix,-0.5,0.5,0,29163.1
+"crystals, 10-100 MeV",with fix,0.5,1.5,4.03909e+07,1.08532e+06
+"crystals, 10-100 MeV",with fix,1.5,2.5,87489.4,50512
+"crystals, 10-100 MeV",with fix,2.5,3.5,0,29163.1

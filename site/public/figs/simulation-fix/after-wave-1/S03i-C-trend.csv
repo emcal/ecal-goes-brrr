@@ -1,0 +1,25 @@
+criterion,series,bin,value,error
+S03i-C,data,"interior, 0.5-1 GeV",0.944991,0.000687063
+S03i-C,before,"interior, 0.5-1 GeV",0.940445,0.000678624
+S03i-C,after wave 1,"interior, 0.5-1 GeV",0.94025,0.000804208
+S03i-C,data,"interior, 1-2 GeV",0.915853,0.000752714
+S03i-C,before,"interior, 1-2 GeV",0.911466,0.000267039
+S03i-C,after wave 1,"interior, 1-2 GeV",0.911249,0.000462711
+S03i-C,data,"interior, 2-4 GeV",0.890521,0.000662172
+S03i-C,before,"interior, 2-4 GeV",0.886736,0.000192218
+S03i-C,after wave 1,"interior, 2-4 GeV",0.886774,0.000183303
+S03i-C,data,"interior, above 4 GeV",0.872702,0.00055116
+S03i-C,before,"interior, above 4 GeV",0.870985,8.72775e-05
+S03i-C,after wave 1,"interior, above 4 GeV",0.870893,0.000103626
+S03i-C,data,"edge, 0.5-1 GeV",0.946088,0.00142365
+S03i-C,before,"edge, 0.5-1 GeV",0.938526,0.00510498
+S03i-C,after wave 1,"edge, 0.5-1 GeV",0.937234,0.00605667
+S03i-C,data,"edge, 1-2 GeV",0.922936,0.00101066
+S03i-C,before,"edge, 1-2 GeV",0.911762,0.0021337
+S03i-C,after wave 1,"edge, 1-2 GeV",0.913375,0.00175657
+S03i-C,data,"edge, 2-4 GeV",0.900943,0.000705288
+S03i-C,before,"edge, 2-4 GeV",0.88801,0.00106799
+S03i-C,after wave 1,"edge, 2-4 GeV",0.888462,0.0013055
+S03i-C,data,"edge, above 4 GeV",0.883945,0.000614146
+S03i-C,before,"edge, above 4 GeV",0.868137,0.00118996
+S03i-C,after wave 1,"edge, above 4 GeV",0.867434,0.00128126

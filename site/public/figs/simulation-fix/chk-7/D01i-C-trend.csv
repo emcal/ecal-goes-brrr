@@ -1,0 +1,19 @@
+criterion,series,bin,value,error
+D01i-C,data,"both photons in crystals, 0.5-1 GeV",0.134511,8.22488e-05
+D01i-C,before,"both photons in crystals, 0.5-1 GeV",0.13532,3.96782e-05
+D01i-C,with fix,"both photons in crystals, 0.5-1 GeV",0.135516,3.59291e-05
+D01i-C,data,"both photons in crystals, 1-2 GeV",0.134558,7.11837e-05
+D01i-C,before,"both photons in crystals, 1-2 GeV",0.13553,3.60322e-05
+D01i-C,with fix,"both photons in crystals, 1-2 GeV",0.135862,3.14148e-05
+D01i-C,data,"both photons in crystals, 2-4 GeV",0.134717,8.02112e-05
+D01i-C,before,"both photons in crystals, 2-4 GeV",0.13568,2.70129e-05
+D01i-C,with fix,"both photons in crystals, 2-4 GeV",0.136238,2.64338e-05
+D02i-C,data,"both photons in crystals, 0.5-1 GeV",0.00471891,4.28879e-05
+D02i-C,before,"both photons in crystals, 0.5-1 GeV",0.00403927,6.93948e-05
+D02i-C,with fix,"both photons in crystals, 0.5-1 GeV",0.00403822,6.19936e-05
+D02i-C,data,"both photons in crystals, 1-2 GeV",0.00384039,1.92027e-05
+D02i-C,before,"both photons in crystals, 1-2 GeV",0.00353209,2.36558e-05
+D02i-C,with fix,"both photons in crystals, 1-2 GeV",0.00356546,2.12995e-05
+D02i-C,data,"both photons in crystals, 2-4 GeV",0.00349872,1.36941e-05
+D02i-C,before,"both photons in crystals, 2-4 GeV",0.00330604,1.36847e-05
+D02i-C,with fix,"both photons in crystals, 2-4 GeV",0.00335231,1.22546e-05

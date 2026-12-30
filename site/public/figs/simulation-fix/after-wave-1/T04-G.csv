@@ -1,0 +1,161 @@
+panel,series,x_low,x_high,y,error
+"glass, below 1.5 pitches",data,-6,-5.7,786,28.2489
+"glass, below 1.5 pitches",data,-5.7,-5.4,588,24.454
+"glass, below 1.5 pitches",data,-5.4,-5.1,491,22.5167
+"glass, below 1.5 pitches",data,-5.1,-4.8,398,20.0499
+"glass, below 1.5 pitches",data,-4.8,-4.5,434,20.8806
+"glass, below 1.5 pitches",data,-4.5,-4.2,555,23.6854
+"glass, below 1.5 pitches",data,-4.2,-3.9,679,26.2488
+"glass, below 1.5 pitches",data,-3.9,-3.6,983,31.5436
+"glass, below 1.5 pitches",data,-3.6,-3.3,1431,38.0395
+"glass, below 1.5 pitches",data,-3.3,-3,2201,47.2335
+"glass, below 1.5 pitches",data,-3,-2.7,3202,56.8155
+"glass, below 1.5 pitches",data,-2.7,-2.4,5005,71.1688
+"glass, below 1.5 pitches",data,-2.4,-2.1,7438,86.7295
+"glass, below 1.5 pitches",data,-2.1,-1.8,11701,108.816
+"glass, below 1.5 pitches",data,-1.8,-1.5,18603,137.292
+"glass, below 1.5 pitches",data,-1.5,-1.2,29353,172.485
+"glass, below 1.5 pitches",data,-1.2,-0.9,47162,218.486
+"glass, below 1.5 pitches",data,-0.9,-0.6,74511,274.702
+"glass, below 1.5 pitches",data,-0.6,-0.3,106165,327.73
+"glass, below 1.5 pitches",data,-0.3,0,125660,356.539
+"glass, below 1.5 pitches",data,0,0.3,125722,356.598
+"glass, below 1.5 pitches",data,0.3,0.6,113643,339.18
+"glass, below 1.5 pitches",data,0.6,0.9,93100,306.979
+"glass, below 1.5 pitches",data,0.9,1.2,68465,263.141
+"glass, below 1.5 pitches",data,1.2,1.5,48794,222.23
+"glass, below 1.5 pitches",data,1.5,1.8,35247,188.799
+"glass, below 1.5 pitches",data,1.8,2.1,26576,163.902
+"glass, below 1.5 pitches",data,2.1,2.4,20519,144.024
+"glass, below 1.5 pitches",data,2.4,2.7,15918,127.035
+"glass, below 1.5 pitches",data,2.7,3,12350,111.786
+"glass, below 1.5 pitches",data,3,3.3,9739,99.3126
+"glass, below 1.5 pitches",data,3.3,3.6,7659,88.1306
+"glass, below 1.5 pitches",data,3.6,3.9,6268,79.599
+"glass, below 1.5 pitches",data,3.9,4.2,4951,70.859
+"glass, below 1.5 pitches",data,4.2,4.5,4003,63.8044
+"glass, below 1.5 pitches",data,4.5,4.8,3273,57.5587
+"glass, below 1.5 pitches",data,4.8,5.1,2702,52.3068
+"glass, below 1.5 pitches",data,5.1,5.4,2227,47.3814
+"glass, below 1.5 pitches",data,5.4,5.7,1729,41.821
+"glass, below 1.5 pitches",data,5.7,6,1429,38.0657
+"glass, below 1.5 pitches",after wave 1,-6,-5.7,0,5.15941
+"glass, below 1.5 pitches",after wave 1,-5.7,-5.4,5.15941,5.15941
+"glass, below 1.5 pitches",after wave 1,-5.4,-5.1,5.15941,5.15941
+"glass, below 1.5 pitches",after wave 1,-5.1,-4.8,5.15941,5.15941
+"glass, below 1.5 pitches",after wave 1,-4.8,-4.5,0,5.15941
+"glass, below 1.5 pitches",after wave 1,-4.5,-4.2,0,5.15941
+"glass, below 1.5 pitches",after wave 1,-4.2,-3.9,10.3188,7.29651
+"glass, below 1.5 pitches",after wave 1,-3.9,-3.6,5.15941,5.15941
+"glass, below 1.5 pitches",after wave 1,-3.6,-3.3,0,5.15941
+"glass, below 1.5 pitches",after wave 1,-3.3,-3,5.15941,5.15941
+"glass, below 1.5 pitches",after wave 1,-3,-2.7,5.15941,5.15941
+"glass, below 1.5 pitches",after wave 1,-2.7,-2.4,77.3912,19.9823
+"glass, below 1.5 pitches",after wave 1,-2.4,-2.1,402.434,45.5667
+"glass, below 1.5 pitches",after wave 1,-2.1,-1.8,2022.49,102.151
+"glass, below 1.5 pitches",after wave 1,-1.8,-1.5,8425.32,208.622
+"glass, below 1.5 pitches",after wave 1,-1.5,-1.2,26431.7,369.862
+"glass, below 1.5 pitches",after wave 1,-1.2,-0.9,66370.7,585.861
+"glass, below 1.5 pitches",after wave 1,-0.9,-0.6,124182,801.704
+"glass, below 1.5 pitches",after wave 1,-0.6,-0.3,182685,972.218
+"glass, below 1.5 pitches",after wave 1,-0.3,0,209039,1040.21
+"glass, below 1.5 pitches",after wave 1,0,0.3,184975,979.012
+"glass, below 1.5 pitches",after wave 1,0.3,0.6,127959,814.518
+"glass, below 1.5 pitches",after wave 1,0.6,0.9,67495.5,591.783
+"glass, below 1.5 pitches",after wave 1,0.9,1.2,28882.4,386.922
+"glass, below 1.5 pitches",after wave 1,1.2,1.5,9395.29,220.893
+"glass, below 1.5 pitches",after wave 1,1.5,1.8,2590.03,115.599
+"glass, below 1.5 pitches",after wave 1,1.8,2.1,490.144,50.2878
+"glass, below 1.5 pitches",after wave 1,2.1,2.4,144.464,27.3011
+"glass, below 1.5 pitches",after wave 1,2.4,2.7,25.7971,11.5368
+"glass, below 1.5 pitches",after wave 1,2.7,3,5.15941,5.15941
+"glass, below 1.5 pitches",after wave 1,3,3.3,0,5.15941
+"glass, below 1.5 pitches",after wave 1,3.3,3.6,0,5.15941
+"glass, below 1.5 pitches",after wave 1,3.6,3.9,10.3188,7.29651
+"glass, below 1.5 pitches",after wave 1,3.9,4.2,0,5.15941
+"glass, below 1.5 pitches",after wave 1,4.2,4.5,0,5.15941
+"glass, below 1.5 pitches",after wave 1,4.5,4.8,0,5.15941
+"glass, below 1.5 pitches",after wave 1,4.8,5.1,0,5.15941
+"glass, below 1.5 pitches",after wave 1,5.1,5.4,5.15941,5.15941
+"glass, below 1.5 pitches",after wave 1,5.4,5.7,0,5.15941
+"glass, below 1.5 pitches",after wave 1,5.7,6,5.15941,5.15941
+"glass, 1.5-3 pitches",data,-6,-5.7,79,9
+"glass, 1.5-3 pitches",data,-5.7,-5.4,98,9.89949
+"glass, 1.5-3 pitches",data,-5.4,-5.1,129,11.5326
+"glass, 1.5-3 pitches",data,-5.1,-4.8,199,14.1067
+"glass, 1.5-3 pitches",data,-4.8,-4.5,339,18.4662
+"glass, 1.5-3 pitches",data,-4.5,-4.2,422,20.6882
+"glass, 1.5-3 pitches",data,-4.2,-3.9,641,25.5539
+"glass, 1.5-3 pitches",data,-3.9,-3.6,983,31.4484
+"glass, 1.5-3 pitches",data,-3.6,-3.3,1409,37.6165
+"glass, 1.5-3 pitches",data,-3.3,-3,2181,46.8935
+"glass, 1.5-3 pitches",data,-3,-2.7,3194,56.8155
+"glass, 1.5-3 pitches",data,-2.7,-2.4,4786,69.5414
+"glass, 1.5-3 pitches",data,-2.4,-2.1,6961,83.9583
+"glass, 1.5-3 pitches",data,-2.1,-1.8,10318,102.098
+"glass, 1.5-3 pitches",data,-1.8,-1.5,13767,117.97
+"glass, 1.5-3 pitches",data,-1.5,-1.2,18010,134.878
+"glass, 1.5-3 pitches",data,-1.2,-0.9,21936,148.97
+"glass, 1.5-3 pitches",data,-0.9,-0.6,25373,160.191
+"glass, 1.5-3 pitches",data,-0.6,-0.3,27570,166.997
+"glass, 1.5-3 pitches",data,-0.3,0,28487,169.767
+"glass, 1.5-3 pitches",data,0,0.3,28151,168.787
+"glass, 1.5-3 pitches",data,0.3,0.6,26544,163.835
+"glass, 1.5-3 pitches",data,0.6,0.9,24486,157.391
+"glass, 1.5-3 pitches",data,0.9,1.2,22171,149.783
+"glass, 1.5-3 pitches",data,1.2,1.5,19544,140.577
+"glass, 1.5-3 pitches",data,1.5,1.8,16864,130.568
+"glass, 1.5-3 pitches",data,1.8,2.1,14685,121.922
+"glass, 1.5-3 pitches",data,2.1,2.4,12208,111.265
+"glass, 1.5-3 pitches",data,2.4,2.7,10566,103.305
+"glass, 1.5-3 pitches",data,2.7,3,8828,94.5093
+"glass, 1.5-3 pitches",data,3,3.3,7458,86.7986
+"glass, 1.5-3 pitches",data,3.3,3.6,6238,79.3221
+"glass, 1.5-3 pitches",data,3.6,3.9,5258,72.9109
+"glass, 1.5-3 pitches",data,3.9,4.2,4515,67.55
+"glass, 1.5-3 pitches",data,4.2,4.5,3738,61.4166
+"glass, 1.5-3 pitches",data,4.5,4.8,3209,56.8771
+"glass, 1.5-3 pitches",data,4.8,5.1,2496,50.0999
+"glass, 1.5-3 pitches",data,5.1,5.4,2329,48.4458
+"glass, 1.5-3 pitches",data,5.4,5.7,1891,43.6005
+"glass, 1.5-3 pitches",data,5.7,6,1564,39.7744
+"glass, 1.5-3 pitches",after wave 1,-6,-5.7,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,-5.7,-5.4,4.13255,4.13255
+"glass, 1.5-3 pitches",after wave 1,-5.4,-5.1,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,-5.1,-4.8,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,-4.8,-4.5,4.13255,4.13255
+"glass, 1.5-3 pitches",after wave 1,-4.5,-4.2,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,-4.2,-3.9,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,-3.9,-3.6,4.13255,4.13255
+"glass, 1.5-3 pitches",after wave 1,-3.6,-3.3,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,-3.3,-3,4.13255,4.13255
+"glass, 1.5-3 pitches",after wave 1,-3,-2.7,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,-2.7,-2.4,45.458,13.7061
+"glass, 1.5-3 pitches",after wave 1,-2.4,-2.1,239.688,31.4726
+"glass, 1.5-3 pitches",after wave 1,-2.1,-1.8,1152.98,69.2741
+"glass, 1.5-3 pitches",after wave 1,-1.8,-1.5,4157.34,131.334
+"glass, 1.5-3 pitches",after wave 1,-1.5,-1.2,12253,225.101
+"glass, 1.5-3 pitches",after wave 1,-1.2,-0.9,27783.1,339.146
+"glass, 1.5-3 pitches",after wave 1,-0.9,-0.6,49297.2,451.773
+"glass, 1.5-3 pitches",after wave 1,-0.6,-0.3,69393.8,536.213
+"glass, 1.5-3 pitches",after wave 1,-0.3,0,75803.3,560.856
+"glass, 1.5-3 pitches",after wave 1,0,0.3,66257.2,524.215
+"glass, 1.5-3 pitches",after wave 1,0.3,0.6,44540.6,429.904
+"glass, 1.5-3 pitches",after wave 1,0.6,0.9,24142.4,316.727
+"glass, 1.5-3 pitches",after wave 1,0.9,1.2,9947.05,203
+"glass, 1.5-3 pitches",after wave 1,1.2,1.5,3330.83,117.614
+"glass, 1.5-3 pitches",after wave 1,1.5,1.8,987.679,64.1544
+"glass, 1.5-3 pitches",after wave 1,1.8,2.1,206.627,29.2215
+"glass, 1.5-3 pitches",after wave 1,2.1,2.4,20.6627,9.24066
+"glass, 1.5-3 pitches",after wave 1,2.4,2.7,24.7953,10.1226
+"glass, 1.5-3 pitches",after wave 1,2.7,3,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,3,3.3,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,3.3,3.6,4.13255,4.13255
+"glass, 1.5-3 pitches",after wave 1,3.6,3.9,4.13255,4.13255
+"glass, 1.5-3 pitches",after wave 1,3.9,4.2,4.13255,4.13255
+"glass, 1.5-3 pitches",after wave 1,4.2,4.5,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,4.5,4.8,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,4.8,5.1,4.13255,4.13255
+"glass, 1.5-3 pitches",after wave 1,5.1,5.4,0,4.13255
+"glass, 1.5-3 pitches",after wave 1,5.4,5.7,4.13255,4.13255
+"glass, 1.5-3 pitches",after wave 1,5.7,6,4.13255,4.13255

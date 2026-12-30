@@ -1,0 +1,81 @@
+panel,series,x_low,x_high,y,error
+"crystals, 10-100 MeV",data,0,0.75,0,1
+"crystals, 10-100 MeV",data,0.75,1.5,0,1
+"crystals, 10-100 MeV",data,1.5,2.25,0,1
+"crystals, 10-100 MeV",data,2.25,3,0,1
+"crystals, 10-100 MeV",data,3,3.75,56,7.48331
+"crystals, 10-100 MeV",data,3.75,4.5,211,14.5258
+"crystals, 10-100 MeV",data,4.5,5.25,521,22.8254
+"crystals, 10-100 MeV",data,5.25,6,825,28.7228
+"crystals, 10-100 MeV",data,6,6.75,1139,33.7491
+"crystals, 10-100 MeV",data,6.75,7.5,1564,39.5474
+"crystals, 10-100 MeV",data,7.5,8.25,2150,46.3681
+"crystals, 10-100 MeV",data,8.25,9,3191,56.4889
+"crystals, 10-100 MeV",data,9,9.75,5791,76.0986
+"crystals, 10-100 MeV",data,9.75,10.5,10163,100.812
+"crystals, 10-100 MeV",data,10.5,11.25,34653,186.153
+"crystals, 10-100 MeV",data,11.25,12,91079,301.793
+"crystals, 10-100 MeV",data,12,12.75,325862,570.843
+"crystals, 10-100 MeV",data,12.75,13.5,2.70523e+06,1644.76
+"crystals, 10-100 MeV",data,13.5,14.25,8.92352e+06,2987.23
+"crystals, 10-100 MeV",data,14.25,15,2.02241e+07,4497.12
+"crystals, 10-100 MeV",data,15,15.75,1.09872e+07,3314.69
+"crystals, 10-100 MeV",data,15.75,16.5,235958,485.755
+"crystals, 10-100 MeV",data,16.5,17.25,2307,48.0312
+"crystals, 10-100 MeV",data,17.25,18,0,1
+"crystals, 10-100 MeV",data,18,18.75,0,1
+"crystals, 10-100 MeV",data,18.75,19.5,0,1
+"crystals, 10-100 MeV",data,19.5,20.25,0,1
+"crystals, 10-100 MeV",data,20.25,21,0,1
+"crystals, 10-100 MeV",data,21,21.75,0,1
+"crystals, 10-100 MeV",data,21.75,22.5,0,1
+"crystals, 10-100 MeV",data,22.5,23.25,0,1
+"crystals, 10-100 MeV",data,23.25,24,0,1
+"crystals, 10-100 MeV",data,24,24.75,0,1
+"crystals, 10-100 MeV",data,24.75,25.5,0,1
+"crystals, 10-100 MeV",data,25.5,26.25,0,1
+"crystals, 10-100 MeV",data,26.25,27,0,1
+"crystals, 10-100 MeV",data,27,27.75,0,1
+"crystals, 10-100 MeV",data,27.75,28.5,0,1
+"crystals, 10-100 MeV",data,28.5,29.25,0,1
+"crystals, 10-100 MeV",data,29.25,30,0,1
+"crystals, above 100 MeV",data,0,0.75,0,1
+"crystals, above 100 MeV",data,0.75,1.5,0,1
+"crystals, above 100 MeV",data,1.5,2.25,0,1
+"crystals, above 100 MeV",data,2.25,3,0,1
+"crystals, above 100 MeV",data,3,3.75,367,19.1572
+"crystals, above 100 MeV",data,3.75,4.5,6215,78.8353
+"crystals, above 100 MeV",data,4.5,5.25,42151,205.307
+"crystals, above 100 MeV",data,5.25,6,558188,747.12
+"crystals, above 100 MeV",data,6,6.75,1.06454e+06,1031.76
+"crystals, above 100 MeV",data,6.75,7.5,907544,952.651
+"crystals, above 100 MeV",data,7.5,8.25,843646,918.502
+"crystals, above 100 MeV",data,8.25,9,859232,926.948
+"crystals, above 100 MeV",data,9,9.75,938266,968.641
+"crystals, above 100 MeV",data,9.75,10.5,1.10434e+06,1050.87
+"crystals, above 100 MeV",data,10.5,11.25,1.43586e+06,1198.28
+"crystals, above 100 MeV",data,11.25,12,2.00003e+06,1414.22
+"crystals, above 100 MeV",data,12,12.75,2.81407e+06,1677.52
+"crystals, above 100 MeV",data,12.75,13.5,2.32771e+06,1525.68
+"crystals, above 100 MeV",data,13.5,14.25,347123,589.171
+"crystals, above 100 MeV",data,14.25,15,25869,160.838
+"crystals, above 100 MeV",data,15,15.75,23240,152.447
+"crystals, above 100 MeV",data,15.75,16.5,42466,206.073
+"crystals, above 100 MeV",data,16.5,17.25,24361,156.08
+"crystals, above 100 MeV",data,17.25,18,6682,81.7435
+"crystals, above 100 MeV",data,18,18.75,3447,58.7112
+"crystals, above 100 MeV",data,18.75,19.5,1929,43.9204
+"crystals, above 100 MeV",data,19.5,20.25,1263,35.5387
+"crystals, above 100 MeV",data,20.25,21,895,29.9166
+"crystals, above 100 MeV",data,21,21.75,674,25.9615
+"crystals, above 100 MeV",data,21.75,22.5,499,22.3383
+"crystals, above 100 MeV",data,22.5,23.25,355,18.8414
+"crystals, above 100 MeV",data,23.25,24,291,17.0587
+"crystals, above 100 MeV",data,24,24.75,268,16.3707
+"crystals, above 100 MeV",data,24.75,25.5,231,15.1987
+"crystals, above 100 MeV",data,25.5,26.25,198,14.0712
+"crystals, above 100 MeV",data,26.25,27,168,12.9615
+"crystals, above 100 MeV",data,27,27.75,161,12.6886
+"crystals, above 100 MeV",data,27.75,28.5,141,11.8743
+"crystals, above 100 MeV",data,28.5,29.25,127,11.2694
+"crystals, above 100 MeV",data,29.25,30,101,10.0499

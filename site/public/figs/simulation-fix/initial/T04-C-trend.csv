@@ -1,0 +1,6 @@
+criterion,series,bin,value,error
+T04-C,data,"crystals, below 1.5 pitches",0.577855,0.000701509
+T04-C,simulation,"crystals, below 1.5 pitches",0.572159,0.000726124
+T04-C,data,"crystals, 1.5-3 pitches",0.962114,0.00259952
+T04-C,simulation,"crystals, 1.5-3 pitches",0.582419,0.00112385
+T04-C,data,"crystals, above 3 pitches",1.2467,0.0318396

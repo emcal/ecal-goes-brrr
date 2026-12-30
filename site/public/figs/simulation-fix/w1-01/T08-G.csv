@@ -1,0 +1,445 @@
+panel,series,x_low,x_high,y,error
+"glass, 1-2 GeV",data,-3,-2.84,3,1.73205
+"glass, 1-2 GeV",data,-2.84,-2.68,8,2.82843
+"glass, 1-2 GeV",data,-2.68,-2.52,3,1.73205
+"glass, 1-2 GeV",data,-2.52,-2.36,2,2
+"glass, 1-2 GeV",data,-2.36,-2.2,9,3
+"glass, 1-2 GeV",data,-2.2,-2.04,14,4
+"glass, 1-2 GeV",data,-2.04,-1.88,12,4.24264
+"glass, 1-2 GeV",data,-1.88,-1.72,15,4.79583
+"glass, 1-2 GeV",data,-1.72,-1.56,15,6.08276
+"glass, 1-2 GeV",data,-1.56,-1.4,54,7.61577
+"glass, 1-2 GeV",data,-1.4,-1.24,95,10.3441
+"glass, 1-2 GeV",data,-1.24,-1.08,161,13.3791
+"glass, 1-2 GeV",data,-1.08,-0.92,396,20.1494
+"glass, 1-2 GeV",data,-0.92,-0.76,711,26.8514
+"glass, 1-2 GeV",data,-0.76,-0.6,1347,36.9188
+"glass, 1-2 GeV",data,-0.6,-0.44,2401,49.2646
+"glass, 1-2 GeV",data,-0.44,-0.28,3773,61.9112
+"glass, 1-2 GeV",data,-0.28,-0.12,5490,74.3505
+"glass, 1-2 GeV",data,-0.12,0.04,6303,79.7308
+"glass, 1-2 GeV",data,0.04,0.2,5660,75.5513
+"glass, 1-2 GeV",data,0.2,0.36,3401,58.4722
+"glass, 1-2 GeV",data,0.36,0.52,1266,35.9166
+"glass, 1-2 GeV",data,0.52,0.68,322,18
+"glass, 1-2 GeV",data,0.68,0.84,74,8.7178
+"glass, 1-2 GeV",data,0.84,1,60,7.74597
+"glass, 1-2 GeV",data,1,1.16,45,6.85565
+"glass, 1-2 GeV",data,1.16,1.32,62,8.12404
+"glass, 1-2 GeV",data,1.32,1.48,63,8.06226
+"glass, 1-2 GeV",data,1.48,1.64,43,6.55744
+"glass, 1-2 GeV",data,1.64,1.8,11,3.87298
+"glass, 1-2 GeV",data,1.8,1.96,5,2.23607
+"glass, 1-2 GeV",data,1.96,2.12,1,1
+"glass, 1-2 GeV",data,2.12,2.28,0,1
+"glass, 1-2 GeV",data,2.28,2.44,-1,1
+"glass, 1-2 GeV",data,2.44,2.6,0,1
+"glass, 1-2 GeV",data,2.6,2.76,0,1
+"glass, 1-2 GeV",data,2.76,2.92,0,1
+"glass, 1-2 GeV",before,-3,-2.84,0,5.65057
+"glass, 1-2 GeV",before,-2.84,-2.68,0,5.65057
+"glass, 1-2 GeV",before,-2.68,-2.52,0,5.65057
+"glass, 1-2 GeV",before,-2.52,-2.36,0,5.65057
+"glass, 1-2 GeV",before,-2.36,-2.2,0,5.65057
+"glass, 1-2 GeV",before,-2.2,-2.04,0,5.65057
+"glass, 1-2 GeV",before,-2.04,-1.88,0,5.65057
+"glass, 1-2 GeV",before,-1.88,-1.72,0,5.65057
+"glass, 1-2 GeV",before,-1.72,-1.56,0,5.65057
+"glass, 1-2 GeV",before,-1.56,-1.4,0,5.65057
+"glass, 1-2 GeV",before,-1.4,-1.24,11.3011,7.99111
+"glass, 1-2 GeV",before,-1.24,-1.08,28.2528,12.6351
+"glass, 1-2 GeV",before,-1.08,-0.92,113.011,25.2701
+"glass, 1-2 GeV",before,-0.92,-0.76,452.045,51.1681
+"glass, 1-2 GeV",before,-0.76,-0.6,921.043,73.0214
+"glass, 1-2 GeV",before,-0.6,-0.44,2452.35,117.987
+"glass, 1-2 GeV",before,-0.44,-0.28,4260.53,155.365
+"glass, 1-2 GeV",before,-0.28,-0.12,6085.66,185.439
+"glass, 1-2 GeV",before,-0.12,0.04,6712.88,195.415
+"glass, 1-2 GeV",before,0.04,0.2,5243.73,172.319
+"glass, 1-2 GeV",before,0.2,0.36,3299.93,136.552
+"glass, 1-2 GeV",before,0.36,0.52,1474.8,91.6368
+"glass, 1-2 GeV",before,0.52,0.68,531.153,54.7843
+"glass, 1-2 GeV",before,0.68,0.84,169.517,30.9494
+"glass, 1-2 GeV",before,0.84,1,56.5057,17.8687
+"glass, 1-2 GeV",before,1,1.16,0,5.65057
+"glass, 1-2 GeV",before,1.16,1.32,5.65057,5.65057
+"glass, 1-2 GeV",before,1.32,1.48,5.65057,5.65057
+"glass, 1-2 GeV",before,1.48,1.64,0,5.65057
+"glass, 1-2 GeV",before,1.64,1.8,0,5.65057
+"glass, 1-2 GeV",before,1.8,1.96,0,5.65057
+"glass, 1-2 GeV",before,1.96,2.12,0,5.65057
+"glass, 1-2 GeV",before,2.12,2.28,0,5.65057
+"glass, 1-2 GeV",before,2.28,2.44,0,5.65057
+"glass, 1-2 GeV",before,2.44,2.6,0,5.65057
+"glass, 1-2 GeV",before,2.6,2.76,0,5.65057
+"glass, 1-2 GeV",before,2.76,2.92,0,5.65057
+"glass, 1-2 GeV",data,-3,-2.84,3,1.73205
+"glass, 1-2 GeV",data,-2.84,-2.68,8,2.82843
+"glass, 1-2 GeV",data,-2.68,-2.52,3,1.73205
+"glass, 1-2 GeV",data,-2.52,-2.36,2,2
+"glass, 1-2 GeV",data,-2.36,-2.2,9,3
+"glass, 1-2 GeV",data,-2.2,-2.04,14,4
+"glass, 1-2 GeV",data,-2.04,-1.88,12,4.24264
+"glass, 1-2 GeV",data,-1.88,-1.72,15,4.79583
+"glass, 1-2 GeV",data,-1.72,-1.56,15,6.08276
+"glass, 1-2 GeV",data,-1.56,-1.4,54,7.61577
+"glass, 1-2 GeV",data,-1.4,-1.24,95,10.3441
+"glass, 1-2 GeV",data,-1.24,-1.08,161,13.3791
+"glass, 1-2 GeV",data,-1.08,-0.92,396,20.1494
+"glass, 1-2 GeV",data,-0.92,-0.76,711,26.8514
+"glass, 1-2 GeV",data,-0.76,-0.6,1347,36.9188
+"glass, 1-2 GeV",data,-0.6,-0.44,2401,49.2646
+"glass, 1-2 GeV",data,-0.44,-0.28,3773,61.9112
+"glass, 1-2 GeV",data,-0.28,-0.12,5490,74.3505
+"glass, 1-2 GeV",data,-0.12,0.04,6303,79.7308
+"glass, 1-2 GeV",data,0.04,0.2,5660,75.5513
+"glass, 1-2 GeV",data,0.2,0.36,3401,58.4722
+"glass, 1-2 GeV",data,0.36,0.52,1266,35.9166
+"glass, 1-2 GeV",data,0.52,0.68,322,18
+"glass, 1-2 GeV",data,0.68,0.84,74,8.7178
+"glass, 1-2 GeV",data,0.84,1,60,7.74597
+"glass, 1-2 GeV",data,1,1.16,45,6.85565
+"glass, 1-2 GeV",data,1.16,1.32,62,8.12404
+"glass, 1-2 GeV",data,1.32,1.48,63,8.06226
+"glass, 1-2 GeV",data,1.48,1.64,43,6.55744
+"glass, 1-2 GeV",data,1.64,1.8,11,3.87298
+"glass, 1-2 GeV",data,1.8,1.96,5,2.23607
+"glass, 1-2 GeV",data,1.96,2.12,1,1
+"glass, 1-2 GeV",data,2.12,2.28,0,1
+"glass, 1-2 GeV",data,2.28,2.44,-1,1
+"glass, 1-2 GeV",data,2.44,2.6,0,1
+"glass, 1-2 GeV",data,2.6,2.76,0,1
+"glass, 1-2 GeV",data,2.76,2.92,0,1
+"glass, 1-2 GeV",with fix,-3,-2.84,0,5.65057
+"glass, 1-2 GeV",with fix,-2.84,-2.68,0,5.65057
+"glass, 1-2 GeV",with fix,-2.68,-2.52,0,5.65057
+"glass, 1-2 GeV",with fix,-2.52,-2.36,0,5.65057
+"glass, 1-2 GeV",with fix,-2.36,-2.2,0,5.65057
+"glass, 1-2 GeV",with fix,-2.2,-2.04,0,5.65057
+"glass, 1-2 GeV",with fix,-2.04,-1.88,0,5.65057
+"glass, 1-2 GeV",with fix,-1.88,-1.72,0,5.65057
+"glass, 1-2 GeV",with fix,-1.72,-1.56,0,5.65057
+"glass, 1-2 GeV",with fix,-1.56,-1.4,0,5.65057
+"glass, 1-2 GeV",with fix,-1.4,-1.24,5.65057,5.65057
+"glass, 1-2 GeV",with fix,-1.24,-1.08,16.9517,9.78707
+"glass, 1-2 GeV",with fix,-1.08,-0.92,107.361,24.6303
+"glass, 1-2 GeV",with fix,-0.92,-0.76,344.685,44.85
+"glass, 1-2 GeV",with fix,-0.76,-0.6,824.983,69.205
+"glass, 1-2 GeV",with fix,-0.6,-0.44,2311.08,114.555
+"glass, 1-2 GeV",with fix,-0.44,-0.28,4187.07,154.023
+"glass, 1-2 GeV",with fix,-0.28,-0.12,6509.45,191.787
+"glass, 1-2 GeV",with fix,-0.12,0.04,7018.01,199.778
+"glass, 1-2 GeV",with fix,0.04,0.2,5407.59,174.985
+"glass, 1-2 GeV",with fix,0.2,0.36,3119.11,132.758
+"glass, 1-2 GeV",with fix,0.36,0.52,1327.88,86.9894
+"glass, 1-2 GeV",with fix,0.52,0.68,463.347,51.1681
+"glass, 1-2 GeV",with fix,0.68,0.84,135.614,27.682
+"glass, 1-2 GeV",with fix,0.84,1,39.554,14.95
+"glass, 1-2 GeV",with fix,1,1.16,0,5.65057
+"glass, 1-2 GeV",with fix,1.16,1.32,0,5.65057
+"glass, 1-2 GeV",with fix,1.32,1.48,5.65057,5.65057
+"glass, 1-2 GeV",with fix,1.48,1.64,0,5.65057
+"glass, 1-2 GeV",with fix,1.64,1.8,0,5.65057
+"glass, 1-2 GeV",with fix,1.8,1.96,0,5.65057
+"glass, 1-2 GeV",with fix,1.96,2.12,0,5.65057
+"glass, 1-2 GeV",with fix,2.12,2.28,0,5.65057
+"glass, 1-2 GeV",with fix,2.28,2.44,0,5.65057
+"glass, 1-2 GeV",with fix,2.44,2.6,0,5.65057
+"glass, 1-2 GeV",with fix,2.6,2.76,0,5.65057
+"glass, 1-2 GeV",with fix,2.76,2.92,0,5.65057
+"glass, 2-4 GeV",data,-3,-2.84,6,2.44949
+"glass, 2-4 GeV",data,-2.84,-2.68,8,2.82843
+"glass, 2-4 GeV",data,-2.68,-2.52,9,3
+"glass, 2-4 GeV",data,-2.52,-2.36,10,3.16228
+"glass, 2-4 GeV",data,-2.36,-2.2,13,3.60555
+"glass, 2-4 GeV",data,-2.2,-2.04,12,3.74166
+"glass, 2-4 GeV",data,-2.04,-1.88,22,4.69042
+"glass, 2-4 GeV",data,-1.88,-1.72,29,6.08276
+"glass, 2-4 GeV",data,-1.72,-1.56,60,7.87401
+"glass, 2-4 GeV",data,-1.56,-1.4,82,10.3923
+"glass, 2-4 GeV",data,-1.4,-1.24,127,12.4499
+"glass, 2-4 GeV",data,-1.24,-1.08,245,16.2788
+"glass, 2-4 GeV",data,-1.08,-0.92,475,22.6495
+"glass, 2-4 GeV",data,-0.92,-0.76,979,31.4802
+"glass, 2-4 GeV",data,-0.76,-0.6,1849,43.1856
+"glass, 2-4 GeV",data,-0.6,-0.44,3348,58.1206
+"glass, 2-4 GeV",data,-0.44,-0.28,6128,78.5111
+"glass, 2-4 GeV",data,-0.28,-0.12,10073,100.673
+"glass, 2-4 GeV",data,-0.12,0.04,12790,113.481
+"glass, 2-4 GeV",data,0.04,0.2,10947,104.971
+"glass, 2-4 GeV",data,0.2,0.36,5762,76.2889
+"glass, 2-4 GeV",data,0.36,0.52,1632,40.5216
+"glass, 2-4 GeV",data,0.52,0.68,259,16.1555
+"glass, 2-4 GeV",data,0.68,0.84,62,7.87401
+"glass, 2-4 GeV",data,0.84,1,77,8.77496
+"glass, 2-4 GeV",data,1,1.16,88,9.38083
+"glass, 2-4 GeV",data,1.16,1.32,127,11.2694
+"glass, 2-4 GeV",data,1.32,1.48,129,11.3578
+"glass, 2-4 GeV",data,1.48,1.64,84,9.16515
+"glass, 2-4 GeV",data,1.64,1.8,21,4.58258
+"glass, 2-4 GeV",data,1.8,1.96,4,2
+"glass, 2-4 GeV",data,1.96,2.12,1,1
+"glass, 2-4 GeV",data,2.12,2.28,2,1.41421
+"glass, 2-4 GeV",data,2.28,2.44,1,1
+"glass, 2-4 GeV",data,2.44,2.6,6,2.44949
+"glass, 2-4 GeV",data,2.6,2.76,1,1
+"glass, 2-4 GeV",data,2.76,2.92,8,2.82843
+"glass, 2-4 GeV",before,-3,-2.84,0,5.67936
+"glass, 2-4 GeV",before,-2.84,-2.68,0,5.67936
+"glass, 2-4 GeV",before,-2.68,-2.52,0,5.67936
+"glass, 2-4 GeV",before,-2.52,-2.36,0,5.67936
+"glass, 2-4 GeV",before,-2.36,-2.2,0,5.67936
+"glass, 2-4 GeV",before,-2.2,-2.04,0,5.67936
+"glass, 2-4 GeV",before,-2.04,-1.88,0,5.67936
+"glass, 2-4 GeV",before,-1.88,-1.72,0,5.67936
+"glass, 2-4 GeV",before,-1.72,-1.56,0,5.67936
+"glass, 2-4 GeV",before,-1.56,-1.4,5.67936,5.67936
+"glass, 2-4 GeV",before,-1.4,-1.24,34.0762,13.9115
+"glass, 2-4 GeV",before,-1.24,-1.08,51.1143,18.8363
+"glass, 2-4 GeV",before,-1.08,-0.92,193.098,34.0762
+"glass, 2-4 GeV",before,-0.92,-0.76,772.393,66.2322
+"glass, 2-4 GeV",before,-0.76,-0.6,1771.96,100.318
+"glass, 2-4 GeV",before,-0.6,-0.44,4026.67,151.651
+"glass, 2-4 GeV",before,-0.44,-0.28,7229.83,202.953
+"glass, 2-4 GeV",before,-0.28,-0.12,10751,247.101
+"glass, 2-4 GeV",before,-0.12,0.04,11659.7,257.583
+"glass, 2-4 GeV",before,0.04,0.2,9512.93,232.438
+"glass, 2-4 GeV",before,0.2,0.36,5486.26,176.7
+"glass, 2-4 GeV",before,0.36,0.52,2618.19,122.205
+"glass, 2-4 GeV",before,0.52,0.68,925.736,72.5092
+"glass, 2-4 GeV",before,0.68,0.84,318.044,42.5004
+"glass, 2-4 GeV",before,0.84,1,102.229,24.0955
+"glass, 2-4 GeV",before,1,1.16,11.3587,8.03183
+"glass, 2-4 GeV",before,1.16,1.32,0,5.67936
+"glass, 2-4 GeV",before,1.32,1.48,0,5.67936
+"glass, 2-4 GeV",before,1.48,1.64,5.67936,5.67936
+"glass, 2-4 GeV",before,1.64,1.8,0,5.67936
+"glass, 2-4 GeV",before,1.8,1.96,0,5.67936
+"glass, 2-4 GeV",before,1.96,2.12,0,5.67936
+"glass, 2-4 GeV",before,2.12,2.28,0,5.67936
+"glass, 2-4 GeV",before,2.28,2.44,0,5.67936
+"glass, 2-4 GeV",before,2.44,2.6,0,5.67936
+"glass, 2-4 GeV",before,2.6,2.76,0,5.67936
+"glass, 2-4 GeV",before,2.76,2.92,0,5.67936
+"glass, 2-4 GeV",data,-3,-2.84,6,2.44949
+"glass, 2-4 GeV",data,-2.84,-2.68,8,2.82843
+"glass, 2-4 GeV",data,-2.68,-2.52,9,3
+"glass, 2-4 GeV",data,-2.52,-2.36,10,3.16228
+"glass, 2-4 GeV",data,-2.36,-2.2,13,3.60555
+"glass, 2-4 GeV",data,-2.2,-2.04,12,3.74166
+"glass, 2-4 GeV",data,-2.04,-1.88,22,4.69042
+"glass, 2-4 GeV",data,-1.88,-1.72,29,6.08276
+"glass, 2-4 GeV",data,-1.72,-1.56,60,7.87401
+"glass, 2-4 GeV",data,-1.56,-1.4,82,10.3923
+"glass, 2-4 GeV",data,-1.4,-1.24,127,12.4499
+"glass, 2-4 GeV",data,-1.24,-1.08,245,16.2788
+"glass, 2-4 GeV",data,-1.08,-0.92,475,22.6495
+"glass, 2-4 GeV",data,-0.92,-0.76,979,31.4802
+"glass, 2-4 GeV",data,-0.76,-0.6,1849,43.1856
+"glass, 2-4 GeV",data,-0.6,-0.44,3348,58.1206
+"glass, 2-4 GeV",data,-0.44,-0.28,6128,78.5111
+"glass, 2-4 GeV",data,-0.28,-0.12,10073,100.673
+"glass, 2-4 GeV",data,-0.12,0.04,12790,113.481
+"glass, 2-4 GeV",data,0.04,0.2,10947,104.971
+"glass, 2-4 GeV",data,0.2,0.36,5762,76.2889
+"glass, 2-4 GeV",data,0.36,0.52,1632,40.5216
+"glass, 2-4 GeV",data,0.52,0.68,259,16.1555
+"glass, 2-4 GeV",data,0.68,0.84,62,7.87401
+"glass, 2-4 GeV",data,0.84,1,77,8.77496
+"glass, 2-4 GeV",data,1,1.16,88,9.38083
+"glass, 2-4 GeV",data,1.16,1.32,127,11.2694
+"glass, 2-4 GeV",data,1.32,1.48,129,11.3578
+"glass, 2-4 GeV",data,1.48,1.64,84,9.16515
+"glass, 2-4 GeV",data,1.64,1.8,21,4.58258
+"glass, 2-4 GeV",data,1.8,1.96,4,2
+"glass, 2-4 GeV",data,1.96,2.12,1,1
+"glass, 2-4 GeV",data,2.12,2.28,2,1.41421
+"glass, 2-4 GeV",data,2.28,2.44,1,1
+"glass, 2-4 GeV",data,2.44,2.6,6,2.44949
+"glass, 2-4 GeV",data,2.6,2.76,1,1
+"glass, 2-4 GeV",data,2.76,2.92,8,2.82843
+"glass, 2-4 GeV",with fix,-3,-2.84,0,5.67936
+"glass, 2-4 GeV",with fix,-2.84,-2.68,0,5.67936
+"glass, 2-4 GeV",with fix,-2.68,-2.52,0,5.67936
+"glass, 2-4 GeV",with fix,-2.52,-2.36,0,5.67936
+"glass, 2-4 GeV",with fix,-2.36,-2.2,0,5.67936
+"glass, 2-4 GeV",with fix,-2.2,-2.04,0,5.67936
+"glass, 2-4 GeV",with fix,-2.04,-1.88,0,5.67936
+"glass, 2-4 GeV",with fix,-1.88,-1.72,0,5.67936
+"glass, 2-4 GeV",with fix,-1.72,-1.56,0,5.67936
+"glass, 2-4 GeV",with fix,-1.56,-1.4,0,5.67936
+"glass, 2-4 GeV",with fix,-1.4,-1.24,22.7174,11.3587
+"glass, 2-4 GeV",with fix,-1.24,-1.08,5.67936,9.83694
+"glass, 2-4 GeV",with fix,-1.08,-0.92,119.267,27.2373
+"glass, 2-4 GeV",with fix,-0.92,-0.76,573.615,57.0769
+"glass, 2-4 GeV",with fix,-0.76,-0.6,1368.73,88.1674
+"glass, 2-4 GeV",with fix,-0.6,-0.44,3515.52,141.757
+"glass, 2-4 GeV",with fix,-0.44,-0.28,7025.37,200.072
+"glass, 2-4 GeV",with fix,-0.28,-0.12,11693.8,257.708
+"glass, 2-4 GeV",with fix,-0.12,0.04,13193.2,273.967
+"glass, 2-4 GeV",with fix,0.04,0.2,9933.2,237.517
+"glass, 2-4 GeV",with fix,0.2,0.36,5014.88,168.955
+"glass, 2-4 GeV",with fix,0.36,0.52,2038.89,107.908
+"glass, 2-4 GeV",with fix,0.52,0.68,687.203,62.473
+"glass, 2-4 GeV",with fix,0.68,0.84,232.854,36.3657
+"glass, 2-4 GeV",with fix,0.84,1,39.7555,15.0262
+"glass, 2-4 GeV",with fix,1,1.16,5.67936,5.67936
+"glass, 2-4 GeV",with fix,1.16,1.32,0,5.67936
+"glass, 2-4 GeV",with fix,1.32,1.48,0,5.67936
+"glass, 2-4 GeV",with fix,1.48,1.64,5.67936,5.67936
+"glass, 2-4 GeV",with fix,1.64,1.8,0,5.67936
+"glass, 2-4 GeV",with fix,1.8,1.96,0,5.67936
+"glass, 2-4 GeV",with fix,1.96,2.12,0,5.67936
+"glass, 2-4 GeV",with fix,2.12,2.28,0,5.67936
+"glass, 2-4 GeV",with fix,2.28,2.44,0,5.67936
+"glass, 2-4 GeV",with fix,2.44,2.6,0,5.67936
+"glass, 2-4 GeV",with fix,2.6,2.76,0,5.67936
+"glass, 2-4 GeV",with fix,2.76,2.92,0,5.67936
+"glass, above 4 GeV",data,-3,-2.84,11,3.31662
+"glass, above 4 GeV",data,-2.84,-2.68,22,4.69042
+"glass, above 4 GeV",data,-2.68,-2.52,18,4.24264
+"glass, above 4 GeV",data,-2.52,-2.36,18,4.24264
+"glass, above 4 GeV",data,-2.36,-2.2,17,4.58258
+"glass, above 4 GeV",data,-2.2,-2.04,27,5.56776
+"glass, above 4 GeV",data,-2.04,-1.88,46,7.07107
+"glass, above 4 GeV",data,-1.88,-1.72,84,9.59166
+"glass, above 4 GeV",data,-1.72,-1.56,99,10.1489
+"glass, above 4 GeV",data,-1.56,-1.4,189,14.1067
+"glass, above 4 GeV",data,-1.4,-1.24,348,18.9737
+"glass, above 4 GeV",data,-1.24,-1.08,540,23.5797
+"glass, above 4 GeV",data,-1.08,-0.92,1055,32.7872
+"glass, above 4 GeV",data,-0.92,-0.76,1726,41.9524
+"glass, above 4 GeV",data,-0.76,-0.6,3088,55.8211
+"glass, above 4 GeV",data,-0.6,-0.44,5260,72.8972
+"glass, above 4 GeV",data,-0.44,-0.28,9003,95.4201
+"glass, above 4 GeV",data,-0.28,-0.12,14559,121.388
+"glass, above 4 GeV",data,-0.12,0.04,19405,140.054
+"glass, above 4 GeV",data,0.04,0.2,15789,126.384
+"glass, above 4 GeV",data,0.2,0.36,8050,90.3549
+"glass, above 4 GeV",data,0.36,0.52,2793,53.1883
+"glass, above 4 GeV",data,0.52,0.68,647,25.5147
+"glass, above 4 GeV",data,0.68,0.84,138,11.7473
+"glass, above 4 GeV",data,0.84,1,113,10.7238
+"glass, above 4 GeV",data,1,1.16,151,12.3693
+"glass, above 4 GeV",data,1.16,1.32,203,14.3875
+"glass, above 4 GeV",data,1.32,1.48,193,14.1067
+"glass, above 4 GeV",data,1.48,1.64,106,10.4881
+"glass, above 4 GeV",data,1.64,1.8,55,7.4162
+"glass, above 4 GeV",data,1.8,1.96,22,4.69042
+"glass, above 4 GeV",data,1.96,2.12,23,4.79583
+"glass, above 4 GeV",data,2.12,2.28,30,5.47723
+"glass, above 4 GeV",data,2.28,2.44,47,6.85565
+"glass, above 4 GeV",data,2.44,2.6,51,7.14143
+"glass, above 4 GeV",data,2.6,2.76,51,7.14143
+"glass, above 4 GeV",data,2.76,2.92,87,9.32738
+"glass, above 4 GeV",before,-3,-2.84,0,5.46509
+"glass, above 4 GeV",before,-2.84,-2.68,0,5.46509
+"glass, above 4 GeV",before,-2.68,-2.52,0,5.46509
+"glass, above 4 GeV",before,-2.52,-2.36,0,5.46509
+"glass, above 4 GeV",before,-2.36,-2.2,0,5.46509
+"glass, above 4 GeV",before,-2.2,-2.04,0,5.46509
+"glass, above 4 GeV",before,-2.04,-1.88,0,5.46509
+"glass, above 4 GeV",before,-1.88,-1.72,0,5.46509
+"glass, above 4 GeV",before,-1.72,-1.56,0,5.46509
+"glass, above 4 GeV",before,-1.56,-1.4,5.46509,5.46509
+"glass, above 4 GeV",before,-1.4,-1.24,16.3953,14.4593
+"glass, above 4 GeV",before,-1.24,-1.08,131.162,26.7734
+"glass, above 4 GeV",before,-1.08,-0.92,486.393,51.5575
+"glass, above 4 GeV",before,-0.92,-0.76,961.856,73.3219
+"glass, above 4 GeV",before,-0.76,-0.6,2672.43,121.345
+"glass, above 4 GeV",before,-0.6,-0.44,6208.34,185.169
+"glass, above 4 GeV",before,-0.44,-0.28,10848.2,244.101
+"glass, above 4 GeV",before,-0.28,-0.12,15990.9,295.923
+"glass, above 4 GeV",before,-0.12,0.04,16848.9,303.841
+"glass, above 4 GeV",before,0.04,0.2,13783,274.78
+"glass, above 4 GeV",before,0.2,0.36,9017.4,222.53
+"glass, above 4 GeV",before,0.36,0.52,4464.98,156.21
+"glass, above 4 GeV",before,0.52,0.68,1803.48,99.2783
+"glass, above 4 GeV",before,0.68,0.84,590.23,56.7949
+"glass, above 4 GeV",before,0.84,1,185.813,31.8667
+"glass, above 4 GeV",before,1,1.16,32.7905,13.3867
+"glass, above 4 GeV",before,1.16,1.32,16.3953,9.46581
+"glass, above 4 GeV",before,1.32,1.48,0,5.46509
+"glass, above 4 GeV",before,1.48,1.64,0,5.46509
+"glass, above 4 GeV",before,1.64,1.8,0,5.46509
+"glass, above 4 GeV",before,1.8,1.96,0,5.46509
+"glass, above 4 GeV",before,1.96,2.12,0,5.46509
+"glass, above 4 GeV",before,2.12,2.28,0,5.46509
+"glass, above 4 GeV",before,2.28,2.44,0,5.46509
+"glass, above 4 GeV",before,2.44,2.6,0,5.46509
+"glass, above 4 GeV",before,2.6,2.76,0,5.46509
+"glass, above 4 GeV",before,2.76,2.92,0,5.46509
+"glass, above 4 GeV",data,-3,-2.84,11,3.31662
+"glass, above 4 GeV",data,-2.84,-2.68,22,4.69042
+"glass, above 4 GeV",data,-2.68,-2.52,18,4.24264
+"glass, above 4 GeV",data,-2.52,-2.36,18,4.24264
+"glass, above 4 GeV",data,-2.36,-2.2,17,4.58258
+"glass, above 4 GeV",data,-2.2,-2.04,27,5.56776
+"glass, above 4 GeV",data,-2.04,-1.88,46,7.07107
+"glass, above 4 GeV",data,-1.88,-1.72,84,9.59166
+"glass, above 4 GeV",data,-1.72,-1.56,99,10.1489
+"glass, above 4 GeV",data,-1.56,-1.4,189,14.1067
+"glass, above 4 GeV",data,-1.4,-1.24,348,18.9737
+"glass, above 4 GeV",data,-1.24,-1.08,540,23.5797
+"glass, above 4 GeV",data,-1.08,-0.92,1055,32.7872
+"glass, above 4 GeV",data,-0.92,-0.76,1726,41.9524
+"glass, above 4 GeV",data,-0.76,-0.6,3088,55.8211
+"glass, above 4 GeV",data,-0.6,-0.44,5260,72.8972
+"glass, above 4 GeV",data,-0.44,-0.28,9003,95.4201
+"glass, above 4 GeV",data,-0.28,-0.12,14559,121.388
+"glass, above 4 GeV",data,-0.12,0.04,19405,140.054
+"glass, above 4 GeV",data,0.04,0.2,15789,126.384
+"glass, above 4 GeV",data,0.2,0.36,8050,90.3549
+"glass, above 4 GeV",data,0.36,0.52,2793,53.1883
+"glass, above 4 GeV",data,0.52,0.68,647,25.5147
+"glass, above 4 GeV",data,0.68,0.84,138,11.7473
+"glass, above 4 GeV",data,0.84,1,113,10.7238
+"glass, above 4 GeV",data,1,1.16,151,12.3693
+"glass, above 4 GeV",data,1.16,1.32,203,14.3875
+"glass, above 4 GeV",data,1.32,1.48,193,14.1067
+"glass, above 4 GeV",data,1.48,1.64,106,10.4881
+"glass, above 4 GeV",data,1.64,1.8,55,7.4162
+"glass, above 4 GeV",data,1.8,1.96,22,4.69042
+"glass, above 4 GeV",data,1.96,2.12,23,4.79583
+"glass, above 4 GeV",data,2.12,2.28,30,5.47723
+"glass, above 4 GeV",data,2.28,2.44,47,6.85565
+"glass, above 4 GeV",data,2.44,2.6,51,7.14143
+"glass, above 4 GeV",data,2.6,2.76,51,7.14143
+"glass, above 4 GeV",data,2.76,2.92,87,9.32738
+"glass, above 4 GeV",with fix,-3,-2.84,0,5.46509
+"glass, above 4 GeV",with fix,-2.84,-2.68,0,5.46509
+"glass, above 4 GeV",with fix,-2.68,-2.52,0,5.46509
+"glass, above 4 GeV",with fix,-2.52,-2.36,0,5.46509
+"glass, above 4 GeV",with fix,-2.36,-2.2,0,5.46509
+"glass, above 4 GeV",with fix,-2.2,-2.04,0,5.46509
+"glass, above 4 GeV",with fix,-2.04,-1.88,0,5.46509
+"glass, above 4 GeV",with fix,-1.88,-1.72,0,5.46509
+"glass, above 4 GeV",with fix,-1.72,-1.56,0,5.46509
+"glass, above 4 GeV",with fix,-1.56,-1.4,5.46509,5.46509
+"glass, above 4 GeV",with fix,-1.4,-1.24,16.3953,12.2203
+"glass, above 4 GeV",with fix,-1.24,-1.08,65.5811,20.4485
+"glass, above 4 GeV",with fix,-1.08,-0.92,262.324,37.8632
+"glass, above 4 GeV",with fix,-0.92,-0.76,551.974,56.0005
+"glass, above 4 GeV",with fix,-0.76,-0.6,1836.27,100.771
+"glass, above 4 GeV",with fix,-0.6,-0.44,5049.74,167.2
+"glass, above 4 GeV",with fix,-0.44,-0.28,10361.8,238.468
+"glass, above 4 GeV",with fix,-0.28,-0.12,17734.2,311.606
+"glass, above 4 GeV",with fix,-0.12,0.04,20412.1,334.444
+"glass, above 4 GeV",with fix,0.04,0.2,15149.2,288.047
+"glass, above 4 GeV",with fix,0.2,0.36,8017.29,209.891
+"glass, above 4 GeV",with fix,0.36,0.52,3322.77,134.756
+"glass, above 4 GeV",with fix,0.52,0.68,983.716,73.3219
+"glass, above 4 GeV",with fix,0.68,0.84,240.464,36.2513
+"glass, above 4 GeV",with fix,0.84,1,54.6509,17.2821
+"glass, above 4 GeV",with fix,1,1.16,0,5.46509
+"glass, above 4 GeV",with fix,1.16,1.32,0,5.46509
+"glass, above 4 GeV",with fix,1.32,1.48,0,5.46509
+"glass, above 4 GeV",with fix,1.48,1.64,0,5.46509
+"glass, above 4 GeV",with fix,1.64,1.8,0,5.46509
+"glass, above 4 GeV",with fix,1.8,1.96,0,5.46509
+"glass, above 4 GeV",with fix,1.96,2.12,0,5.46509
+"glass, above 4 GeV",with fix,2.12,2.28,0,5.46509
+"glass, above 4 GeV",with fix,2.28,2.44,0,5.46509
+"glass, above 4 GeV",with fix,2.44,2.6,0,5.46509
+"glass, above 4 GeV",with fix,2.6,2.76,0,5.46509
+"glass, above 4 GeV",with fix,2.76,2.92,0,5.46509

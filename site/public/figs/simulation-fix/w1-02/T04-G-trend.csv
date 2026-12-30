@@ -1,0 +1,7 @@
+criterion,series,bin,value,error
+T04-G,data,"glass, below 1.5 pitches",1.07858,0.00238764
+T04-G,before,"glass, below 1.5 pitches",0.587592,0.00177833
+T04-G,with fix,"glass, below 1.5 pitches",1.10357,0.00344858
+T04-G,data,"glass, 1.5-3 pitches",1.75404,0.00306825
+T04-G,before,"glass, 1.5-3 pitches",0.602948,0.00257814
+T04-G,with fix,"glass, 1.5-3 pitches",1.91051,0.00567512

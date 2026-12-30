@@ -1,0 +1,3 @@
+criterion,series,bin,value,error
+T06-C,data,crystals,0.223796,0.000636267
+T06-C,simulation,crystals,0.0451708,0.000486823

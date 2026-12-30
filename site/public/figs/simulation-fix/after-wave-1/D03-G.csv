@@ -1,0 +1,105 @@
+panel,series,x_low,x_high,y,error
+both photons in glass,data,0.42,0.425,99,9.94987
+both photons in glass,data,0.425,0.43,87,9.32738
+both photons in glass,data,0.43,0.435,89,9.43398
+both photons in glass,data,0.435,0.44,85,9.21954
+both photons in glass,data,0.44,0.445,121,11
+both photons in glass,data,0.445,0.45,114,10.6771
+both photons in glass,data,0.45,0.455,113,10.6301
+both photons in glass,data,0.455,0.46,122,11.0454
+both photons in glass,data,0.46,0.465,113,10.6301
+both photons in glass,data,0.465,0.47,139,11.7898
+both photons in glass,data,0.47,0.475,141,11.8743
+both photons in glass,data,0.475,0.48,126,11.225
+both photons in glass,data,0.48,0.485,165,12.8452
+both photons in glass,data,0.485,0.49,168,12.9615
+both photons in glass,data,0.49,0.495,179,13.3791
+both photons in glass,data,0.495,0.5,267,16.3401
+both photons in glass,data,0.5,0.505,303,17.4069
+both photons in glass,data,0.505,0.51,357,18.8944
+both photons in glass,data,0.51,0.515,419,20.4695
+both photons in glass,data,0.515,0.52,539,23.2164
+both photons in glass,data,0.52,0.525,709,26.6271
+both photons in glass,data,0.525,0.53,772,27.7849
+both photons in glass,data,0.53,0.535,830,28.8097
+both photons in glass,data,0.535,0.54,1031,32.1092
+both photons in glass,data,0.54,0.545,1114,33.3766
+both photons in glass,data,0.545,0.55,1114,33.3766
+both photons in glass,data,0.55,0.555,1166,34.1467
+both photons in glass,data,0.555,0.56,1108,33.2866
+both photons in glass,data,0.56,0.565,1041,32.2645
+both photons in glass,data,0.565,0.57,886,29.7658
+both photons in glass,data,0.57,0.575,772,27.7849
+both photons in glass,data,0.575,0.58,649,25.4755
+both photons in glass,data,0.58,0.585,610,24.6982
+both photons in glass,data,0.585,0.59,561,23.6854
+both photons in glass,data,0.59,0.595,469,21.6564
+both photons in glass,data,0.595,0.6,432,20.7846
+both photons in glass,data,0.6,0.605,378,19.4422
+both photons in glass,data,0.605,0.61,318,17.8326
+both photons in glass,data,0.61,0.615,314,17.72
+both photons in glass,data,0.615,0.62,304,17.4356
+both photons in glass,data,0.62,0.625,303,17.4069
+both photons in glass,data,0.625,0.63,314,17.72
+both photons in glass,data,0.63,0.635,283,16.8226
+both photons in glass,data,0.635,0.64,271,16.4621
+both photons in glass,data,0.64,0.645,259,16.0935
+both photons in glass,data,0.645,0.65,286,16.9115
+both photons in glass,data,0.65,0.655,279,16.7033
+both photons in glass,data,0.655,0.66,299,17.2916
+both photons in glass,data,0.66,0.665,295,17.1756
+both photons in glass,data,0.665,0.67,356,18.868
+both photons in glass,data,0.67,0.675,349,18.6815
+both photons in glass,data,0.675,0.68,358,18.9209
+both photons in glass,after wave 1,0.42,0.425,2.56759,1.81556
+both photons in glass,after wave 1,0.425,0.43,10.2704,3.63112
+both photons in glass,after wave 1,0.43,0.435,6.41897,2.87065
+both photons in glass,after wave 1,0.435,0.44,11.5542,3.85138
+both photons in glass,after wave 1,0.44,0.445,8.98656,3.3966
+both photons in glass,after wave 1,0.445,0.45,5.13518,2.56759
+both photons in glass,after wave 1,0.45,0.455,7.70277,3.14464
+both photons in glass,after wave 1,0.455,0.46,16.6893,4.62879
+both photons in glass,after wave 1,0.46,0.465,15.4055,4.4472
+both photons in glass,after wave 1,0.465,0.47,14.1217,4.25787
+both photons in glass,after wave 1,0.47,0.475,15.4055,4.4472
+both photons in glass,after wave 1,0.475,0.48,24.3921,5.59593
+both photons in glass,after wave 1,0.48,0.485,43.649,7.48575
+both photons in glass,after wave 1,0.485,0.49,48.7842,7.91384
+both photons in glass,after wave 1,0.49,0.495,75.7439,9.86102
+both photons in glass,after wave 1,0.495,0.5,129.663,12.902
+both photons in glass,after wave 1,0.5,0.505,172.029,14.861
+both photons in glass,after wave 1,0.505,0.51,247.772,17.835
+both photons in glass,after wave 1,0.51,0.515,335.07,20.7403
+both photons in glass,after wave 1,0.515,0.52,504.531,25.4502
+both photons in glass,after wave 1,0.52,0.525,686.83,29.6943
+both photons in glass,after wave 1,0.525,0.53,870.413,33.428
+both photons in glass,after wave 1,0.53,0.535,1111.77,37.7794
+both photons in glass,after wave 1,0.535,0.54,1265.82,40.312
+both photons in glass,after wave 1,0.54,0.545,1525.15,44.249
+both photons in glass,after wave 1,0.545,0.55,1531.57,44.3421
+both photons in glass,after wave 1,0.55,0.555,1698.46,46.6956
+both photons in glass,after wave 1,0.555,0.56,1783.19,47.8461
+both photons in glass,after wave 1,0.56,0.565,1589.34,45.1706
+both photons in glass,after wave 1,0.565,0.57,1408.32,42.5206
+both photons in glass,after wave 1,0.57,0.575,1362.11,41.817
+both photons in glass,after wave 1,0.575,0.58,1222.17,39.6108
+both photons in glass,after wave 1,0.58,0.585,996.225,35.7624
+both photons in glass,after wave 1,0.585,0.59,740.75,30.8378
+both photons in glass,after wave 1,0.59,0.595,629.059,28.418
+both photons in glass,after wave 1,0.595,0.6,462.166,24.3583
+both photons in glass,after wave 1,0.6,0.605,391.557,22.4205
+both photons in glass,after wave 1,0.605,0.61,261.894,18.3363
+both photons in glass,after wave 1,0.61,0.615,179.731,15.1901
+both photons in glass,after wave 1,0.615,0.62,156.623,14.18
+both photons in glass,after wave 1,0.62,0.625,120.677,12.4469
+both photons in glass,after wave 1,0.625,0.63,68.0411,9.34617
+both photons in glass,after wave 1,0.63,0.635,61.6222,8.89439
+both photons in glass,after wave 1,0.635,0.64,47.5004,7.80902
+both photons in glass,after wave 1,0.64,0.645,26.9597,5.88309
+both photons in glass,after wave 1,0.645,0.65,24.3921,5.59593
+both photons in glass,after wave 1,0.65,0.655,12.8379,4.05972
+both photons in glass,after wave 1,0.655,0.66,15.4055,4.4472
+both photons in glass,after wave 1,0.66,0.665,15.4055,4.4472
+both photons in glass,after wave 1,0.665,0.67,8.98656,3.3966
+both photons in glass,after wave 1,0.67,0.675,3.85138,2.2236
+both photons in glass,after wave 1,0.675,0.68,1.28379,1.28379

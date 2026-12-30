@@ -1,0 +1,3 @@
+criterion,series,bin,value,error
+H05-C,data,all,9.28151,0.0267991
+H05-C,simulation,all,10.9577,0.525207

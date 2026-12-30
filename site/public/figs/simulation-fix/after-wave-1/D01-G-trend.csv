@@ -1,0 +1,19 @@
+criterion,series,bin,value,error
+D01-G,data,"both photons in glass, 0.5-1 GeV",0.134699,0.000151239
+D01-G,before,"both photons in glass, 0.5-1 GeV",0.136127,0.000330026
+D01-G,after wave 1,"both photons in glass, 0.5-1 GeV",0.13595,0.000274673
+D01-G,data,"both photons in glass, 1-2 GeV",0.135192,0.000121015
+D01-G,before,"both photons in glass, 1-2 GeV",0.137257,0.000160568
+D01-G,after wave 1,"both photons in glass, 1-2 GeV",0.137265,0.00014597
+D01-G,data,"both photons in glass, 2-4 GeV",0.136563,0.000101667
+D01-G,before,"both photons in glass, 2-4 GeV",0.137413,6.22515e-05
+D01-G,after wave 1,"both photons in glass, 2-4 GeV",0.137389,9.8901e-05
+D02-G,data,"both photons in glass, 0.5-1 GeV",0.00830246,0.000134942
+D02-G,before,"both photons in glass, 0.5-1 GeV",0.0082547,0.000294855
+D02-G,after wave 1,"both photons in glass, 0.5-1 GeV",0.00816915,0.000279002
+D02-G,data,"both photons in glass, 1-2 GeV",0.00788771,4.77925e-05
+D02-G,before,"both photons in glass, 1-2 GeV",0.00740527,0.000179191
+D02-G,after wave 1,"both photons in glass, 1-2 GeV",0.00732662,0.000181704
+D02-G,data,"both photons in glass, 2-4 GeV",0.00799039,3.54879e-05
+D02-G,before,"both photons in glass, 2-4 GeV",0.00725556,0.000100222
+D02-G,after wave 1,"both photons in glass, 2-4 GeV",0.00728869,7.72105e-05

@@ -1,0 +1,4 @@
+criterion,series,bin,value,error
+T06-G,data,glass,-0.0851147,0.000782432
+T06-G,before,glass,0.0430325,0.000579598
+T06-G,after wave 1,glass,0.0424469,0.000421524

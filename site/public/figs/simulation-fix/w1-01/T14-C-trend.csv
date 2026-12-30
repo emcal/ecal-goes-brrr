@@ -1,0 +1,10 @@
+criterion,series,bin,value,error
+T14-C,data,"crystals, 0.5-1 GeV",0.499901,0.00322698
+T14-C,before,"crystals, 0.5-1 GeV",0.570432,0.0100214
+T14-C,with fix,"crystals, 0.5-1 GeV",0.308887,0.00417536
+T14-C,data,"crystals, 1-2 GeV",0.37058,0.00178849
+T14-C,before,"crystals, 1-2 GeV",0.582942,0.00717149
+T14-C,with fix,"crystals, 1-2 GeV",0.276562,0.00189101
+T14-C,data,"crystals, 2-4 GeV",0.301273,0.00128735
+T14-C,before,"crystals, 2-4 GeV",0.584957,0.006054
+T14-C,with fix,"crystals, 2-4 GeV",0.267743,0.00190755

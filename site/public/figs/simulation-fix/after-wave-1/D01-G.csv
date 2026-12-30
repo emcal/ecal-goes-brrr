@@ -1,0 +1,199 @@
+panel,series,x_low,x_high,y,error
+"both photons in glass, 0.5-1 GeV",data,0.09,0.093,4,2
+"both photons in glass, 0.5-1 GeV",data,0.093,0.096,11,3.31662
+"both photons in glass, 0.5-1 GeV",data,0.096,0.099,14,3.74166
+"both photons in glass, 0.5-1 GeV",data,0.099,0.102,14,3.74166
+"both photons in glass, 0.5-1 GeV",data,0.102,0.105,16,4
+"both photons in glass, 0.5-1 GeV",data,0.105,0.108,24,4.89898
+"both photons in glass, 0.5-1 GeV",data,0.108,0.111,39,6.245
+"both photons in glass, 0.5-1 GeV",data,0.111,0.114,42,6.48074
+"both photons in glass, 0.5-1 GeV",data,0.114,0.117,95,9.74679
+"both photons in glass, 0.5-1 GeV",data,0.117,0.12,166,12.8841
+"both photons in glass, 0.5-1 GeV",data,0.12,0.123,270,16.4317
+"both photons in glass, 0.5-1 GeV",data,0.123,0.126,483,21.9773
+"both photons in glass, 0.5-1 GeV",data,0.126,0.129,772,27.7849
+"both photons in glass, 0.5-1 GeV",data,0.129,0.132,1004,31.686
+"both photons in glass, 0.5-1 GeV",data,0.132,0.135,1060,32.5576
+"both photons in glass, 0.5-1 GeV",data,0.135,0.138,1020,31.9374
+"both photons in glass, 0.5-1 GeV",data,0.138,0.141,832,28.8444
+"both photons in glass, 0.5-1 GeV",data,0.141,0.144,624,24.98
+"both photons in glass, 0.5-1 GeV",data,0.144,0.147,457,21.3776
+"both photons in glass, 0.5-1 GeV",data,0.147,0.15,275,16.5831
+"both photons in glass, 0.5-1 GeV",data,0.15,0.153,159,12.6095
+"both photons in glass, 0.5-1 GeV",data,0.153,0.156,116,10.7703
+"both photons in glass, 0.5-1 GeV",data,0.156,0.159,62,7.87401
+"both photons in glass, 0.5-1 GeV",data,0.159,0.162,41,6.40312
+"both photons in glass, 0.5-1 GeV",data,0.162,0.165,21,4.58258
+"both photons in glass, 0.5-1 GeV",data,0.165,0.168,12,3.4641
+"both photons in glass, 0.5-1 GeV",data,0.168,0.171,17,4.12311
+"both photons in glass, 0.5-1 GeV",data,0.171,0.174,13,3.60555
+"both photons in glass, 0.5-1 GeV",data,0.174,0.177,7,2.64575
+"both photons in glass, 0.5-1 GeV",data,0.177,0.18,9,3
+"both photons in glass, 0.5-1 GeV",data,0.18,0.183,7,2.64575
+"both photons in glass, 0.5-1 GeV",data,0.183,0.186,6,2.44949
+"both photons in glass, 0.5-1 GeV",data,0.186,0.189,4,2
+"both photons in glass, 0.5-1 GeV",after wave 1,0.09,0.093,0,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.093,0.096,5.14439,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.096,0.099,5.14439,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.099,0.102,5.14439,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.102,0.105,10.2888,7.27526
+"both photons in glass, 0.5-1 GeV",after wave 1,0.105,0.108,5.14439,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.108,0.111,10.2888,7.27526
+"both photons in glass, 0.5-1 GeV",after wave 1,0.111,0.114,25.7219,11.5032
+"both photons in glass, 0.5-1 GeV",after wave 1,0.114,0.117,51.4439,16.268
+"both photons in glass, 0.5-1 GeV",after wave 1,0.117,0.12,108.032,23.5745
+"both photons in glass, 0.5-1 GeV",after wave 1,0.12,0.123,241.786,35.2681
+"both photons in glass, 0.5-1 GeV",after wave 1,0.123,0.126,457.85,48.532
+"both photons in glass, 0.5-1 GeV",after wave 1,0.126,0.129,612.182,56.1186
+"both photons in glass, 0.5-1 GeV",after wave 1,0.129,0.132,920.845,68.8272
+"both photons in glass, 0.5-1 GeV",after wave 1,0.132,0.135,1111.19,75.6067
+"both photons in glass, 0.5-1 GeV",after wave 1,0.135,0.138,1080.32,74.5492
+"both photons in glass, 0.5-1 GeV",after wave 1,0.138,0.141,905.412,68.248
+"both photons in glass, 0.5-1 GeV",after wave 1,0.141,0.144,771.658,63.0056
+"both photons in glass, 0.5-1 GeV",after wave 1,0.144,0.147,540.16,52.7143
+"both photons in glass, 0.5-1 GeV",after wave 1,0.147,0.15,370.396,43.6516
+"both photons in glass, 0.5-1 GeV",after wave 1,0.15,0.153,246.93,35.6413
+"both photons in glass, 0.5-1 GeV",after wave 1,0.153,0.156,97.7433,22.4239
+"both photons in glass, 0.5-1 GeV",after wave 1,0.156,0.159,51.4439,16.268
+"both photons in glass, 0.5-1 GeV",after wave 1,0.159,0.162,20.5775,10.2888
+"both photons in glass, 0.5-1 GeV",after wave 1,0.162,0.165,20.5775,10.2888
+"both photons in glass, 0.5-1 GeV",after wave 1,0.165,0.168,5.14439,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.168,0.171,5.14439,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.171,0.174,0,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.174,0.177,5.14439,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.177,0.18,0,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.18,0.183,5.14439,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.183,0.186,0,5.14439
+"both photons in glass, 0.5-1 GeV",after wave 1,0.186,0.189,0,5.14439
+"both photons in glass, 1-2 GeV",data,0.09,0.093,6,2.44949
+"both photons in glass, 1-2 GeV",data,0.093,0.096,7,2.64575
+"both photons in glass, 1-2 GeV",data,0.096,0.099,8,2.82843
+"both photons in glass, 1-2 GeV",data,0.099,0.102,10,3.16228
+"both photons in glass, 1-2 GeV",data,0.102,0.105,9,3
+"both photons in glass, 1-2 GeV",data,0.105,0.108,19,4.3589
+"both photons in glass, 1-2 GeV",data,0.108,0.111,23,4.79583
+"both photons in glass, 1-2 GeV",data,0.111,0.114,41,6.40312
+"both photons in glass, 1-2 GeV",data,0.114,0.117,93,9.64365
+"both photons in glass, 1-2 GeV",data,0.117,0.12,237,15.3948
+"both photons in glass, 1-2 GeV",data,0.12,0.123,495,22.2486
+"both photons in glass, 1-2 GeV",data,0.123,0.126,921,30.348
+"both photons in glass, 1-2 GeV",data,0.126,0.129,1507,38.8201
+"both photons in glass, 1-2 GeV",data,0.129,0.132,1958,44.2493
+"both photons in glass, 1-2 GeV",data,0.132,0.135,2264,47.5815
+"both photons in glass, 1-2 GeV",data,0.135,0.138,2210,47.0106
+"both photons in glass, 1-2 GeV",data,0.138,0.141,1874,43.2897
+"both photons in glass, 1-2 GeV",data,0.141,0.144,1321,36.3456
+"both photons in glass, 1-2 GeV",data,0.144,0.147,939,30.6431
+"both photons in glass, 1-2 GeV",data,0.147,0.15,548,23.4094
+"both photons in glass, 1-2 GeV",data,0.15,0.153,322,17.9444
+"both photons in glass, 1-2 GeV",data,0.153,0.156,193,13.8924
+"both photons in glass, 1-2 GeV",data,0.156,0.159,94,9.69536
+"both photons in glass, 1-2 GeV",data,0.159,0.162,68,8.24621
+"both photons in glass, 1-2 GeV",data,0.162,0.165,41,6.40312
+"both photons in glass, 1-2 GeV",data,0.165,0.168,26,5.09902
+"both photons in glass, 1-2 GeV",data,0.168,0.171,13,3.60555
+"both photons in glass, 1-2 GeV",data,0.171,0.174,13,3.60555
+"both photons in glass, 1-2 GeV",data,0.174,0.177,7,2.64575
+"both photons in glass, 1-2 GeV",data,0.177,0.18,5,2.23607
+"both photons in glass, 1-2 GeV",data,0.18,0.183,6,2.44949
+"both photons in glass, 1-2 GeV",data,0.183,0.186,8,2.82843
+"both photons in glass, 1-2 GeV",data,0.186,0.189,5,2.23607
+"both photons in glass, 1-2 GeV",after wave 1,0.09,0.093,5.08175,5.08175
+"both photons in glass, 1-2 GeV",after wave 1,0.093,0.096,0,5.08175
+"both photons in glass, 1-2 GeV",after wave 1,0.096,0.099,10.1635,7.18669
+"both photons in glass, 1-2 GeV",after wave 1,0.099,0.102,10.1635,7.18669
+"both photons in glass, 1-2 GeV",after wave 1,0.102,0.105,0,5.08175
+"both photons in glass, 1-2 GeV",after wave 1,0.105,0.108,5.08175,5.08175
+"both photons in glass, 1-2 GeV",after wave 1,0.108,0.111,5.08175,5.08175
+"both photons in glass, 1-2 GeV",after wave 1,0.111,0.114,25.4088,11.3631
+"both photons in glass, 1-2 GeV",after wave 1,0.114,0.117,40.654,14.3734
+"both photons in glass, 1-2 GeV",after wave 1,0.117,0.12,96.5533,22.1509
+"both photons in glass, 1-2 GeV",after wave 1,0.12,0.123,289.66,38.3664
+"both photons in glass, 1-2 GeV",after wave 1,0.123,0.126,553.911,53.0551
+"both photons in glass, 1-2 GeV",after wave 1,0.126,0.129,980.779,70.598
+"both photons in glass, 1-2 GeV",after wave 1,0.129,0.132,1626.16,90.9052
+"both photons in glass, 1-2 GeV",after wave 1,0.132,0.135,2444.32,111.452
+"both photons in glass, 1-2 GeV",after wave 1,0.135,0.138,2317.28,108.517
+"both photons in glass, 1-2 GeV",after wave 1,0.138,0.141,2302.03,108.159
+"both photons in glass, 1-2 GeV",after wave 1,0.141,0.144,1580.43,89.6177
+"both photons in glass, 1-2 GeV",after wave 1,0.144,0.147,1229.78,79.0536
+"both photons in glass, 1-2 GeV",after wave 1,0.147,0.15,813.081,64.2797
+"both photons in glass, 1-2 GeV",after wave 1,0.15,0.153,442.113,47.3995
+"both photons in glass, 1-2 GeV",after wave 1,0.153,0.156,233.761,34.4661
+"both photons in glass, 1-2 GeV",after wave 1,0.156,0.159,121.962,24.8954
+"both photons in glass, 1-2 GeV",after wave 1,0.159,0.162,76.2263,19.6816
+"both photons in glass, 1-2 GeV",after wave 1,0.162,0.165,30.4905,12.4477
+"both photons in glass, 1-2 GeV",after wave 1,0.165,0.168,20.327,10.1635
+"both photons in glass, 1-2 GeV",after wave 1,0.168,0.171,15.2453,8.80186
+"both photons in glass, 1-2 GeV",after wave 1,0.171,0.174,5.08175,5.08175
+"both photons in glass, 1-2 GeV",after wave 1,0.174,0.177,5.08175,5.08175
+"both photons in glass, 1-2 GeV",after wave 1,0.177,0.18,0,5.08175
+"both photons in glass, 1-2 GeV",after wave 1,0.18,0.183,5.08175,5.08175
+"both photons in glass, 1-2 GeV",after wave 1,0.183,0.186,0,5.08175
+"both photons in glass, 1-2 GeV",after wave 1,0.186,0.189,0,5.08175
+"both photons in glass, 2-4 GeV",data,0.09,0.093,6,2.44949
+"both photons in glass, 2-4 GeV",data,0.093,0.096,6,2.44949
+"both photons in glass, 2-4 GeV",data,0.096,0.099,11,3.31662
+"both photons in glass, 2-4 GeV",data,0.099,0.102,5,2.23607
+"both photons in glass, 2-4 GeV",data,0.102,0.105,13,3.60555
+"both photons in glass, 2-4 GeV",data,0.105,0.108,22,4.69042
+"both photons in glass, 2-4 GeV",data,0.108,0.111,30,5.47723
+"both photons in glass, 2-4 GeV",data,0.111,0.114,53,7.28011
+"both photons in glass, 2-4 GeV",data,0.114,0.117,119,10.9087
+"both photons in glass, 2-4 GeV",data,0.117,0.12,286,16.9115
+"both photons in glass, 2-4 GeV",data,0.12,0.123,671,25.9037
+"both photons in glass, 2-4 GeV",data,0.123,0.126,1443,37.9868
+"both photons in glass, 2-4 GeV",data,0.126,0.129,2527,50.2693
+"both photons in glass, 2-4 GeV",data,0.129,0.132,3637,60.3075
+"both photons in glass, 2-4 GeV",data,0.132,0.135,4225,65
+"both photons in glass, 2-4 GeV",data,0.135,0.138,4408,66.3928
+"both photons in glass, 2-4 GeV",data,0.138,0.141,3920,62.6099
+"both photons in glass, 2-4 GeV",data,0.141,0.144,2960,54.4059
+"both photons in glass, 2-4 GeV",data,0.144,0.147,2130,46.1519
+"both photons in glass, 2-4 GeV",data,0.147,0.15,1401,37.4299
+"both photons in glass, 2-4 GeV",data,0.15,0.153,893,29.8831
+"both photons in glass, 2-4 GeV",data,0.153,0.156,530,23.0217
+"both photons in glass, 2-4 GeV",data,0.156,0.159,295,17.1756
+"both photons in glass, 2-4 GeV",data,0.159,0.162,174,13.1909
+"both photons in glass, 2-4 GeV",data,0.162,0.165,121,11
+"both photons in glass, 2-4 GeV",data,0.165,0.168,71,8.42615
+"both photons in glass, 2-4 GeV",data,0.168,0.171,33,5.74456
+"both photons in glass, 2-4 GeV",data,0.171,0.174,27,5.19615
+"both photons in glass, 2-4 GeV",data,0.174,0.177,19,4.3589
+"both photons in glass, 2-4 GeV",data,0.177,0.18,10,3.16228
+"both photons in glass, 2-4 GeV",data,0.18,0.183,9,3
+"both photons in glass, 2-4 GeV",data,0.183,0.186,10,3.16228
+"both photons in glass, 2-4 GeV",data,0.186,0.189,8,2.82843
+"both photons in glass, 2-4 GeV",after wave 1,0.09,0.093,0,5.44012
+"both photons in glass, 2-4 GeV",after wave 1,0.093,0.096,0,5.44012
+"both photons in glass, 2-4 GeV",after wave 1,0.096,0.099,5.44012,5.44012
+"both photons in glass, 2-4 GeV",after wave 1,0.099,0.102,5.44012,5.44012
+"both photons in glass, 2-4 GeV",after wave 1,0.102,0.105,5.44012,5.44012
+"both photons in glass, 2-4 GeV",after wave 1,0.105,0.108,5.44012,5.44012
+"both photons in glass, 2-4 GeV",after wave 1,0.108,0.111,10.8802,7.6935
+"both photons in glass, 2-4 GeV",after wave 1,0.111,0.114,10.8802,7.6935
+"both photons in glass, 2-4 GeV",after wave 1,0.114,0.117,32.6407,13.3255
+"both photons in glass, 2-4 GeV",after wave 1,0.117,0.12,174.084,30.774
+"both photons in glass, 2-4 GeV",after wave 1,0.12,0.123,413.449,47.4259
+"both photons in glass, 2-4 GeV",after wave 1,0.123,0.126,1028.18,74.7893
+"both photons in glass, 2-4 GeV",after wave 1,0.126,0.129,2029.17,105.066
+"both photons in glass, 2-4 GeV",after wave 1,0.129,0.132,3269.51,133.366
+"both photons in glass, 2-4 GeV",after wave 1,0.132,0.135,4433.7,155.306
+"both photons in glass, 2-4 GeV",after wave 1,0.135,0.138,4624.1,158.605
+"both photons in glass, 2-4 GeV",after wave 1,0.138,0.141,4776.43,161.197
+"both photons in glass, 2-4 GeV",after wave 1,0.141,0.144,3492.56,137.84
+"both photons in glass, 2-4 GeV",after wave 1,0.144,0.147,2382.77,113.853
+"both photons in glass, 2-4 GeV",after wave 1,0.147,0.15,1452.51,88.8923
+"both photons in glass, 2-4 GeV",after wave 1,0.15,0.153,772.497,64.8265
+"both photons in glass, 2-4 GeV",after wave 1,0.153,0.156,495.051,51.8955
+"both photons in glass, 2-4 GeV",after wave 1,0.156,0.159,299.207,40.345
+"both photons in glass, 2-4 GeV",after wave 1,0.159,0.162,212.165,33.9736
+"both photons in glass, 2-4 GeV",after wave 1,0.162,0.165,59.8414,18.0428
+"both photons in glass, 2-4 GeV",after wave 1,0.165,0.168,54.4012,17.2032
+"both photons in glass, 2-4 GeV",after wave 1,0.168,0.171,16.3204,9.42257
+"both photons in glass, 2-4 GeV",after wave 1,0.171,0.174,5.44012,5.44012
+"both photons in glass, 2-4 GeV",after wave 1,0.174,0.177,0,5.44012
+"both photons in glass, 2-4 GeV",after wave 1,0.177,0.18,0,5.44012
+"both photons in glass, 2-4 GeV",after wave 1,0.18,0.183,0,5.44012
+"both photons in glass, 2-4 GeV",after wave 1,0.183,0.186,0,5.44012
+"both photons in glass, 2-4 GeV",after wave 1,0.186,0.189,5.44012,5.44012

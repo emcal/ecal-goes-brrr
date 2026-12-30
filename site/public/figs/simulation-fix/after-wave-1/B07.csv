@@ -1,0 +1,5 @@
+panel,series,x_low,x_high,y,error
+at boundary,data,-0.5,0.5,23717,155.374
+at boundary,data,0.5,1.5,47098,218.353
+at boundary,after wave 1,-0.5,0.5,15580.1,282.942
+at boundary,after wave 1,0.5,1.5,55234.9,531.84

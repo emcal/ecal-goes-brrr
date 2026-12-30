@@ -1,0 +1,4 @@
+criterion,series,bin,value,error
+E03,data,all,1.98694,0.00120632
+E03,before,all,2.2328,0.125861
+E03,after wave 1,all,2.01762,0.118593

@@ -1,0 +1,4 @@
+criterion,series,bin,value,error
+T07-G,data,all,0.053744,0.00372851
+T07-G,before,all,0,0.00836887
+T07-G,after wave 1,all,0,0.00547764

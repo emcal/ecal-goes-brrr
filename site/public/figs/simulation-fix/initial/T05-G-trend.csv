@@ -1,0 +1,9 @@
+criterion,series,bin,value,error
+T05-G,data,"glass, 30-100 MeV",0.274628,0.00221521
+T05-G,simulation,"glass, 30-100 MeV",-0.171664,0.00319528
+T05-G,data,"glass, 0.1-0.3 GeV",0.0409564,0.00190405
+T05-G,simulation,"glass, 0.1-0.3 GeV",-0.182191,0.00487322
+T05-G,data,"glass, 0.3-1 GeV",-0.00300372,0.00172906
+T05-G,simulation,"glass, 0.3-1 GeV",-0.144779,0.0043204
+T05-G,data,"glass, above 1 GeV",-0.0264537,0.00374544
+T05-G,simulation,"glass, above 1 GeV",-0.0796053,0.00785418

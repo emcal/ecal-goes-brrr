@@ -1,0 +1,17 @@
+criterion,series,bin,value,error
+T08i-C,data,"crystals, 0.5-1 GeV",-0.315307,0.00158731
+T08i-C,simulation,"crystals, 0.5-1 GeV",-0.10866,0.00651683
+T08i-C,data,"crystals, 1-2 GeV",-0.204555,0.00118514
+T08i-C,simulation,"crystals, 1-2 GeV",-0.108776,0.0037534
+T08i-C,data,"crystals, 2-4 GeV",-0.114956,0.000938952
+T08i-C,simulation,"crystals, 2-4 GeV",-0.109133,0.00278361
+T08i-C,data,"crystals, above 4 GeV",-0.0272283,0.000864959
+T08i-C,simulation,"crystals, above 4 GeV",-0.109717,0.0011077
+T09i-C,data,"crystals, 0.5-1 GeV",0.240599,0.00222446
+T09i-C,simulation,"crystals, 0.5-1 GeV",0.317522,0.00488801
+T09i-C,data,"crystals, 1-2 GeV",0.209897,0.00111875
+T09i-C,simulation,"crystals, 1-2 GeV",0.298866,0.00186118
+T09i-C,data,"crystals, 2-4 GeV",0.190356,0.000740775
+T09i-C,simulation,"crystals, 2-4 GeV",0.297353,0.00179341
+T09i-C,data,"crystals, above 4 GeV",0.183173,0.000552016
+T09i-C,simulation,"crystals, above 4 GeV",0.289216,0.00143647

@@ -1,0 +1,17 @@
+criterion,series,bin,value,error
+S03-G,data,"interior, 0.5-1 GeV",0.918347,0.000513525
+S03-G,simulation,"interior, 0.5-1 GeV",0.901886,0.000728562
+S03-G,data,"interior, 1-2 GeV",0.891289,0.000418211
+S03-G,simulation,"interior, 1-2 GeV",0.87192,0.00135303
+S03-G,data,"interior, 2-4 GeV",0.870559,0.000209042
+S03-G,simulation,"interior, 2-4 GeV",0.850641,0.000455963
+S03-G,data,"interior, above 4 GeV",0.859118,0.00023429
+S03-G,simulation,"interior, above 4 GeV",0.843156,0.000437077
+S03-G,data,"edge, 0.5-1 GeV",0.948079,0.000908777
+S03-G,simulation,"edge, 0.5-1 GeV",0.940003,0.00156196
+S03-G,data,"edge, 1-2 GeV",0.932277,0.000539552
+S03-G,simulation,"edge, 1-2 GeV",0.91871,0.00108073
+S03-G,data,"edge, 2-4 GeV",0.911974,0.000538164
+S03-G,simulation,"edge, 2-4 GeV",0.890048,0.00140725
+S03-G,data,"edge, above 4 GeV",0.888728,0.000496979
+S03-G,simulation,"edge, above 4 GeV",0.860603,0.000632452

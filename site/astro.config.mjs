@@ -110,6 +110,17 @@ export default defineConfig({
           ],
         },
         {
+          label: 'Simulation fix',
+          items: [
+            { label: 'Cards by test date', slug: 'simulation-fix' },
+            { label: 'Framework', slug: 'simulation-fix/framework' },
+            { label: 'Waves and phases', slug: 'simulation-fix/waves-and-phases' },
+            { label: 'Initial', slug: 'simulation-fix/initial' },
+            { label: 'After wave 1', slug: 'simulation-fix/after-wave-1' },
+            { label: 'Cards', collapsed: true, items: [{ autogenerate: { directory: 'simulation-fix/cards' } }] },
+          ],
+        },
+        {
           label: 'Software',
           items: [
             { label: 'Calorimeter objects in halld_recon', slug: 'calorimeter-objects' },

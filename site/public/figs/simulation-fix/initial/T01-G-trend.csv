@@ -1,0 +1,17 @@
+criterion,series,bin,value,error
+T01-G,data,"glass, 30-100 MeV",1.86768,0.00598945
+T01-G,simulation,"glass, 30-100 MeV",1.71571,0.00146677
+T01-G,data,"glass, 0.1-0.3 GeV",1.62527,0.00562263
+T01-G,simulation,"glass, 0.1-0.3 GeV",1.69724,0.00179185
+T01-G,data,"glass, 0.3-1 GeV",1.71025,0.00545988
+T01-G,simulation,"glass, 0.3-1 GeV",1.80381,0.00272239
+T01-G,data,"glass, above 1 GeV",1.51866,0.0058769
+T01-G,simulation,"glass, above 1 GeV",1.84192,0.00226654
+T02-G,data,"glass, 30-100 MeV",1.21813,0.00190847
+T02-G,simulation,"glass, 30-100 MeV",0.448467,0.00134313
+T02-G,data,"glass, 0.1-0.3 GeV",0.740615,0.00141058
+T02-G,simulation,"glass, 0.1-0.3 GeV",0.45406,0.00164352
+T02-G,data,"glass, 0.3-1 GeV",0.594777,0.001587
+T02-G,simulation,"glass, 0.3-1 GeV",0.483715,0.00194188
+T02-G,data,"glass, above 1 GeV",0.454434,0.00126239
+T02-G,simulation,"glass, above 1 GeV",0.446533,0.00121864

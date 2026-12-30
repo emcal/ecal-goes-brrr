@@ -1,0 +1,4 @@
+criterion,series,bin,value,error
+H06-C,data,all,8.66673,0.0818123
+H06-C,before,all,0.026455,0.0125057
+H06-C,after wave 1,all,7.84141,0.498515
