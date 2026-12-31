@@ -53,6 +53,7 @@ export default defineConfig({
           label: 'Blog',
           items: [
             { label: 'All entries', slug: 'blog' },
+            { label: '24-31 December 2026', slug: 'blog/2026-12-31' },
             { label: '22-23 December 2026', slug: 'blog/2026-12-23' },
             { label: '20-21 December 2026', slug: 'blog/2026-12-21' },
           ],
