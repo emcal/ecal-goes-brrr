@@ -745,6 +745,12 @@ Reference (`T18-G`):
 
 *Entries: data 33 491, simulation 7 712. Outside the drawn range: 91.9% of data, 100% of the simulation.* [Numbers of the spectrum](../../figs/simulation-fix/initial/T18-G.csv)
 
+<a id="T21-G"></a>
+
+### Merged photons more than 1 ns later than the energy-weighted time of their two showers, by share of the crystal shower
+
+This criterion (`T21-G`) was added after this state was scored. It has no value here.
+
 <a id="T19-G"></a><a id="T20-G"></a>
 
 ### Glass: share of photons above 1 GeV two accelerator slots late (1.0 to 1.7 ns) and share of photons above 1 GeV two accelerator slots early (1.0 to 1.7 ns)

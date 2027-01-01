@@ -60,6 +60,7 @@ Time comes first in this program. The hit time, the photon time and the choice o
 | [T12](../initial/#T12-C) | share of hits more than 10 ns from the bunch, by hit energy | Hits from other bunches, by hit energy. | crystals, lead glass | inclusive (`bggen`) | 3 % | 2 |
 | [T13](../initial/#T13-C) | share of blocks with two or more pulses | Second pulses in one block, from pile-up, echoes and early pulses. | crystals, lead glass | inclusive (`bggen`) | 10% | 2 |
 | [T18](../initial/#T18-G) | how late the late photons next to the crystals are (median between 2 and 5 ns) | The share and the delay of late photons are independent. This one tests the delay. | lead glass | π⁰ | 0.4 ns | 2 |
+| [T21](../initial/#T21-G) | merged photons more than 1 ns later than the energy-weighted time of their two showers, by share of the crystal shower | A large crystal pulse is followed by a small copy 181 ns later. When the copy is added to a photon shared by crystals and lead glass, the photon comes out late. This happens more often when the crystals hold most of the energy, so the two shares test the cause of the late photons. | lead glass | π⁰ | 2 %, at most 50% of the data value | 2 |
 | [T14](../initial/#T14-C) | time difference of the two photons of a π⁰: width | Time resolution from two photons of one π⁰. The bunch time cancels. | crystals, lead glass | π⁰ | 10% | 1 |
 
 </div>

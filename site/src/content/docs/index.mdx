@@ -19,12 +19,26 @@ hero:
     - text: Detector tuning
       link: calibration/
       variant: minimal
+    - text: Blog
+      link: blog/
+      variant: minimal
 ---
 import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Latest
+
+- **Blog, [24-31 December 2026](blog/2026-12-31/):** the simulation of the calorimeter brought closer to real data in three waves of fixes; the all-detector network paused after a check of its input; networks, ILRECO and the collaboration's reconstruction on the default calibration; run groups of the whole run period; reconstruction speed. [All entries](blog/).
+- **New section, [Simulation fix](simulation-fix/):** one card per tested fix of the simulation, by test date, with the [score tables before](simulation-fix/initial/) and [after wave 1](simulation-fix/after-wave-1/), the [framework](simulation-fix/framework/) and the [waves and phases](simulation-fix/waves-and-phases/).
 
 ## Contents
 
 <CardGrid>
+  <Card title="Blog" icon="pencil">
+    What the programs did, by date: [24-31 December](blog/2026-12-31/), [22-23 December](blog/2026-12-23/), [all entries](blog/).
+  </Card>
+  <Card title="Simulation fix" icon="approve-check">
+    Fixes of the calorimeter simulation tested in waves against real data, one card per fix: [cards by test date](simulation-fix/), [framework](simulation-fix/framework/), [waves and phases](simulation-fix/waves-and-phases/).
+  </Card>
   <Card title="ILRECO: profile-based island clustering" icon="open-book">
     Clusters of touching blocks, peaks, shower profiles and the fit, and how ILRECO is used here. [Open](ilreco/)
   </Card>

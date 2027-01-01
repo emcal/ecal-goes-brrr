@@ -25,7 +25,7 @@ All-AI scales simulated glass hits with the ratio of the shower energy correctio
 
 - **Pro:** The summed distance of the glass hit criteria falls from 13.1 to 5.4 tolerances. None of these criteria was used to make the correction. At 3 to 4 GeV the hit sum then agrees with data for ILRECO within 0.2%.
 
-- **Con:** At 3 to 4 GeV the step is 1.3% too strong for the standard finder. Its π⁰ peak in glass is 1.2% above data at 0.5 to 1 GeV (before 0.9%) and 1.3% at 1 to 2 GeV (before 1.5%), and its η peak stays 1.3% above. In the [run with all four corrections](../all-ai-four-corrections/) and all constants of data, the π⁰ below 2 GeV is 1.3 to 1.9% above data with both finders. ILRECO needs its energy curves for data as well, otherwise its peaks in glass fall 7.5 to 9.8% below data.
+- **Con:** A separate sample of 40 000 simulated photon pairs shows the step 1.3% (standard finder) and 2.4% (ILRECO) too weak at 1 to 1.5 GeV and right within 0.7% from 2 to 4 GeV, with an uncertainty of 0.5%. Its π⁰ peak in glass is 1.2% above data at 0.5 to 1 GeV (before 0.9%) and 1.3% at 1 to 2 GeV (before 1.5%), and its η peak stays 1.3% above. In the [run with all four corrections](../all-ai-four-corrections/) and all constants of data, the π⁰ below 2 GeV is 1.3 to 1.9% above data with both finders. ILRECO needs its energy curves for data as well, otherwise its peaks in glass fall 7.5 to 9.8% below data.
 
 ## What went up and what went down
 
